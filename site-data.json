@@ -1,0 +1,14 @@
+{
+  "note": "Snapshot of the saved edits from the Claude artifact, used by the GitHub Pages copy.",
+  "players": {
+    "p0016": {"photo": "f2f682615e83e8e1bedc78267cdf5162"},
+    "p0090": {"deleted": false, "gender": "Men", "name": "Daniel", "org": "", "photo": "8dd6b010625d7e5b1db3b1232701c756", "pssqId": "#004", "role": "Committee"},
+    "p0106": {"photo": "728d8777b218e9117932f5b76b1d842d"},
+    "p0447": {"photo": "5782be28f496d5ba0803440b9952ec3c"},
+    "p0493": {"photo": "7770e6f0701fc2f87fd6d0942558649b"},
+    "p0786": {"photo": "bd21422c81ef796fc5035895dbae3d25"},
+    "p1076": {"photo": "3a193acfbb6432ece487ec728d19f434"}
+  },
+  "site": {},
+  "news": {}
+}
