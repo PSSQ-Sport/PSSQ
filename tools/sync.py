@@ -26,7 +26,7 @@ def patch(html, photos):
          "const STATIC=!window.claude,PHOTOS=" + json.dumps(photos, separators=(',', ':')) +
          ";const purl=id=>STATIC?(PHOTOS[id]||'photos/'+encodeURIComponent(id)):'/_blob/'+encodeURIComponent(id);"),
         ("window.claude?.use?.('db').then(async d=>{",
-         "if(STATIC)fetch('site-data.json').then(r=>r.json()).then(j=>{over=j.players||{};const sd=j.site||{},n=sd.nav;"
+         "if(STATIC)fetch('site-data.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{over=j.players||{};const sd=j.site||{},n=sd.nav;"
          "if(n){nav=n.items||null;fb=n.fb||null;tt=n.tt||null;em=n.em||null;tl=n.tl||null}const o={};"
          "for(const k in sd)if(k.startsWith('page_'))o[k.slice(5)]=sd[k];pages=o;news=j.news||{};"
          "$('#status').textContent='';showView()}).catch(()=>{});\n"

@@ -537,8 +537,8 @@ $('#wdel').addEventListener('click',async()=>{if(!postDel){postDel=true;$('#wdel
   try{await sdb.collection('news').doc(postId).delete();const n={...news};delete n[postId];news=n;$('#wdlg').close();showView()}catch(err){$('#wmsg').textContent='Could not delete: '+(err&&err.message||'try again')}});
 showView();
 fetch('flags.json').then(r=>r.json()).then(j=>{FLAGS=j;FURL={};if(base.length)showView();fillNat()}).catch(()=>{});
-fetch('players.json').then(r=>r.json()).then(d=>{base=d;showView()}).catch(()=>{$('#count').textContent='Could not load the player list. Reload the page.'});
-if(STATIC)fetch('site-data.json').then(r=>r.json()).then(j=>{over=j.players||{};const sd=j.site||{},n=sd.nav;if(n){nav=n.items||null;fb=n.fb||null;tt=n.tt||null;em=n.em||null;tl=n.tl||null}const o={};for(const k in sd)if(k.startsWith('page_'))o[k.slice(5)]=sd[k];pages=o;news=j.news||{};$('#status').textContent='';showView()}).catch(()=>{});
+fetch('players.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{base=d;showView()}).catch(()=>{$('#count').textContent='Could not load the player list. Reload the page.'});
+if(STATIC)fetch('site-data.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{over=j.players||{};const sd=j.site||{},n=sd.nav;if(n){nav=n.items||null;fb=n.fb||null;tt=n.tt||null;em=n.em||null;tl=n.tl||null}const o={};for(const k in sd)if(k.startsWith('page_'))o[k.slice(5)]=sd[k];pages=o;news=j.news||{};$('#status').textContent='';showView()}).catch(()=>{});
 window.claude?.use?.('db').then(async d=>{
   if(!d){$('#status').textContent='';return}
   db=d;sdb=d;col=db.collection('players');
