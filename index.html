@@ -757,6 +757,9 @@ function pairPick(n){const el=$('#pp'+n),v=el.value.trim();if(!v)return{st:'empt
   const q=norm(v),L=[...PMAP.values()],ex=L.filter(p=>norm(p.name)===q);
   if(ex.length===1)return{st:'ok',p:ex[0]};if(ex.length>1)return{st:'many',c:ex};
   const st=L.filter(p=>norm(p.name).startsWith(q)).slice(0,8);return{st:st.length?'many':'none',c:st,v}}
+const LADL=['A+','A','B','C','D','E+','E-','F+','F-','G'];
+function ladIdx(l){const M={'A+':0,'A':1,'A-':1,'B+':2,'B':2,'B-':2,'C+':3,'C':3,'C-':3,'D+':4,'D':4,'D-':4,'E+':5,'E':5,'E-':6,'F+':7,'F':7,'F-':8,'G':9};const r=String(l||'').split('/').map(x=>M[x.trim()]).filter(x=>x!==undefined);return r.length?Math.min(...r):-1}
+function ladTxt(i){const L=LADL[i];if(L==='D')return'<b>D</b> (or <b>D-</b> if the tournament has a +/− split)';if(/^[EF][+-]$/.test(L))return`<b>${L}</b> (or <b>${L[0]}</b> if the tournament has no +/− split)`;return`<b>${L}</b>`}
 function nextLv(r){const L=PLV[r]||'',l=L[0],sg=L.slice(1),SPL='DEF',LET='ABCDEFG';
   if(!L||L==='A+')return null;
   if(l==='A')return{r:PLV.indexOf('A+'),t:'<b>A+</b>'};
@@ -793,7 +796,7 @@ function pairRun(){const o=$('#pairout'),A=pairPick(1),Bq=pairPick(2);
   const lo=hi===a?b:a,diff=ra!==rb,lvlWhy=diff?`${esc(hi.name)} is level ${esc(hi.level)} and ${esc(lo.name)} is level ${esc(lo.level)}, so the suggestion follows the higher player's level`:`Both players are level ${HL}`,step=!!(po&&why.startsWith('🏆')),stay=why.startsWith('🥈');
   const msg=strict?`<span class="psl">⬆️ Suggested level: ${strict.upT}</span><br>${lvlWhy}, but because of their recent results (see below) this pair should move up. They shouldn't play at ${HL} or any level below it.`
     :step?`<span class="psl">✅ Suggested level: ${po.nx.t}</span><br>${lvlWhy}${diff?` (${HL})`:''}, and since both have strong results at this level or higher (see below), they're ready for the next level. Playing at ${HL} may also be fine, depending on the tournament's current line-up and the discretion of the tournament technical committee, but never below ${HL}.`
-    :diff?`<span class="psl">✅ Suggested level: <b>${HL}</b></span><br>${lvlWhy}. They may still be able to play in a level below ${HL}, depending on the tournament's current line-up and the discretion of the tournament technical committee.`
+    :diff?`<span class="psl">✅ Suggested level: <b>${HL}</b></span><br>${lvlWhy}.${(()=>{const hx=ladIdx(hi.level),lx=ladIdx(lo.level),g=lx-hx;return g>=2&&g<=4?`<br>Since ${esc(lo.name)} is ${g} levels below ${esc(hi.name)}, they may also play at a level in between their two levels: ${Array.from({length:g-1},(_,k)=>ladTxt(hx+1+k)).join('; or ')}, depending on the tournament's current line-up and the discretion of the tournament technical committee.`:` They may still be able to play in a level below ${HL}, depending on the tournament's current line-up and the discretion of the tournament technical committee.`})()}`
     :stay||!NXo?`<span class="psl">✅ Suggested level: <b>${HL}</b></span><br>${lvlWhy}, so they can't play in a level below ${HL}.`
     :`<span class="psl">✅ Suggested level: <b>${HL}</b></span><br>${lvlWhy}, so they can't play in a level below ${HL}. If they'd like a challenge, they may also play one level higher, ${NXo.t}.`;
   o.innerHTML=`<p class="pverd ${strict?'pno':'pok'}">${msg}</p>${why?`<p class="psug pchamp">${why}</p>`:''}<p class="note">${kind}.${tog.length?` They have played together before: ${tog.map(x=>esc(x.e)+' ('+esc(x.c)+(x.r?', '+esc(x.r):'')+')').join('; ')}.`:''}</p><div class="pres">${pairInfo(a)}${pairInfo(b)}</div><p class="pdisc">📌 Remarks: This is a guide only. The final decision is still at the discretion of the tournament organizers.</p>`}
