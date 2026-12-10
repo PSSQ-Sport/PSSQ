@@ -32,7 +32,7 @@ def patch(html, photos):
          "$('#status').textContent='';showView()}).catch(()=>{});\n"
          "window.claude?.use?.('db').then(async d=>{"),
         ("if(!simDL){m.textContent='Download is not available here. Try again in a moment.';return}",
-         "if(!simDL){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));"
+         "if(!simDL){try{const data=typeof text==='function'?await text():text;const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:/\\.xlsx$/i.test(name)?'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'text/csv'}));"
          "a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);"
          "m.textContent=''}catch(e){m.textContent='Download is not available here.'}return}"),
     ]
