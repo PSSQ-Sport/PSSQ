@@ -8,8 +8,8 @@ Source artifact: slug `796309b2-3c37-4893-8c91-121e3be4a998`
 Each run:
 1. `list_files` on the artifact for its version, and `db_list` on `players`, `site`, `news`
    for the newest `updatedAt` and document count. If all match `sync-state.json`, stop: nothing changed.
-2. Otherwise read the artifact files (`index.html`, `players.json`, `flags.json`, `logo.png`,
-   `favicon.png`) with `read_file` and copy all but index.html into the repo root.
+2. Otherwise read every file `list_files` shows (only the changed ones by sha256)
+   with `read_file` and copy all but index.html into the repo root.
    Save the raw index.html and a DB dump `{"players":{id:data},"site":{...},"news":{...}}` to /tmp.
 3. `python3 -I tools/sync.py /tmp/raw.html /tmp/db.json`. For each id under "missing photos",
    `read_asset` it and save as `photos/<id>.png` or `.jpg` (by content type), then run the script again.
