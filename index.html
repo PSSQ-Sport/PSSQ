@@ -442,7 +442,7 @@ const PSSQ_GROUPS=[{h:'Anniversary Tournaments',ev:[['PSSQ 2026: Iba Ka - Annive
 const PSSQ_EV=PSSQ_GROUPS.flatMap(x=>x.ev.map(e=>e[0]));
 const DEFFB='https://www.facebook.com/share/1Yy311uTYc/';let fb=null,tt=null;let em=null;let tl=null;const DEFTL='PSSQ — The Heart of Badminton. The Comfort of Home.';const tagline=()=>(tl||DEFTL).trim()||DEFTL;const DEFEM='pssqueuing@gmail.com';const EMRE=/^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i;const emAddr=()=>{const e=(em||DEFEM).trim();return EMRE.test(e)?e:DEFEM};const DEFTT='https://www.tiktok.com/@pssqb';const ttUrl=()=>{const u=(tt||DEFTT).trim();return /^https:\/\//i.test(u)?u:DEFTT};
 const fbUrl=()=>{const u=(fb||DEFFB).trim();return /^https:\/\//i.test(u)?u:DEFFB};
-const DEFNAV=[{id:'about',label:'Home',icon:'🏠',type:'about'},{id:'org',label:'The Organization',icon:'👥',type:'org'},{id:'players',label:'Players',icon:'🏸',type:'players'},{id:'tournaments',label:'Previous Tournaments',icon:'🏆',type:'tournaments'},{id:'news',label:'News and Upcoming Event',icon:'📰',type:'news'},{id:'simulators',label:'Simulators',icon:'🎯',type:'simulators'}];
+const DEFNAV=[{id:'about',label:'Home',icon:'🏠',type:'about'},{id:'org',label:'The Organization',icon:'👥',type:'org'},{id:'players',label:'Players',icon:'🏸',type:'players'},{id:'tournaments',label:'Previous Tournaments',icon:'🏆',type:'tournaments'},{id:'news',label:'News and Upcoming Event',icon:'📰',type:'news'},{id:'simulators',label:'eThink’s Simulators',icon:'🎯',type:'simulators'}];
 const DEFPAGE={simulators:{title:'Simulators',body:'Coming soon: badminton simulators for PSSQ players.\n\nWatch this space.'},about:{title:'About PSSQ',body:'Pinoy Shuttle Smashers Qatar (PSSQ) is a Filipino badminton community in Doha, started in August 2023.\n\nWe play every Thursday, with friendly matches for players of every level, from beginners to advanced.\n\nThe club also runs tournaments through the year, including the PSSQ Special Match Series (such as Summer Smashaya and the Yuletide Badminton Cup), the Kuys Ed Cup and our anniversary tournaments.\n\nWant to join? Message the PSSQ admins.'}};
 let nav=null,pages={},news={},canEdit=false,view='',sdb=null;
 const navItems=()=>(nav&&nav.length?nav:DEFNAV);
@@ -481,7 +481,7 @@ function orgChart(){const L=(typeof all==='function'?all():[]).filter(p=>!p.dele
   const com=L.filter(p=>p.role==='Committee'&&p!==fo&&p!==co).sort((a,b)=>pid(a)-pid(b));
   const coo=L.filter(p=>p.role==='Coordinator').sort((a,b)=>pid(a)-pid(b));
   const node=(p,title,big)=>p?`<a href="#" class="onode plink${big?' big':''}" data-go="${esc(p.id)}"><span class="oav">${p.photo?`<img src="${purl(p.photo)}" alt="" loading="lazy">`:SIL}</span><b>${esc(p.name)}</b><span class="ot">${esc(title)}</span>${p.pssqId&&p.pssqId!=='N/A'?`<span class="oid">${esc(p.pssqId)}</span>`:''}${p.task?`<span class="otask">${esc(p.task)}</span>`:''}</a>`:'';
-  return `<section class="org" aria-label="PSSQ organizational chart"><h1>The Organization</h1><p class="note" style="margin:-6px 0 22px">Organizational chart of our Committee &amp; Coordinators</p>
+  return `<section class="org" aria-label="PSSQ organizational chart"><h1>ORGANIZATIONAL CHART</h1><p class="note" style="margin:-6px 0 22px">Our Committee &amp; Coordinators</p>
 <div class="olvl">${node(fo,'Founder',1)}</div><div class="oline"></div>
 <div class="olvl">${node(co,'Co-Founder',1)}</div><div class="oline"></div>
 <h3>Committee</h3><div class="olvl ogrid">${com.map(p=>node(p,'Committee')).join('')}</div><div class="oline"></div>
@@ -592,7 +592,7 @@ function simRR(ps){ // round robin, circle method
 const simName=p=>p[1]?`${p[0]} & ${p[1]}`:p[0];
 const GL=i=>{let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
 function simHTML(){
-  return `<div class="page sim"><div id="tab-home"${SIM.tab&&SIM.tab!=='home'?' hidden':''}><h1>Simulators</h1><p class="note">Planning tools for PSSQ tournaments. Pick one:</p>
+  return `<div class="page sim"><div id="tab-home"${SIM.tab&&SIM.tab!=='home'?' hidden':''}><h1>eThink’s Simulators</h1><p class="note">Planning tools for PSSQ tournaments. Pick one:</p>
 <div class="simpick"><button data-tab="br"><span class="spi">🗂️</span><b>Bracket Simulator</b><span class="note">Enter or upload the pairs and draw the groups, with round-robin matches and saved history.</span></button>
 <button data-tab="games"><span class="spi">🔢</span><b>Estimated Total Games</b><span class="note">Work out how many games a category will have from the number of pairs.</span></button>
 <button data-tab="shut"><span class="spi">🏸</span><b>Shuttlecock Calculator</b><span class="note">Work out how many tubes of shuttlecocks to buy for a category.</span></button>
