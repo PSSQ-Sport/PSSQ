@@ -17,8 +17,7 @@ lives as a Claude artifact; this copy is a read-only snapshot of it.
 
 ## Updating
 
-Make changes in the Claude version, then ask Claude in the PSSQ project to
-"update the GitHub site". It copies the latest page, player list, saved edits and photos here.
+Changes made in the Claude version are copied here automatically, every hour (see SYNC.md).
 
 On this copy, admin edit mode is off, and the bracket simulator's saved history is kept
 in each visitor's own browser.
