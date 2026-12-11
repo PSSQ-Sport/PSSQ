@@ -1,6 +1,6 @@
 # Pinoy Shuttle Smashers Qatar (PSSQ) website
 
-Live site: https://pssq-sport.github.io/pssq/
+Live site: https://pssq-sport.github.io/PSSQ/
 
 This is the GitHub Pages copy of the PSSQ website (player finder, The Organization,
 previous tournaments, news and the tournament simulators). The main, editable version
@@ -21,3 +21,7 @@ Changes made in the Claude version are copied here automatically, every hour (se
 
 On this copy, admin edit mode is off, and the bracket simulator's saved history is kept
 in each visitor's own browser.
+
+## Copyright
+
+© 2026 PSSQ. All rights reserved. See LICENSE.

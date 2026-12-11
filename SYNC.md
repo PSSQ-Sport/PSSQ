@@ -10,7 +10,7 @@ Each run:
    for the newest `updatedAt` and document count. If all match `sync-state.json`, stop: nothing changed.
 2. Otherwise read every file `list_files` shows (only the changed ones by sha256)
    with `read_file` and copy all but index.html into the repo root. Delete root files the artifact no longer has
-   (keep this repo's own: site-data.json, sync-state.json, README.md, SYNC.md, .nojekyll, tools/, photos/).
+   (keep this repo's own: site-data.json, sync-state.json, README.md, LICENSE, SYNC.md, .nojekyll, tools/, photos/).
    Save the raw index.html and a DB dump `{"players":{id:data},"site":{...},"news":{...}}` to /tmp.
 3. `python3 -I tools/sync.py /tmp/raw.html /tmp/db.json`. For each id under "missing photos",
    `read_asset` it and save as `photos/<id>.png` or `.jpg` (by content type), then run the script again.
