@@ -590,7 +590,7 @@ window.claude?.use?.('db').then(async d=>{
 }).catch(()=>{});
 // ===== Bracket simulator =====
 const SIM={pairs:[],groups:null,mode:'random',note:''};
-const SCH_KEY='pssq-sched';try{const v=JSON.parse(localStorage.getItem(SCH_KEY)||'null');if(v&&Array.isArray(v.rows)&&v.rows.length){SIM.schRows=v.rows;SIM.schc=v.c;SIM.schs=v.s;SIM.schm=v.m;SIM.schp=v.p;SIM.schn=v.n||''}}catch(e){}
+const SCH_KEY='pssq-sched';try{const v=JSON.parse(localStorage.getItem(SCH_KEY)||'null');if(v&&Array.isArray(v.rows)&&v.rows.length&&!(v.rows.map(r=>r.n+r.b+r.p+r.r+(r.names||[]).length).join()==='MDC24sf0,MDD44qf0,WDE34sf0'&&+v.c===3&&v.s==='08:00'&&!v.n)){SIM.schRows=v.rows;SIM.schc=v.c;SIM.schs=v.s;SIM.schm=v.m;SIM.schp=v.p;SIM.schn=v.n||''}}catch(e){}
 function schSave(){try{localStorage.setItem(SCH_KEY,JSON.stringify({rows:SIM.schRows,c:SIM.schc,s:SIM.schs,m:SIM.schm,p:SIM.schp,n:SIM.schn||''}))}catch(e){}}
 function simSizes(n){
   if(n<3)return null;
@@ -678,14 +678,14 @@ function simHTML(){
 </div><div id="courtout"></div></div>
 <div id="tab-sched"${SIM.tab==='sched'?'':' hidden'}><h1>Tournament Schedule Simulator</h1><p class="note">Plan the match order for a tournament day: which match is on which court, and at what time.</p>
 <div class="simbox">
-<label class="schtn"><b>Tournament name</b><input id="schname" maxlength="60" placeholder="e.g. PSSQ 2nd Anniversary Tournament" value="${esc(SIM.schn||'')}"></label>
+<label class="schtn"><b>Tournament name</b><input id="schname" maxlength="60" placeholder="e.g. PSSQ 2nd Anniversary Tournament" value="${esc(SIM.schn??SCH_DN)}"></label>
 <b>Categories</b>
 <div class="schcats" id="schcats"></div>
 <div class="simrow"><button id="schadd">➕ Add category</button></div>
 <label class="schuse" id="schusel" hidden><input type="checkbox" id="schuse"> Also include my Tournament Bracket Simulator draw (with the real pair names)</label>
 <div class="schrow">
-<label><b>Courts</b><input id="schcourts" type="number" min="1" max="20" inputmode="numeric" value="${SIM.schc||3}"></label>
-<label><b>Start time</b><input id="schstart" type="time" value="${esc(SIM.schs||'08:00')}"></label>
+<label><b>Courts</b><input id="schcourts" type="number" min="1" max="20" inputmode="numeric" value="${SIM.schc||SCH_DC}"></label>
+<label><b>Start time</b><input id="schstart" type="time" value="${esc(SIM.schs||SCH_DS)}"></label>
 <label><b>Minutes per game</b><select id="schmin">${[20,25,30].map(m=>`<option value="${m}"${(SIM.schm||30)===m?' selected':''}>${m} min${m===30?' (suggested)':''}</option>`).join('')}</select></label>
 <label><b>Court price per hour</b><input id="schprice" type="number" min="0" step="any" inputmode="decimal" placeholder="optional" value="${SIM.schp||''}"></label>
 </div>
@@ -827,7 +827,10 @@ ${canEdit?`<p class="ownonly">🔒 Only you can see the breakdown below.</p><tab
 <p class="note">Results are based on 30 minutes or 25 minutes per game${canEdit?', rounded up to whole hours, with groups of 4 pairs followed by semifinals and a final (no 3rd-place match)':''}. This is a preliminary plan to help you picture your upcoming tournament, not a final figure.</p>`}
 const SCH_COL=['#a9c7ff','#ffb3cf','#b2f2bb','#ffd8a8','#d0bfff','#99e9f2','#ffec99','#ffa8a8','#c0eb75','#eebefa','#ced4da','#ffc078'];
 function schCell(R,m){const c=R.C[m.ci];return m.ko?`${c.name} - ${m.stage.toUpperCase()}`:c.real?m.txt:m.txt.replace(/([A-Z]+\d+) vs ([A-Z]+\d+)/,(_,a,b)=>`${c.name}-${a} vs ${c.name}-${b}`)}
-const SCH_DEF=[{n:'MDC',b:2,p:4,r:'sf',q:'std',x:4},{n:'MDD',b:4,p:4,r:'qf',q:'std',x:8},{n:'WDE',b:3,p:4,r:'sf',q:'std',x:4}];
+const SCH_DEF=[{n:'MxdF',b:3,p:4,r:'sf',q:'std',x:4,names:['Mhidz & Van','Robert & Malyn','Shy & Borbs','Arman & Francine','Wilson & Lyza','Ivan & Glenda','Jade & Jordan','Azil & Lordy','Vic & Maya','SLOT 12','Krissy & Hazel','Brihanna & Kurt']},
+ {n:'MDE',b:3,p:4,r:'sf',q:'std',x:4,names:['Randel & LJ','James J. & Nino','Yach & Jaime','Junjun & Reymart','Mike & Ian','Edbert & AJ','Emman & Cloud','Vino & Nep','Jilgeous & Cris','Eivhon & Buls','Bryan M. & Jia','Delta & Vince']},
+ {n:'WDE',b:1,p:4,r:'f',q:'std',x:2,names:['Dhee & Joan','C-Laaa & Tep','Shyr & Ron','MJ & Ivy']}];
+const SCH_DC=4,SCH_DS='14:00',SCH_DN='PSSQ Tournament';
 const SCH_R={qf:[8,'Quarterfinal'],sf:[4,'Semifinal'],f:[2,'Final']};
 const SCH_ORD=n=>['1st','2nd','3rd','4th','5th','6th','7th','8th'][n]||(n+1)+'th';
 function schDesc(b,want){if(b===1)return want===2?'1st and 2nd of the bracket':`Top ${want} of the bracket`;const k=Math.floor(want/b),rem=want%b;
@@ -1074,7 +1077,7 @@ function pairRun(){const o=$('#pairout'),A=pairPick(1),Bq=pairPick(2);
     :`<span class="psl">✅ Suggested level: <b>${HL}</b></span><br>${lvlWhy}, so they can't play in a level below ${HL}. If they'd like a challenge, they may also play one level higher, ${NXo.t}.`;
   const gapN=diff?ladIdx(lo.level)-ladIdx(hi.level):0,gapNote=gapN>=4?`<p class="psug pgap">⚠️ Not recommended: ${esc(hi.name)} (${esc(hi.level)}) and ${esc(lo.name)} (${esc(lo.level)}) are ${gapN} levels apart. With a gap this big, the game may feel uneven for both of them, so it's better to find a partner closer to each player's level.</p>`:'';
   o.innerHTML=`<p class="pverd ${strict?'pno':'pok'}">${msg}</p>${gapNote}${why?`<p class="psug pchamp">${why}</p>`:''}<p class="note">${kind}.${tog.length?` They have played together before: ${tog.map(x=>esc(x.e)+' ('+esc(x.c)+(x.r?', '+esc(x.r):'')+')').join('; ')}.`:''}</p><div class="pres">${pairInfo(a)}${pairInfo(b)}</div><p class="pdisc">📌 Remarks: This is a guide only. The final decision is still at the discretion of the tournament organizers.</p>`}
-function bindCalc(){pairBind();schRowsDraw();$('#schreset').addEventListener('click',()=>{try{localStorage.removeItem(SCH_KEY)}catch(e){}SIM.schRows=null;SIM.schc=3;SIM.schs='08:00';SIM.schm=30;SIM.schp=0;SIM.schn='';$('#schname').value='';$('#schcourts').value=3;$('#schstart').value='08:00';$('#schmin').value='30';$('#schprice').value='';schRowsDraw();schRun();$('#schmsg').textContent='Reset to the sample. Your own entries are cleared.'});$('#schgo').addEventListener('click',schRun);['#schcats','#schcourts','#schstart','#schmin','#schuse','#schprice','#schname'].forEach(id=>$(id).addEventListener('change',schRun));$('#schadd').addEventListener('click',()=>{schRowsRead();SIM.schRows.push({n:'',b:2,p:4,k:'sf'});schRowsDraw();const ins=$('#schcats').querySelectorAll('.schc input[data-f=n]');ins[ins.length-1].focus()});$('#schcats').addEventListener('change',e=>{if(e.target.matches('[data-f=q],[data-f=r],[data-f=b],[data-f=p]')){schRowsRead();schRowsDraw();schRun()}});$('#schcats').addEventListener('click',e=>{const x=e.target.closest('.schx');if(!x)return;schRowsRead();SIM.schRows.splice(+x.dataset.x,1);schRowsDraw();schRun()});$('#schdl').addEventListener('click',()=>{if(!schRun())return;simDownload(schTitle()+' schedule grid.xlsx',schXlsx,$('#schmsg'))});
+function bindCalc(){pairBind();schRowsDraw();$('#schreset').addEventListener('click',()=>{try{localStorage.removeItem(SCH_KEY)}catch(e){}SIM.schRows=null;SIM.schc=SCH_DC;SIM.schs=SCH_DS;SIM.schm=30;SIM.schp=0;SIM.schn=SCH_DN;$('#schname').value=SCH_DN;$('#schcourts').value=SCH_DC;$('#schstart').value=SCH_DS;$('#schmin').value='30';$('#schprice').value='';schRowsDraw();schRun();$('#schmsg').textContent='Reset to the sample. Your own entries are cleared.'});$('#schgo').addEventListener('click',schRun);['#schcats','#schcourts','#schstart','#schmin','#schuse','#schprice','#schname'].forEach(id=>$(id).addEventListener('change',schRun));$('#schadd').addEventListener('click',()=>{schRowsRead();SIM.schRows.push({n:'',b:2,p:4,k:'sf'});schRowsDraw();const ins=$('#schcats').querySelectorAll('.schc input[data-f=n]');ins[ins.length-1].focus()});$('#schcats').addEventListener('change',e=>{if(e.target.matches('[data-f=q],[data-f=r],[data-f=b],[data-f=p]')){schRowsRead();schRowsDraw();schRun()}});$('#schcats').addEventListener('click',e=>{const x=e.target.closest('.schx');if(!x)return;schRowsRead();SIM.schRows.splice(+x.dataset.x,1);schRowsDraw();schRun()});$('#schdl').addEventListener('click',()=>{if(!schRun())return;simDownload(schTitle()+' schedule grid.xlsx',schXlsx,$('#schmsg'))});
   $('#schpdf1').addEventListener('click',()=>{if(!schRun())return;$('#schmsg').textContent='Preparing the PDF…';simDownload(schTitle()+' Schedule.pdf',()=>schPdf('oop'),$('#schmsg'))});
   $('#schpdf2').addEventListener('click',()=>{if(!schRun())return;$('#schmsg').textContent='Preparing the PDF…';simDownload(schTitle()+' - Schedule per Category.pdf',()=>schPdf('cat'),$('#schmsg'))});
   $('#schxl2').addEventListener('click',()=>{if(!schRun())return;simDownload(schTitle()+' - Schedule per Category.xlsx',schCatXlsx,$('#schmsg'))});schRun();['#spairs','#cspg','#cspt','#cext'].forEach(id=>$(id).addEventListener('input',shutRun));['#kpairs','#kcourts'].forEach(id=>$(id).addEventListener('input',courtRun));shutRun();courtRun();
