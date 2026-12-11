@@ -909,9 +909,11 @@ function bindSim(){
 var send=function(){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:location.pathname+location.search+(location.hash||'#home')})}catch(e){}};
 var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://pssqfinder.goatcounter.com/count');s.onload=send;
 addEventListener('hashchange',send);document.head.appendChild(s);
-var C='https://pssqfinder.goatcounter.com/counter/TOTAL.json',g=function(q){return fetch(C+q).then(function(r){return r.ok?r.json():null}).catch(function(){return null})};
-Promise.all([g(''),g('?start=week')]).then(function(r){var el=document.getElementById('vstats');if(!el||!r[0]||!r[0].count)return;
-el.textContent='👀 '+r[0].count+' visits so far'+(r[1]&&r[1].count?' · '+r[1].count+' this week':'');el.hidden=false})})();
+var C='https://pssqfinder.goatcounter.com/counter/TOTAL.json',g=function(q){return fetch(C+q,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})};
+var show=function(n){var el=document.getElementById('vstats');if(!el)return;Promise.all([g('').then(function(x){return x&&x.count&&x.count!=='0'?x:g('?start=2023-08-01')}),g('?start=week')]).then(function(r){
+  if(r[0]&&r[0].count&&r[0].count!=='0'){el.textContent='👀 '+r[0].count+' visits so far'+(r[1]&&r[1].count&&r[1].count!=='0'?' · '+r[1].count+' this week':'');el.hidden=false}
+  else{if(el.hidden){el.textContent='👀 Visitor count is starting, check back soon';el.hidden=false}if(n<3)setTimeout(function(){show(n+1)},n?30000:6000)}})};
+show(0);setTimeout(function(){show(3)},8000)})();
 </script>
 </body>
 </html>
