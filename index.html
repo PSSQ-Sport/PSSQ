@@ -900,7 +900,8 @@ function schBuild(ov){ov=ov||{};schRowsRead();const courts=ov.courts||Math.max(1
       row.forEach(m=>{m.slot=s;left[m.ci]--;if(!m.ko){last[m.a]=s;last[m.b]=s;started.add(m.g)}rem--});slots.push(row);s++}
     const prev={};let over=0,sum=0,cnt=0;slots.forEach((row,i)=>row.forEach(m=>{if(m.ko)return;for(const k of [m.a,m.b]){if(prev[k]!==undefined){const r=i-prev[k]-1;sum+=r;cnt++;if(r>2)over++}prev[k]=i}}));
     return{n:slots.length,over,avg:cnt?sum/cnt:0,ch:schCH(slots,courts),sl:M.map(m=>m.slot)}};
-  let best=null;const better=r=>!best||r.over<best.over||(r.over===best.over&&(r.n<best.n||(r.n===best.n&&(r.ch<best.ch||(r.ch===best.ch&&r.avg<best.avg)))));
+  let best=null;const koLate=sl=>{let late=0;C.forEach((c,ci)=>{let prev=-1;M.forEach((m,i)=>{if(m.ci===ci&&!m.ko)prev=Math.max(prev,sl[i])});for(let j=1;j<=KD[ci];j++){let mx=-1;M.forEach((m,i)=>{if(m.ci===ci&&m.ko===j){if(sl[i]>prev+3)late++;mx=Math.max(mx,sl[i])}});prev=mx}});return late},
+    norm=r=>{if(r&&r.kl===undefined){r.kl=koLate(r.sl);r.over+=r.kl*100}return r},better=r=>(norm(r),!best||r.over<best.over)||(r.over===best.over&&(r.n<best.n||(r.n===best.n&&(r.ch<best.ch||(r.ch===best.ch&&r.avg<best.avg)))));
   for(const k of [0,1,2,3])for(const [seq,big] of [[false,false],[true,false],[true,true]]){const r=plan({k,seq,big});if(better(r))best=r}
   const runs=ov.fast?24:Math.max(40,Math.min(240,Math.round(24000/Math.max(1,M.length))));
   for(let i=0;i<runs;i++){const w={seed:i*7919+13,r1:300+((i*37)%5)*60,both:(i%3)*40,st:(i%4)*60,cr:(i%5)*6,rd:(i%2)*3,nz:i<4?0:20+(i%6)*30};const r=plan2(w);if(better(r))best=r}
@@ -949,7 +950,7 @@ function schBuild(ov){ov=ov||{};schRowsRead();const courts=ov.courts||Math.max(1
       bs.forEach(([s,h],k)=>{const sh=SH[k][h];sh.use.forEach((u,o)=>{if(s+o<T)use[s+o]+=u;else p+=u*3});gE[BR[k].ci]=Math.max(gE[BR[k].ci],s+sh.span)});
       ks.forEach(t=>use[t]++);use.forEach(u=>{if(u>courts)p+=u-courts});
       const mn=C.map(()=>[]),mx=C.map(()=>[]);KOL.forEach((o,q)=>{const t=ks[q];mn[o.ci][o.j]=Math.min(mn[o.ci][o.j]??99,t);mx[o.ci][o.j]=Math.max(mx[o.ci][o.j]??-1,t)});
-      C.forEach((c,ci)=>{let prev=gE[ci];for(let j=0;j<KD[ci];j++){p+=Math.max(0,prev+2-mn[ci][j])*2;prev=mx[ci][j]}});
+      C.forEach((c,ci)=>{let prev=gE[ci];for(let j=0;j<KD[ci];j++){p+=Math.max(0,prev+2-mn[ci][j])*2+Math.max(0,mx[ci][j]-prev-3)*2;prev=mx[ci][j]}});
       if(p>0)return p*1000;let h=0,sm=0;for(let t=T-1;t>=0;t--){sm=Math.max(sm,use[t]);h+=sm-use[t]}return h};
     let cur=pen(),Tm=2,it2=-1;
     for(let it=0;it<iters&&(it2<0||it<it2);it++){if(it2<0&&cur<1000)it2=it+Math.min(iters-it,60000);Tm=cur>=1000?2000*(1-it/iters)+50:1.5*(1-(it-(it2-60000))/60000)+.05;let undo;
@@ -964,10 +965,10 @@ function schBuild(ov){ov=ov||{};schRowsRead();const courts=ov.courts||Math.max(1
   const key=JSON.stringify([courts,C.map(c=>[c.b,c.p,c.r,c.q,c.x])]),dc=SCH_DEEP.get(key);let deep=false;
   if(dc&&dc.sl.length===M.length){if(better(dc))best=dc;deep=true}
   else if(blockOK&&ov.deep){const LB=Math.ceil(M.length/courts),t0=Date.now();
-    for(let T=best.n-1;T>=LB&&Date.now()-t0<3500;T--){let hit=null;for(let i=0;i<12&&!hit&&Date.now()-t0<3500;i++){const r=plan6(T,i,i<2?150000:400000);if(r&&r.over<=best.over&&r.n<=T)hit=r}if(!hit)break;best=hit;T=hit.n}
+    for(let T=best.n-1;T>=LB&&Date.now()-t0<3500;T--){let hit=null;for(let i=0;i<12&&!hit&&Date.now()-t0<3500;i++){const r=norm(plan6(T,i,i<2?150000:400000));if(r&&r.over<=best.over&&r.n<=T)hit=r}if(!hit)break;best=hit;T=hit.n}
     SCH_DEEP.set(key,best);deep=true}
   M.forEach((m,i)=>m.slot=best.sl[i]);const slots=Array.from({length:best.n},()=>[]);M.forEach(m=>slots[m.slot].push(m));
-  const restAvg=best.avg,restOver=best.over;
+  const restAvg=best.avg,restOver=best.over-(best.kl||0)*100,koLateN=best.kl||0;
   let no=0;slots.forEach(row=>row.forEach(m=>m.no=++no));
   const t0=st[0]*60+(st[1]||0),tm=i=>{const v=t0+i*mins,d=Math.floor(v/1440),h=Math.floor(v/60)%24,mm=v%60;return `${(h%12)||12}:${String(mm).padStart(2,'0')} ${h<12?'AM':'PM'}${d?(d>1?` (day ${d+1})`:' (next day)'):''}`};
   const cEnd=Array.from({length:courts},(_,c)=>{let l=-1;slots.forEach((row,i)=>{if(row.length>c)l=i});return l+1});
