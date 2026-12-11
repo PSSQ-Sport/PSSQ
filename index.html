@@ -851,6 +851,14 @@ function schKO(c){const Q=schQual(c),S=Q.seeds,n=S.length;if(n<2)return{rounds:[
    const clash=arr=>{const L=S.slice(0,head).concat(arr);return pr.filter(([a,b])=>gp(L[a])&&gp(L[a])===gp(L[b])).length};
    if(tail.length>1&&tail.length<=8&&clash(tail)){let best=tail,bc=clash(tail);const perm=(a,k)=>{if(!bc)return;if(k===a.length){const v=clash(a);if(v<bc){bc=v;best=a.slice()}return}for(let i=k;i<a.length;i++){[a[k],a[i]]=[a[i],a[k]];perm(a,k+1);[a[k],a[i]]=[a[i],a[k]]}};perm(tail.slice(),0);S.splice(head,tail.length,...best)}}
   let cur=pos.map(x=>x<=n?S[x-1]:null),k=size;const rounds=[];
+  // PSSQ pairing rules: 1st A vs 2nd C, 1st B vs 2nd D, then 1st C vs 2nd A, 1st D vs 2nd B; bracket winners only: A vs C,
+  // B vs D; winners plus best 2nds (e.g. 3 + 1): A vs C, and B vs the best 2nd.
+  if(n===size&&c.b>1){const b=c.b,W=g=>'1st '+GL(g),R2=g=>'2nd '+GL(g),h=b/2;let P=null;
+    if(n===2*b&&b%2===0){P=[];for(let i=0;i<h;i++)P.push(W(i),R2(i+h));for(let i=0;i<h;i++)P.push(W(i+h),R2(i))}
+    else if(n===b&&b%2===0){P=[];for(let i=0;i<h;i++)P.push(W(i),W(i+h))}
+    else if(n>b&&n<2*b&&(2*b-n)%2===0&&S.filter(x=>/^Best 2nd/.test(x)).length===n-b){const w=(2*b-n)/2,bests=S.filter(x=>/^Best 2nd/.test(x));P=[];
+      for(let i=0;i<w;i++)P.push(W(i),W(b-1-i));for(let i=w;i<b-w;i++)P.push(W(i),bests[i-w])}
+    if(P&&P.length===n)cur=P}
   while(cur.length>1){const [nm,ab]=RN(k),rd=[],nx=[];let no=0;
     for(let i=0;i<cur.length;i+=2){const a=cur[i],b2=cur[i+1];if(a&&b2){no++;rd.push({a,b:b2,no});nx.push({w:true,no})}else nx.push({bye:a||b2})}
     const multi=rd.length>1;rounds.push(rd.map(m=>({st:nm+(multi?' '+m.no:''),t:m.a+' vs '+m.b})));
