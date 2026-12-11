@@ -691,7 +691,7 @@ function simHTML(){
 <label><b>Court price per hour</b><input id="schprice" type="number" min="0" step="any" inputmode="decimal" placeholder="optional" value="${SIM.schp||''}"></label>
 </div>
 <p class="note">30 minutes is suggested, to leave enough time for warm-ups and longer games. Your entries are saved on this device and stay after a refresh or a site update, until you press Reset to sample.</p>
-<div class="simrow"><button class="primary" id="schgo">🗓️ Make the schedule</button><button id="schpdf1">📄 Tournament schedule (PDF)</button><button id="schpdf2">📄 Schedule per category (PDF)</button><button id="schreset" type="button">↺ Reset to sample</button></div>
+<div class="simrow"><button class="primary" id="schgo">🗓️ Make the schedule</button><button id="schpdf1">📄 Tournament schedule (PDF)</button><button id="schpdf2">📄 Schedule per category (PDF)</button><button id="schpdf3">📄 Schedule grid (PDF)</button><button id="schreset" type="button">↺ Reset to sample</button></div>
 <div id="schmsg" role="status" class="note"></div>
 </div><div id="schout"></div></div>
 <div id="tab-pair" hidden><h1>Player Pairing Checker</h1><p class="note">Type the names of two players to see which level they can play together. It goes by the higher of the two players' current levels.</p>
@@ -1012,11 +1012,11 @@ function schDocData(R){R.slots.forEach((row,i)=>row.forEach((m,c)=>{m.court=c+1;
 function schTitle(){const n=String(SIM.schn||'').trim();return n?n:'Tournament'}
 let schImgs;
 function schLoadImgs(){if(!schImgs){const g=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});schImgs=Promise.all([g('logo.png'),g('logo-wm.png')]).catch(e=>{schImgs=null;throw e})}return schImgs}
-async function schPages(kind){const R=schRun();if(!R)return null;
+async function schPages(kind){schBuild({deep:1});const R=schRun();if(!R)return null;
   try{await Promise.all(['800 40px "Barlow Condensed"','700 20px Barlow','600 20px Barlow','400 20px Barlow'].map(f=>document.fonts.load(f)))}catch(e){}
-  const [logo,wm]=await schLoadImgs();const D=schDocData(R),W=1240,H=1754,MX=64,FOOT=H-80,NAVY='#2a1f78',YEL='#f7d417',RED='#d62828',INK='#1b1b2f',MUT='#5d5b73';
+  const [logo,wm]=await schLoadImgs();const D=schDocData(R),LS=kind==='grid',W=LS?1754:1240,H=LS?1240:1754,MX=LS?48:64,FOOT=H-80,NAVY='#2a1f78',YEL='#f7d417',RED='#d62828',INK='#1b1b2f',MUT='#5d5b73';
   const CF='"Barlow Condensed","Arial Narrow",sans-serif',BF='Barlow,Arial,sans-serif';
-  const title=kind==='cat'?'Schedule per Category':'Order of Play',big=kind==='cat'?schTitle():schTitle()+' Schedule';
+  const title=kind==='cat'?'Schedule per Category':kind==='grid'?'Schedule Grid':'Order of Play',big=kind==='cat'?schTitle():schTitle()+' Schedule';
   const date=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
   const info=`Starts ${R.tm(0)} · ${R.courts} court${R.courts>1?'s':''} · ${R.mins} min per game · ${R.M.length} games · ends about ${R.end}`;
   const pages=[];let x,y;
@@ -1034,7 +1034,23 @@ async function schPages(kind){const R=schRun();if(!R)return null;
     txt(info,MX,226,W-MX*2,`600 20px ${BF}`,MUT);y=256};
   const need=h=>{if(y+h>FOOT){page();return true}return false};
   page();
-  if(kind==='oop'){const cols=[[MX,'No.',70],[MX+80,'Court',90],[MX+180,'Category',150],[MX+340,'Stage',190],[MX+540,'Match',W-MX-540-MX]];
+  if(kind==='grid'){const n=R.courts,TW=92,CW=(W-MX*2-TW*4)/n,NW=Math.min(34,Math.round(CW*.22)),LGR=Math.ceil(R.C.length/2),RH=Math.max(22,Math.min(n>12?30:34,Math.floor((FOOT-256-36-30-18-LGR*28-30)/(R.slots.length+1)))),fs=Math.max(11,Math.min(16,Math.round(CW/9)));
+    const XC=c=>MX+TW*2+c*CW,XR=MX+TW*2+n*CW;
+    const head=()=>{x.fillStyle=NAVY;x.fillRect(MX,y,W-MX*2,36);[['Start',MX],['End',MX+TW],['Start',XR],['End',XR+TW]].forEach(([t,X])=>txt(t,X+TW/2,y+24,0,`700 16px ${BF}`,'#fff','center'));
+      for(let c=0;c<n;c++)txt('Court '+(c+1),XC(c)+CW/2,y+24,CW-6,`700 16px ${BF}`,'#fff','center');y+=36};
+    const grid=(y0,h)=>{x.strokeStyle=INK;x.lineWidth=1.2;x.strokeRect(MX,y0,W-MX*2,h);x.beginPath();[MX+TW,MX+TW*2,...Array.from({length:n-1},(_,c)=>XC(c+1)),XR,XR+TW].forEach(X=>{x.moveTo(X,y0);x.lineTo(X,y0+h)});for(let c=0;c<n;c++){x.moveTo(XC(c)+NW,y0);x.lineTo(XC(c)+NW,y0+h)}x.stroke()};
+    head();
+    R.slots.forEach((row,i)=>{if(need(RH))head();const T=[R.tm(i),R.tm(i+1)];
+      [[T[0],MX],[T[1],MX+TW],[T[0],XR],[T[1],XR+TW]].forEach(([t,X])=>txt(t,X+TW/2,y+RH/2+6,TW-6,`700 ${fs}px ${BF}`,INK,'center'));
+      for(let c=0;c<n;c++){const m=row[c],X=XC(c);if(m){x.fillStyle=SCH_COL[m.ci%SCH_COL.length];x.fillRect(X+NW,y,CW-NW,RH);txt(String(m.no),X+NW/2,y+RH/2+6,NW-4,`700 ${fs-1}px ${BF}`,MUT,'center');
+          {const f=`${m.ko?800:600} ${fs}px ${m.ko?CF:BF}`;let t=schCell(R,m);x.font=f;if(m.ko&&x.measureText(t).width>CW-NW-8)t=`${R.C[m.ci].name} · ${m.stage.replace('Quarterfinal','QF').replace('Semifinal','SF').replace('Final','FINAL')}`;txt(t,X+NW+(CW-NW)/2,y+RH/2+6,CW-NW-8,f,INK,'center')}}
+        else if(i>=R.cEnd[c])txt('Free',X+NW+(CW-NW)/2,y+RH/2+6,0,`italic 400 ${fs}px ${BF}`,MUT,'center')}
+      grid(y,RH);y+=RH});
+    if(need(RH))head();x.fillStyle='#efedf9';x.fillRect(MX,y,W-MX*2,RH);txt('Court free from',MX+TW,y+RH/2+6,TW*2-8,`700 ${fs}px ${BF}`,NAVY,'center');
+    for(let c=0;c<n;c++)txt(R.tm(R.cEnd[c]),XC(c)+CW/2,y+RH/2+6,CW-8,`700 ${fs}px ${BF}`,NAVY,'center');x.strokeStyle=INK;x.lineWidth=1.2;x.strokeRect(MX,y,W-MX*2,RH);y+=RH+18;
+    {const cw=(W-MX*2)/2;R.C.forEach((c,ci)=>{const X=MX+(ci%2)*cw,Y=y+Math.floor(ci/2)*28;rr(X,Y,70,22,11,SCH_COL[ci%SCH_COL.length],INK);txt(c.name,X+35,Y+17,62,`800 16px ${CF}`,INK,'center');txt(schSum(c,true),X+80,Y+17,cw-90,`500 13px ${BF}`,INK)});y+=LGR*28+4}
+    txt(`Court time: ${schH(R.ch)} court-hours if each court is released after its last game.`,MX,y+20,W-MX*2,`700 17px ${BF}`,NAVY);y+=32;
+  }else if(kind==='oop'){const cols=[[MX,'No.',70],[MX+80,'Court',90],[MX+180,'Category',150],[MX+340,'Stage',190],[MX+540,'Match',W-MX-540-MX]];
     const head=()=>{rr(MX,y,W-MX*2,40,10,NAVY);cols.forEach(([X,t])=>txt(t,X+12,y+27,0,`700 18px ${BF}`,'#fff'));y+=48};head();
     R.slots.forEach((row,i)=>{if(need(52+46))head();
       rr(MX,y,W-MX*2,42,10,'#efedf9');txt(`${R.tm(i)} – ${R.tm(i+1)}`,MX+14,y+29,500,`800 24px ${CF}`,NAVY);txt(`${row.length} game${row.length>1?'s':''}`,W-MX-14,y+28,0,`600 17px ${BF}`,MUT,'right');y+=48;
@@ -1069,9 +1085,9 @@ async function schPages(kind){const R=schRun();if(!R)return null;
   return pages}
 async function schPdf(kind){const pages=await schPages(kind);if(!pages)return null;const enc=new TextEncoder(),parts=[],off=[];let len=0;
   const add=b=>{if(typeof b==='string')b=enc.encode(b);parts.push(b);len+=b.length};const obj=(n,body)=>{off[n]=len;add(`${n} 0 obj\n`);body.forEach(add);add('\nendobj\n')};
-  add('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');const N=pages.length,PW=595.28,PH=841.89;
+  add('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');const N=pages.length;
   obj(1,['<< /Type /Catalog /Pages 2 0 R >>']);obj(2,[`<< /Type /Pages /Count ${N} /Kids [${pages.map((_,i)=>`${3+i*3} 0 R`).join(' ')}] >>`]);
-  for(let i=0;i<N;i++){const cv=pages[i],jpg=new Uint8Array(await (await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.9))).arrayBuffer()),p=3+i*3,cs=`q ${PW} 0 0 ${PH} 0 0 cm /Im0 Do Q`;
+  for(let i=0;i<N;i++){const cv=pages[i],PW=cv.width>cv.height?841.89:595.28,PH=cv.width>cv.height?595.28:841.89,jpg=new Uint8Array(await (await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.9))).arrayBuffer()),p=3+i*3,cs=`q ${PW} 0 0 ${PH} 0 0 cm /Im0 Do Q`;
     obj(p,[`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im0 ${p+2} 0 R >> >> /Contents ${p+1} 0 R >>`]);
     obj(p+1,[`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`]);
     obj(p+2,[`<< /Type /XObject /Subtype /Image /Width ${cv.width} /Height ${cv.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`,jpg,'\nendstream'])}
@@ -1199,6 +1215,7 @@ function pairRun(){const o=$('#pairout'),A=pairPick(1),Bq=pairPick(2);
 function bindCalc(){pairBind();schRowsDraw();$('#schreset').addEventListener('click',()=>{try{localStorage.removeItem(SCH_KEY)}catch(e){}SIM.schRows=null;SIM.schc=SCH_DC;SIM.schs=SCH_DS;SIM.schm=30;SIM.schp=0;SIM.schn=SCH_DN;$('#schname').value=SCH_DN;$('#schcourts').value=SCH_DC;$('#schstart').value=SCH_DS;$('#schmin').value='30';$('#schprice').value='';schRowsDraw();schRun();$('#schmsg').textContent='Reset to the sample. Your own entries are cleared.'});$('#schgo').addEventListener('click',schRun);['#schcats','#schcourts','#schstart','#schmin','#schuse','#schprice','#schname'].forEach(id=>$(id).addEventListener('change',schRun));$('#schadd').addEventListener('click',()=>{schRowsRead();SIM.schRows.push({n:'',b:2,p:4,k:'sf'});schRowsDraw();const ins=$('#schcats').querySelectorAll('.schc input[data-f=n]');ins[ins.length-1].focus()});$('#schcats').addEventListener('change',e=>{if(e.target.matches('[data-f=q],[data-f=r],[data-f=b],[data-f=p]')){schRowsRead();schRowsDraw();schRun()}});$('#schcats').addEventListener('click',e=>{const x=e.target.closest('.schx');if(!x)return;schRowsRead();SIM.schRows.splice(+x.dataset.x,1);schRowsDraw();schRun()});
   $('#schpdf1').addEventListener('click',()=>{if(!schRun())return;$('#schmsg').textContent='Preparing the PDF…';simDownload(schTitle()+' Schedule.pdf',()=>schPdf('oop'),$('#schmsg'))});
   $('#schpdf2').addEventListener('click',()=>{if(!schRun())return;$('#schmsg').textContent='Preparing the PDF…';simDownload(schTitle()+' - Schedule per Category.pdf',()=>schPdf('cat'),$('#schmsg'))});
+  $('#schpdf3').addEventListener('click',()=>{if(!schRun())return;$('#schmsg').textContent='Preparing the PDF…';simDownload(schTitle()+' - Schedule Grid.pdf',()=>schPdf('grid'),$('#schmsg'))});
   $('#schtpl').addEventListener('click',()=>simDownload('PSSQ tournament setup template.xlsx',schTplXlsx,$('#schmsg')));
   $('#schtplup').addEventListener('click',()=>$('#schtplf').click());
   $('#schtplf').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const m=$('#schmsg');try{const n=schTplApply(await simReadXlsx(await f.arrayBuffer()));schRun();m.textContent=`✅ Setup loaded: ${n} categor${n>1?'ies':'y'}. Check the rows, then make the schedule.`}catch(er){m.textContent='⚠️ '+(er&&er.message&&!/^load$/.test(er.message)?er.message:'Could not read that file.')}});
