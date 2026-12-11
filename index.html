@@ -827,7 +827,7 @@ ${canEdit?`<p class="ownonly">🔒 Only you can see the breakdown below.</p><tab
 const SCH_COL=['#a9c7ff','#ffb3cf','#b2f2bb','#ffd8a8','#d0bfff','#99e9f2','#ffec99','#ffa8a8','#c0eb75','#eebefa','#ced4da','#ffc078'];
 function schCell(R,m){const c=R.C[m.ci];return m.ko?`${c.name} - ${m.stage.toUpperCase()}`:c.real?m.txt:m.txt.replace(/([A-Z]+\d+) vs ([A-Z]+\d+)/,(_,a,b)=>`${c.name}-${a} vs ${c.name}-${b}`)}
 const SCH_DEF=[{n:'MDC',b:2,p:4,q:'t2',x:1},{n:'MDD',b:4,p:4,q:'t2',x:1},{n:'WDE',b:3,p:4,q:'t1b',x:1}];
-const SCH_Q=[['t1','Top 1 per bracket'],['t2','Top 1 & 2 per bracket'],['t1b','Top 1 + best 2nd'],['cus','Custom number']];
+const SCH_Q=[['t1','Top 1 per bracket'],['t2','Top 1 & 2 per bracket'],['t1b','Top 1 + best 2nd'],['cus','Custom number'],['fin','Final only (top 2)']];
 function schRowsDraw(){const rows=SIM.schRows||(SIM.schRows=SCH_DEF.map(r=>({...r})));
   rows.forEach(r=>{if(!r.q){r.q='t2';r.x=1}});
   $('#schcats').innerHTML=`<div class="schh"><span>Category</span><span>Brackets</span><span>Pairs per bracket</span><span>Who goes to the knockout stage</span><span>How many</span><span></span></div>`+rows.map((r,i)=>`<div class="schc" data-i="${i}"><label><span class="schl">Category</span><input data-f="n" maxlength="20" value="${esc(r.n)}" placeholder="e.g. MDA"></label><label><span class="schl">Brackets</span><input data-f="b" type="number" min="1" max="16" inputmode="numeric" value="${r.b}"></label><label><span class="schl">Pairs per bracket</span><input data-f="p" type="number" min="2" max="8" inputmode="numeric" value="${r.p}"></label><label class="schk"><span class="schl">Who goes to the knockout stage</span><select data-f="q">${SCH_Q.map(([v,t])=>`<option value="${v}"${r.q===v?' selected':''}>${t}</option>`).join('')}</select></label><label class="schn"><span class="schl">${r.q==='cus'?'Qualifiers':r.q==='t1b'?'Best 2nd places':'How many'}</span><input data-f="x" type="number" min="1" max="64" inputmode="numeric" value="${r.x||1}"${r.q==='cus'||r.q==='t1b'?'':' disabled'} title="${r.q==='cus'?'Total number of pairs that go to the knockout stage':r.q==='t1b'?'How many of the best 2nd-place pairs also qualify':'Not needed for this option'}"></label><button type="button" class="schx" data-x="${i}" aria-label="Remove category"${rows.length<2?' disabled':''}>✕</button></div>`).join('')}
@@ -836,6 +836,7 @@ const SCH_ORD=n=>['1st','2nd','3rd','4th','5th','6th','7th','8th'][n]||(n+1)+'th
 function schQual(c){const b=c.b,p=c.p,L=(r,g)=>b>1?SCH_ORD(r)+' '+GL(g):SCH_ORD(r);let want,desc;
   if(c.q==='t1'){want=b;desc='Top 1 of each bracket'}else if(c.q==='t2'){want=2*b;desc='Top 1 and 2 of each bracket'}
   else if(c.q==='t1b'){const x=Math.min(c.x||1,b);want=b+x;desc=x>1?`Top 1 of each bracket + the ${x} best 2nd places`:'Top 1 of each bracket + the best 2nd place'}
+  else if(c.q==='fin'){want=2;desc=c.b===1?'Final only: 1st vs 2nd':c.b===2?'Final only: the 2 bracket winners':'Final only: the 2 best bracket winners'}
   else{want=c.x||2;desc=`${want} qualifiers`}
   want=Math.min(want,b*p);const seeds=[];
   for(let r=0;r<p&&seeds.length<want;r++){const left=want-seeds.length;if(left>=b)for(let g=0;g<b;g++)seeds.push(L(r,g));else for(let k=0;k<left;k++)seeds.push(b>1?`Best ${SCH_ORD(r)} #${k+1}`:SCH_ORD(r))}
