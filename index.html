@@ -590,7 +590,7 @@ window.claude?.use?.('db').then(async d=>{
 }).catch(()=>{});
 // ===== Bracket simulator =====
 const SIM={pairs:[],groups:null,mode:'random',note:''};
-const SCH_KEY='pssq-sched';try{const v=JSON.parse(localStorage.getItem(SCH_KEY)||'null');if(v&&Array.isArray(v.rows)&&v.rows.length&&!(v.rows.map(r=>r.n+r.b+r.p+r.r+(r.names||[]).length).join()==='MDC24sf0,MDD44qf0,WDE34sf0'&&+v.c===3&&v.s==='08:00'&&!v.n)){SIM.schRows=v.rows;SIM.schc=v.c;SIM.schs=v.s;SIM.schm=v.m;SIM.schp=v.p;SIM.schn=v.n||''}}catch(e){}
+const SCH_KEY='pssq-sched';try{const v=JSON.parse(localStorage.getItem(SCH_KEY)||'null');if(v&&Array.isArray(v.rows)&&v.rows.length&&!(['MDC24sf0,MDD44qf0,WDE34sf0|3|08:00','MxdF34sf12,MDE34sf12,WDE14f4|4|14:00'].includes(v.rows.map(r=>r.n+r.b+r.p+r.r+(r.names||[]).length).join()+'|'+v.c+'|'+v.s))){SIM.schRows=v.rows;SIM.schc=v.c;SIM.schs=v.s;SIM.schm=v.m;SIM.schp=v.p;SIM.schn=v.n||''}}catch(e){}
 function schSave(){try{localStorage.setItem(SCH_KEY,JSON.stringify({rows:SIM.schRows,c:SIM.schc,s:SIM.schs,m:SIM.schm,p:SIM.schp,n:SIM.schn||''}))}catch(e){}}
 function simSizes(n){
   if(n<3)return null;
@@ -665,7 +665,7 @@ function simHTML(){
 <p class="note">How many games one tournament category will have, and how many tubes of shuttlecocks to buy.</p>
 <div class="simbox calc">
 <label><b>Number of pairs</b><input id="spairs" type="number" min="2" max="200" inputmode="numeric" value="${SIM.sp||16}"></label>
-<label><b>Extra tubes</b><input id="cext" type="number" min="0" max="100" inputmode="numeric" value="${SIM.ce??5}"><span class="note">💡 5 extra tubes are added as a buffer. You can reduce this if you have spare shuttlecocks or expect fewer games.</span></label>
+<label><b>Extra tubes</b><input id="cext" type="number" min="0" max="100" inputmode="numeric" value="${SIM.ce??5}"><span class="note" id="cexth"></span></label>
 <details class="cmore"${canEdit?'':' hidden'}><summary>Assumptions you can change 🔒</summary>
 <label>Shuttlecocks per game<input id="cspg" type="number" min="1" max="20" value="${SIM.cs||3}"></label>
 <label>Shuttlecocks per tube<input id="cspt" type="number" min="1" max="50" value="${SIM.ct||12}"></label>
@@ -815,10 +815,10 @@ function calcRows(G){return `${G.added?`<tr><th>Pairs used</th><td>${G.n} + ${G.
 const cnum=id=>Math.max(0,Math.floor(+($(id).value)||0));
 function shutRun(){const n=cnum('#spairs'),spg=Math.max(1,cnum('#cspg')),spt=Math.max(1,cnum('#cspt')),ext=cnum('#cext');SIM.sp=n;SIM.cs=spg;SIM.ct=spt;SIM.ce=ext;const o=$('#shutout');
   if(n<4){o.innerHTML='<p class="simwarn">Enter at least 4 pairs.</p>';return}
-  const G=calcGames(n),shut=G.games*spg,base=Math.ceil(shut/spt),tubes=base+ext;
+  const G=calcGames(n),shut=G.games*spg,base=Math.ceil(shut/spt),tubes=base+ext;{const h=$('#cexth');if(h)h.textContent=ext?`💡 ${ext} extra tube${ext>1?'s are':' is'} added as a buffer. You can reduce this if you have spare shuttlecocks or expect fewer games.`:'💡 No extra tubes added. Adding a few is safer, in case of extra games or broken shuttlecocks.'}
   o.innerHTML=`<div class="calcres"><div class="cbig"><span class="ck">Estimated Total Games</span><span class="cv">${G.games}</span><span class="note">${G.g} group${G.g>1?'s':''} of 4, then semifinals and a final${G.added?` (${G.n} pairs + ${G.added} TBA)`:''}</span></div><div class="cbig"><span class="ck">Tubes to buy</span><span class="cv">${tubes}</span><span class="note">${canEdit?`${G.games} games × ${spg} = ${shut} shuttlecocks = ${base} tubes, + ${ext} extra`:`includes ${ext} extra tube${ext===1?'':'s'}`}</span></div></div>
 ${canEdit?`<p class="ownonly">🔒 Only you can see the breakdown below.</p><table class="ctab"><tbody>${calcRows(G)}<tr><th>Shuttlecocks (games × ${spg})</th><td>${shut}</td></tr><tr><th>Tubes (${spt} per tube) + ${ext} extra</th><td><b>${tubes}</b></td></tr></tbody></table>
-`:''}<p class="note">Assumes groups of 4 pairs playing round robin, followed by semifinals and a final (no 3rd-place match)${canEdit?`, and ${spg} shuttlecocks per game`:''}. This is a preliminary plan to help you picture your upcoming tournament, not a final figure.</p>`}
+`:''}<p class="note">Assumes groups of 4 pairs playing round robin, followed by semifinals and a final (no 3rd-place match), using ${spg} shuttlecock${spg>1?'s':''} per game and ${spt} shuttlecocks per tube. This is a preliminary plan to help you picture your upcoming tournament, not a final figure.</p>`}
 function courtRun(){const n=cnum('#kpairs'),courts=Math.max(1,cnum('#kcourts'));SIM.kp=n;SIM.kc=courts;const o=$('#courtout');
   if(n<4){o.innerHTML='<p class="simwarn">Enter at least 4 pairs.</p>';return}
   const G=calcGames(n),hrs=m=>Math.ceil(G.games*m/60/courts),cs=courts>1?'s':'';
@@ -827,10 +827,8 @@ ${canEdit?`<p class="ownonly">🔒 Only you can see the breakdown below.</p><tab
 <p class="note">Results are based on 30 minutes or 25 minutes per game${canEdit?', rounded up to whole hours, with groups of 4 pairs followed by semifinals and a final (no 3rd-place match)':''}. This is a preliminary plan to help you picture your upcoming tournament, not a final figure.</p>`}
 const SCH_COL=['#a9c7ff','#ffb3cf','#b2f2bb','#ffd8a8','#d0bfff','#99e9f2','#ffec99','#ffa8a8','#c0eb75','#eebefa','#ced4da','#ffc078'];
 function schCell(R,m){const c=R.C[m.ci];return m.ko?`${c.name} - ${m.stage.toUpperCase()}`:c.real?m.txt:m.txt.replace(/([A-Z]+\d+) vs ([A-Z]+\d+)/,(_,a,b)=>`${c.name}-${a} vs ${c.name}-${b}`)}
-const SCH_DEF=[{n:'MxdF',b:3,p:4,r:'sf',q:'std',x:4,names:['Mhidz & Van','Robert & Malyn','Shy & Borbs','Arman & Francine','Wilson & Lyza','Ivan & Glenda','Jade & Jordan','Azil & Lordy','Vic & Maya','SLOT 12','Krissy & Hazel','Brihanna & Kurt']},
- {n:'MDE',b:3,p:4,r:'sf',q:'std',x:4,names:['Randel & LJ','James J. & Nino','Yach & Jaime','Junjun & Reymart','Mike & Ian','Edbert & AJ','Emman & Cloud','Vino & Nep','Jilgeous & Cris','Eivhon & Buls','Bryan M. & Jia','Delta & Vince']},
- {n:'WDE',b:1,p:4,r:'f',q:'std',x:2,names:['Dhee & Joan','C-Laaa & Tep','Shyr & Ron','MJ & Ivy']}];
-const SCH_DC=4,SCH_DS='14:00',SCH_DN='PSSQ Tournament';
+const SCH_DEF=[['A',3,'sf'],['B',3,'qf'],['C',4,'sf'],['D',3,'sf'],['E',1,'f'],['F',2,'sf'],['G',4,'sf'],['H',4,'sf']].map(([n,b,r])=>({n,b,p:4,r,q:'std',x:{sf:4,qf:8,f:2}[r]}));
+const SCH_DC=10,SCH_DS='13:00',SCH_DN='PSSQ Tournament';
 const SCH_R={qf:[8,'Quarterfinal'],sf:[4,'Semifinal'],f:[2,'Final']};
 const SCH_ORD=n=>['1st','2nd','3rd','4th','5th','6th','7th','8th'][n]||(n+1)+'th';
 function schDesc(b,want){if(b===1)return want===2?'1st and 2nd of the bracket':`Top ${want} of the bracket`;const k=Math.floor(want/b),rem=want%b;
@@ -857,6 +855,7 @@ function schKO(c){const Q=schQual(c),S=Q.seeds,n=S.length;if(n<2)return{rounds:[
     const multi=rd.length>1;rounds.push(rd.map(m=>({st:nm+(multi?' '+m.no:''),t:m.a+' vs '+m.b})));
     cur=nx.map(x=>x.bye!==undefined?x.bye:'Winner '+ab+(multi?x.no:''));k/=2}
   return{rounds:rounds.filter(r=>r.length),Q,size,byes:size-n}}
+const SCH_DEEP=new Map();
 function schBuild(ov){ov=ov||{};schRowsRead();const courts=ov.courts||Math.max(1,Math.min(20,cnum('#schcourts'))),mins=ov.mins||+$('#schmin').value||30,st=($('#schstart').value||'08:00').split(':').map(Number);
   const C=SIM.schRows.filter(r=>r.n).map(r=>{const nm=r.names||[],real=nm.length>0;return{name:r.n,b:r.b,p:r.p,r:r.r,q:r.q,x:r.x,real,groups:Array.from({length:r.b},(_,g)=>Array.from({length:r.p},(_,i)=>nm[g*r.p+i]||(real?r.n+'-':'')+GL(g)+(i+1)))}});
   if($('#schuse').checked&&SIM.groups&&SIM.groups.length)C.push({name:String(SIM.name||'').trim().slice(0,20)||'My draw',b:SIM.groups.length,p:Math.max(...SIM.groups.map(g=>g.length)),r:'sf',q:'std',x:4,groups:SIM.groups.map(g=>g.map(simName)),real:true});
@@ -899,12 +898,71 @@ function schBuild(ov){ov=ov||{};schRowsRead();const courts=ov.courts||Math.max(1
   {const base=C.map((c,ci)=>ci).sort((a,b)=>KD[b]-KD[a]||M.filter(m=>m.ci===b).length-M.filter(m=>m.ci===a).length),perms=[base,base.slice().reverse()];
    let sd=99;const rr=()=>{sd=(sd*1103515245+12345)>>>0;return sd/4294967296};for(let i=0;i<(ov.fast?4:Math.min(30,4*C.length*C.length));i++){const a=base.slice();for(let j=a.length-1;j>0;j--){const k=Math.floor(rr()*(j+1));[a[j],a[k]]=[a[k],a[j]]}perms.push(a)}
    perms.forEach((pm,i)=>{const ord=[];pm.forEach((ci,k)=>ord[ci]=k);for(const cat of [400,150]){const r=plan2({seed:i*31+7,r1:300,both:40,st:60,cr:0,rd:2,nz:i%2?15:0,ord,cat});if(better(r))best=r}})}
+  // Block planner: each bracket is placed as a whole, using a pattern of game times that already keeps every pair's
+  // rest at 1 or 2 games (for brackets of 3, one pair must rest 3). Brackets are packed into the court grid at the
+  // earliest time that fits, then each category's knockout rounds follow as soon as the rest rule allows. Many orders
+  // are tried and the shortest day wins.
+  const SHP={},shapes=(G,p)=>{const key=p+':'+G.map(g=>g.join('-')).join(',');if(SHP[key])return SHP[key];
+    const mr=p===3?3:2,gp=Array.from({length:p},()=>[]);G.forEach(([a,b],i)=>{gp[a].push(i);gp[b].push(i)});
+    const S=p===2?0:p===3?5:7,off=Array(G.length).fill(-1),out=[],seen=new Set();
+    const ok=i=>{const [a,b]=G[i];for(const q of [a,b]){const v=gp[q].map(j=>off[j]).filter(o=>o>=0).sort((x,y)=>x-y);for(let k=1;k<v.length;k++){if(v[k]-v[k-1]<2)return false}
+      if(v.length===gp[q].length)for(let k=1;k<v.length;k++)if(v[k]-v[k-1]>mr+1)return false;if(v.length>1&&v[v.length-1]-v[0]>(gp[q].length-1)*(mr+1))return false}return true};
+    const dfs=i=>{if(out.length>=300)return;if(i===G.length){const mn=Math.min(...off);if(mn!==0)return;const k=off.join();if(seen.has(k))return;seen.add(k);
+        const span=Math.max(...off),use=Array(span+1).fill(0);off.forEach(o=>use[o]++);out.push({off:off.slice(),span,use});return}
+      for(let o=0;o<=S;o++){off[i]=o;if(ok(i))dfs(i+1)}off[i]=-1};
+    dfs(0);out.sort((x,y)=>x.span-y.span||Math.max(...y.use)-Math.max(...x.use));return SHP[key]=out};
+  const BR=[];{const idx=new Map();M.forEach((m,i)=>{if(m.ko)return;if(!idx.has(m.g)){idx.set(m.g,BR.length);BR.push({ci:m.ci,gm:[],G:[]})}const b=BR[idx.get(m.g)];b.gm.push(i);b.G.push([+m.a.split('|')[2],+m.b.split('|')[2]])})}
+  const KO=C.map((c,ci)=>{const r=[];M.forEach((m,i)=>{if(m.ko&&m.ci===ci)(r[m.ko-1]=r[m.ko-1]||[]).push(i)});return r});
+  const blockOK=BR.every(b=>{const p=new Set(b.G.flat()).size;return p<=4&&shapes(b.G,p).length>0});
+  const plan4=(ord,inter,sd)=>{let seed=(sd*2246822519+3)>>>0;const rnd=()=>{seed=(seed+0x6D2B79F5)>>>0;let t=seed;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
+    const cap=[],slot=Array(M.length),free=t=>courts-(cap[t]||0),gEnd=C.map(()=>-1),left=C.map((c,ci)=>BR.filter(b=>b.ci===ci).length);
+    const seq=[];if(inter){const q=ord.map(ci=>BR.filter(b=>b.ci===ci));while(q.some(x=>x.length))q.forEach(x=>{if(x.length)seq.push(x.shift())})}else ord.forEach(ci=>BR.forEach(b=>{if(b.ci===ci)seq.push(b)}));
+    for(const b of seq){const p=new Set(b.G.flat()).size,sh=shapes(b.G,p);let bestC=null;
+      for(let s=0;s<400&&!bestC;s++){const cands=[];for(const h of sh){if(h.use.every((u,o)=>free(s+o)>=u))cands.push(h)}
+        if(cands.length){const me=Math.min(...cands.map(h=>h.span)),top=cands.filter(h=>h.span===me);bestC=[s,top[sd?Math.floor(rnd()*top.length):0]]}}
+      const [s,h]=bestC;h.off.forEach((o,k)=>{slot[b.gm[k]]=s+o;cap[s+o]=(cap[s+o]||0)+1});gEnd[b.ci]=Math.max(gEnd[b.ci],s+h.span);
+      if(--left[b.ci]===0){let prev=gEnd[b.ci];for(const rd of KO[b.ci]){let e=prev;for(const i of rd){let t=prev+2;while(free(t)<1)t++;slot[i]=t;cap[t]=(cap[t]||0)+1;e=Math.max(e,t)}prev=e}}}
+    const n=Math.max(...slot)+1,slots=Array.from({length:n},()=>[]);M.forEach((m,i)=>slots[slot[i]].push(m));
+    const prev={};let over=0,sum=0,cnt=0;slots.forEach((row,i)=>row.forEach(m=>{if(m.ko)return;for(const k of [m.a,m.b]){if(prev[k]!==undefined){const r=i-prev[k]-1;sum+=r;cnt++;if(r>2)over++}prev[k]=i}}));
+    return{n,over,avg:cnt?sum/cnt:0,ch:schCH(slots,courts),sl:slot}};
+  if(blockOK){const base=C.map((c,ci)=>ci).sort((a,b)=>KD[b]-KD[a]||BR.filter(x=>x.ci===b).length-BR.filter(x=>x.ci===a).length),perms=[base,base.slice().reverse()];
+    let sd=7;const rr=()=>{sd=(sd*1103515245+12345)>>>0;return sd/4294967296};const NP=ov.fast?30:Math.max(60,Math.min(600,Math.round(60000/Math.max(1,M.length))));
+    for(let i=0;i<NP;i++){const a=base.slice();const sw=1+Math.floor(rr()*Math.max(1,a.length));for(let k=0;k<sw;k++){const x=Math.floor(rr()*a.length),y=Math.floor(rr()*a.length);[a[x],a[y]]=[a[y],a[x]]}perms.push(a)}
+    perms.forEach((pm,i)=>{for(const inter of [false,true]){const r=plan4(pm,inter,i);if(better(r))best=r}})}
+  // Search planner: for a target finish time T, every bracket gets a start time and a game pattern, and every knockout
+  // game a time. Random small moves (shift a bracket, change its pattern, move a knockout game) are kept when they
+  // reduce clashes (too many games for the courts, or a knockout round too soon), sometimes even when they don't, so the
+  // search can escape dead ends. A plan with no clashes for T is a valid day that ends at T.
+  const SH=BR.map(b=>shapes(b.G,new Set(b.G.flat()).size)),KOL=[];KO.forEach((rds,ci)=>rds.forEach((rd,j)=>rd.forEach(i=>KOL.push({ci,j,i}))));
+  const plan6=(T,sd,iters)=>{let seed=(sd*2654435761+5)>>>0;const rnd=()=>{seed=(seed+0x6D2B79F5)>>>0;let t=seed;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296},ri=n=>Math.floor(rnd()*n);
+    const bs=BR.map((b,k)=>{const h=ri(SH[k].length);return[ri(Math.max(1,T-SH[k][h].span-2*KD[b.ci])),h]}),ks=KOL.map(o=>T-1-2*(KD[o.ci]-1-o.j));
+    const pen=()=>{const use=Array(T).fill(0);let p=0;const gE=C.map(()=>-1);
+      bs.forEach(([s,h],k)=>{const sh=SH[k][h];sh.use.forEach((u,o)=>{if(s+o<T)use[s+o]+=u;else p+=u*3});gE[BR[k].ci]=Math.max(gE[BR[k].ci],s+sh.span)});
+      ks.forEach(t=>use[t]++);use.forEach(u=>{if(u>courts)p+=u-courts});
+      const mn=C.map(()=>[]),mx=C.map(()=>[]);KOL.forEach((o,q)=>{const t=ks[q];mn[o.ci][o.j]=Math.min(mn[o.ci][o.j]??99,t);mx[o.ci][o.j]=Math.max(mx[o.ci][o.j]??-1,t)});
+      C.forEach((c,ci)=>{let prev=gE[ci];for(let j=0;j<KD[ci];j++){p+=Math.max(0,prev+2-mn[ci][j])*2;prev=mx[ci][j]}});
+      if(p>0)return p*1000;let h=0,sm=0;for(let t=T-1;t>=0;t--){sm=Math.max(sm,use[t]);h+=sm-use[t]}return h};
+    let cur=pen(),Tm=2,it2=-1;
+    for(let it=0;it<iters&&(it2<0||it<it2);it++){if(it2<0&&cur<1000)it2=it+Math.min(iters-it,60000);Tm=cur>=1000?2000*(1-it/iters)+50:1.5*(1-(it-(it2-60000))/60000)+.05;let undo;
+      if(rnd()<.8||!KOL.length){const k=ri(BR.length),old=bs[k].slice();if(rnd()<.6){bs[k][0]=Math.max(0,Math.min(T-1,old[0]+(rnd()<.5?-1:1)*(1+ri(3))))}else{bs[k][1]=ri(SH[k].length)}undo=()=>{bs[k]=old}}
+      else{const q=ri(KOL.length),old=ks[q];ks[q]=Math.max(0,Math.min(T-1,old+(rnd()<.5?-1:1)*(1+ri(2))));undo=()=>{ks[q]=old}}
+      const np=pen();if(np<=cur||rnd()<Math.exp((cur-np)/Tm))cur=np;else undo()}
+    if(cur>=1000)return null;
+    const slot=Array(M.length);bs.forEach(([s,h],k)=>SH[k][h].off.forEach((o,g)=>slot[BR[k].gm[g]]=s+o));KOL.forEach((o,q)=>slot[o.i]=ks[q]);
+    let sh0=Math.min(...slot);const n=Math.max(...slot)+1-sh0,slots=Array.from({length:n},()=>[]);M.forEach((m,i)=>{slot[i]-=sh0;slots[slot[i]].push(m)});
+    const prev={};let over=0,sum=0,cnt=0;slots.forEach((row,i)=>row.forEach(m=>{if(m.ko)return;for(const k of [m.a,m.b]){if(prev[k]!==undefined){const r=i-prev[k]-1;sum+=r;cnt++;if(r>2)over++}prev[k]=i}}));
+    return{n,over,avg:cnt?sum/cnt:0,ch:schCH(slots,courts),sl:slot}};
+  const key=JSON.stringify([courts,C.map(c=>[c.b,c.p,c.r,c.q,c.x])]),dc=SCH_DEEP.get(key);let deep=false;
+  if(dc&&dc.sl.length===M.length){if(better(dc))best=dc;deep=true}
+  else if(blockOK&&ov.deep){const LB=Math.ceil(M.length/courts),t0=Date.now();
+    for(let T=best.n-1;T>=LB&&Date.now()-t0<3500;T--){let hit=null;for(let i=0;i<12&&!hit&&Date.now()-t0<3500;i++){const r=plan6(T,i,i<2?150000:400000);if(r&&r.over<=best.over&&r.n<=T)hit=r}if(!hit)break;best=hit;T=hit.n}
+    SCH_DEEP.set(key,best);deep=true}
   M.forEach((m,i)=>m.slot=best.sl[i]);const slots=Array.from({length:best.n},()=>[]);M.forEach(m=>slots[m.slot].push(m));
   const restAvg=best.avg,restOver=best.over;
   let no=0;slots.forEach(row=>row.forEach(m=>m.no=++no));
   const t0=st[0]*60+(st[1]||0),tm=i=>{const v=t0+i*mins,d=Math.floor(v/1440),h=Math.floor(v/60)%24,mm=v%60;return `${(h%12)||12}:${String(mm).padStart(2,'0')} ${h<12?'AM':'PM'}${d?(d>1?` (day ${d+1})`:' (next day)'):''}`};
   const cEnd=Array.from({length:courts},(_,c)=>{let l=-1;slots.forEach((row,i)=>{if(row.length>c)l=i});return l+1});
-  return{C,M,slots,courts,mins,tm,t0,cEnd,ch:cEnd.reduce((a,b)=>a+b,0)*mins/60,dur:slots.length*mins,end:tm(slots.length),idle:slots.reduce((t,r)=>t+courts-r.length,0),restAvg,restOver}}
+  return{key,deep,deepable:blockOK&&!ov.fast,C,M,slots,courts,mins,tm,t0,cEnd,ch:cEnd.reduce((a,b)=>a+b,0)*mins/60,dur:slots.length*mins,end:tm(slots.length),idle:slots.reduce((t,r)=>t+courts-r.length,0),restAvg,restOver}}
 function schCH(slots,courts){let t=0;for(let c=0;c<courts;c++){let l=-1;slots.forEach((row,i)=>{if(row.length>c)l=i});t+=l+1}return t}
 function schSum(c,plain){const g=c.b*c.p*(c.p-1)/2,K=c.K,n=K.Q.seeds.length,ko=K.rounds.reduce((t,r)=>t+r.length,0),nm=K.rounds.map(r=>r[0].st.replace(/ \d+$/,'')).join(', ');const B=x=>plain?x:`<b>${x}</b>`;
   const W=K.Q.short?` ⚠️ Not enough pairs for a ${K.Q.round.toLowerCase()} (${K.Q.N} needed).`:'';return `${c.b} bracket${c.b>1?'s':''} × ${c.p} pairs = ${g} bracket games. ${K.Q.desc}: ${n} ${n>1?'pairs qualify':'pair qualifies'}${n<2?', so the bracket winner is the champion (no knockout games)':` → ${nm}${K.byes?` (${K.byes} top seed${K.byes>1?'s get':' gets'} a bye to the next round)`:''}`}. Total: ${B((g+ko)+' games')}.${W}`}
@@ -915,6 +973,7 @@ function schHint(R){const late=R.t0+R.dur>1440,long=R.dur>10*60;if(!late&&!long)
 const schH=x=>String(+x.toFixed(2));
 function schCost(R){const p=SIM.schp||0,full=R.courts*R.slots.length*R.mins/60,save=full-R.ch,money=v=>(+v.toFixed(2)).toLocaleString('en-US');
   return `<div class="cbig"><span class="ck">Court time to book</span><span class="cv">${schH(R.ch)} h</span><span class="note">${R.cEnd.some(e=>e<R.slots.length)?`if each court is released after its last game (see “Court free from” under the schedule). Keeping all ${R.courts} courts until the end would be ${schH(full)} h, so ${schH(save)} h less.`:`all ${R.courts} court${R.courts>1?'s':''} are used until the end.`}${p?` Cost: about ${money(R.ch*p)} at ${money(p)} per court-hour${save>0?` (${money(full*p)} if all courts are kept until the end)`:''}.`:' Enter a court price per hour to see the cost.'}</span></div>`}
+let SCH_T;
 function schRun(){const o=$('#schout'),msg=$('#schmsg');SIM.schc=cnum('#schcourts');SIM.schs=$('#schstart').value;SIM.schm=+$('#schmin').value||30;SIM.schp=+$('#schprice').value||0;SIM.schn=$('#schname').value.trim();schRowsRead();schSave();
   $('#schusel').hidden=!(SIM.groups&&SIM.groups.length);
   const R=schBuild();if(!R.C.length){o.innerHTML='';msg.textContent='Add at least one category with a name.';return null}msg.textContent='';
@@ -924,6 +983,7 @@ ${schHint(R)}<table class="ctab"><tbody>${R.C.map(c=>`<tr><th>${esc(c.name)}</th
 <div class="schwrap"><table class="schtab schgrid"><thead><tr><th colspan="2">Time</th>${Array.from({length:R.courts},(_,i)=>`<th colspan="2">Court ${i+1}</th>`).join('')}<th colspan="2">Time</th></tr></thead><tfoot><tr><th colspan="2">Court free from</th>${R.cEnd.map(e=>`<th colspan="2">${R.tm(e)}</th>`).join('')}<th colspan="2"></th></tr></tfoot><tbody>${R.slots.map((row,i)=>{const T=`<td class="t">${R.tm(i)}</td><td class="t">${R.tm(i+1)}</td>`;return `<tr>${T}${Array.from({length:R.courts},(_,c)=>{const m=row[c];return m?`<td class="gn">${m.no}</td><td class="gm${m.ko?' ko':''}" style="--cc:${SCH_COL[m.ci%SCH_COL.length]}"${m.ko?` title="${esc(m.txt)}"`:''}>${esc(schCell(R,m))}</td>`:(i>=R.cEnd[c]?`<td class="gn"></td><td class="gm free">Free</td>`:`<td class="gn"></td><td class="gm rest">${row.length?'':'Rest'}</td>`)}).join('')}${T}</tr>`}).join('')}</tbody></table></div>
 <div class="schleg">${R.C.map((c,ci)=>`<span style="--cc:${SCH_COL[ci%SCH_COL.length]}">${esc(c.name)}</span>`).join('')}</div>
 <p class="note">Rest rule: after each game, a pair rests for 1 game (${R.mins} min), or 2 games at most, before playing again, so they get a break without wasting hours. Knockout rounds start after a 1-game rest. When no match can follow this rule, the court waits (shown as Rest or an empty cell).${R.restOver?` With these numbers, ${R.restOver} rest${R.restOver>1?'s':''} had to be longer than 2 games. Adding a court or changing the bracket sizes can fix this.`:` Every pair's rest here is 1 or 2 games.`} Each bracket plays round robin. Knockout pairings follow the usual seeding (bracket winners first, so 1st A meets the lowest qualifier), and the organizers can change them. This is a preliminary plan to help you picture your upcoming tournament, not a final schedule.</p>`;
+  clearTimeout(SCH_T);if(R.deepable&&!R.deep){msg.textContent='⏳ Looking for a tighter plan…';SCH_T=setTimeout(()=>{const R2=schBuild({deep:1});const ok=R2.slots.length<R.slots.length;schRun();$('#schmsg').textContent=ok?`✅ Found a tighter plan: all games done by ${R2.end} instead of ${R.end}.`:''},60)}
   return R}
 function schXlsx(){const R=schRun();if(!R)return null;const rows=[],F=R.C.map((c,ci)=>SCH_COL[ci%SCH_COL.length].slice(1).toUpperCase());
   R.slots.forEach((row,i)=>{const T=[{v:R.tm(i),s:4},{v:R.tm(i+1),s:4}];const r=[...T];for(let c=0;c<R.courts;c++){const m=row[c];r.push(m?{v:String(m.no),s:4}:{v:'',s:4},m?{v:schCell(R,m),s:5+m.ci}:{v:i>=R.cEnd[c]?'Free':row.length?'':'Rest',s:4})}rows.push(r.concat(T))});
