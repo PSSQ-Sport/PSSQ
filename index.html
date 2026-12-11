@@ -206,7 +206,7 @@ textarea{font:16px/1.5 Barlow,sans-serif;padding:10px;border-radius:8px;border:1
 .pairsec{border:2px solid color-mix(in srgb,#f7d417 55%,var(--line));box-shadow:0 6px 24px rgba(0,0,0,.18)}
 .pairsec>.tool{border-top:0}
 .pairbox label{display:grid;gap:6px;min-width:0}.pairbox input{width:100%!important;max-width:none!important;box-sizing:border-box}
-@media(min-width:1000px){.page.sim{max-width:1240px}.simpick.simtwo{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}.simtwo>.pairsec{grid-column:2;grid-row:1;position:sticky;top:calc(var(--navh,140px) + 12px);max-height:calc(100vh - var(--navh,140px) - 24px);overflow:auto}.simtwo>.simleft{grid-column:1;grid-row:1}}
+@media(min-width:1000px){.page.sim{max-width:1240px}.simpick.simtwo{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}.simtwo>.pairsec{grid-column:2;grid-row:1;position:sticky;top:calc(var(--navh,140px) + 12px);max-height:calc(100vh - var(--navh,140px) - 24px);overflow:auto}.simtwo>.simleft{grid-column:1;grid-row:1}.simtwo>.simright{grid-column:2;grid-row:1}}.simright{display:grid;gap:14px;align-content:start;min-width:0}.simright>.pairsec{position:static;max-height:none;overflow:visible;grid-column:auto;grid-row:auto}
 @media(max-width:600px){.pairsec>.phead{padding:16px}.pairbox{grid-template-columns:1fr}}
 
 .simsec>.tool>h1,.simsec>.tool>h1+.note{display:none}
@@ -635,13 +635,13 @@ const simName=p=>p[1]?`${p[0]} & ${p[1]}`:p[0];
 const GL=i=>{let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
 function simHTML(){
   return `<div class="page sim"><div id="tab-home"${SIM.tab&&SIM.tab!=='home'?' hidden':''}><h1 class="ethh"><img src="ethink.png" alt="eThink logo" width="56" height="56">eThink’s Simulators</h1><p class="note">Planning tools for PSSQ tournaments. Pick one:</p>
-<div class="simpick"><button data-tab="br"><span class="spi">🗂️</span><b>Bracket Simulator</b><span class="note">Enter or upload the pairs and draw the groups, with round-robin matches and saved history.</span></button>
-<button data-tab="games"><span class="spi">🔢</span><b>Estimated Total Games</b><span class="note">Work out how many games a tournament category will have from the number of pairs.</span></button>
-<button data-tab="shut"><span class="spi">🏸</span><b>Shuttlecock Calculator</b><span class="note">Work out how many tubes of shuttlecocks to buy for a tournament category.</span></button>
-<button data-tab="court"><span class="spi">⏱️</span><b>Court Calculator</b><span class="note">Work out how many hours to book each court for a tournament.</span></button>
-<button data-tab="sched"><span class="spi">🗓️</span><b>Schedule Simulator</b><span class="note">Plan which match goes on which court and at what time, so no pair plays two games in a row.</span></button>
+<div class="simpick"><button data-tab="br"><span class="spi">🗂️</span><b>Tournament Bracket Simulator</b><span class="note">Enter or upload the pairs and draw the groups, with round-robin matches and saved history.</span></button>
+<button data-tab="games"><span class="spi">🔢</span><b>Tournament Total Games</b><span class="note">Work out how many games a tournament category will have from the number of pairs.</span></button>
+<button data-tab="shut"><span class="spi">🏸</span><b>Tournament Shuttlecock Calculator</b><span class="note">Work out how many tubes of shuttlecocks to buy for a tournament category.</span></button>
+<button data-tab="court"><span class="spi">⏱️</span><b>Tournament Court Calculator</b><span class="note">Work out how many hours to book each court for a tournament.</span></button>
+<button data-tab="sched"><span class="spi">🗓️</span><b>Tournament Schedule Simulator</b><span class="note">Plan which match goes on which court and at what time, so no pair plays two games in a row.</span></button>
 <button data-tab="pair"><span class="spi">🤝</span><b>Pair Eligibility Checker</b><span class="note">Check if two players can pair up to play in a level.</span></button></div></div>
-<div id="tab-br"${SIM.tab==='br'?'':' hidden'}><button class="simback" data-tab="home">← All simulators</button><h1>Bracket Simulator</h1>
+<div id="tab-br"${SIM.tab==='br'?'':' hidden'}><button class="simback" data-tab="home">← All simulators</button><h1>Tournament Bracket Simulator</h1>
 <p class="note">Enter the pairs in the pool, or upload an Excel file, then draw the groups. Groups of 4 pairs are used when the pool is 4, 8, 12, 16, 20… pairs, groups of 5 when it is 5, 10, 15, 25, 30, 35…, and groups of 3 when it is 6 or 9 pairs. For any other number, TBA pairs are added to reach the next of these sizes.</p>
 <div class="simbox">
 <label for="simname"><b>Draw name</b> <span class="note">e.g. MDE+ or WDF, Iba Ka 2027</span></label>
@@ -660,7 +660,7 @@ function simHTML(){
 <div id="simmsg" role="status"></div>
 </div>
 <div id="simout"></div><section class="simhist"><h2>Previous draws</h2><p class="note" id="simwhere"></p><div id="simhl"></div></section></div>
-<div id="tab-shut"${SIM.tab==='shut'?'':' hidden'}><button class="simback" data-tab="home">← All simulators</button><h1>Shuttlecock Calculator</h1>
+<div id="tab-shut"${SIM.tab==='shut'?'':' hidden'}><button class="simback" data-tab="home">← All simulators</button><h1>Tournament Shuttlecock Calculator</h1>
 <p class="note">How many tubes of shuttlecocks to buy for one tournament category.</p>
 <div class="simbox calc">
 <label><b>Number of pairs</b><input id="spairs" type="number" min="2" max="200" inputmode="numeric" value="${SIM.sp||16}"></label>
@@ -669,25 +669,25 @@ function simHTML(){
 <label>Shuttlecocks per game<input id="cspg" type="number" min="1" max="20" value="${SIM.cs||3}"></label>
 <label>Shuttlecocks per tube<input id="cspt" type="number" min="1" max="50" value="${SIM.ct||12}"></label>
 </details></div><div id="shutout"></div></div>
-<div id="tab-court"${SIM.tab==='court'?'':' hidden'}><button class="simback" data-tab="home">← All simulators</button><h1>Court Calculator</h1>
+<div id="tab-court"${SIM.tab==='court'?'':' hidden'}><button class="simback" data-tab="home">← All simulators</button><h1>Tournament Court Calculator</h1>
 <p class="note">How many hours to book each court for one tournament category.</p>
 <div class="simbox calc">
 <label><b>Number of pairs</b><input id="kpairs" type="number" min="2" max="200" inputmode="numeric" value="${SIM.kp||16}"></label>
 <label><b>Number of courts</b><input id="kcourts" type="number" min="1" max="50" inputmode="numeric" value="${SIM.kc||2}"></label>
 </div><div id="courtout"></div></div>
-<div id="tab-games"${SIM.tab==='games'?'':' hidden'}><h1>Estimated Total Games</h1><p class="note">How many games one tournament category will have.</p>
+<div id="tab-games"${SIM.tab==='games'?'':' hidden'}><h1>Tournament Total Games</h1><p class="note">How many games one tournament category will have.</p>
 <div class="simbox calc"><label><b>Number of pairs</b><input id="gpairs" type="number" min="2" max="200" inputmode="numeric" value="${SIM.gp||16}"></label></div><div id="gamesout"></div></div>
-<div id="tab-sched"${SIM.tab==='sched'?'':' hidden'}><h1>Schedule Simulator</h1><p class="note">Plan the match order for a tournament day: which match is on which court, and at what time.</p>
+<div id="tab-sched"${SIM.tab==='sched'?'':' hidden'}><h1>Tournament Schedule Simulator</h1><p class="note">Plan the match order for a tournament day: which match is on which court, and at what time.</p>
 <div class="simbox">
 <b>Categories</b>
 <div class="schcats" id="schcats"></div>
 <div class="simrow"><button id="schadd">➕ Add category</button></div>
-<label class="schuse" id="schusel" hidden><input type="checkbox" id="schuse"> Also include my Bracket Simulator draw (with the real pair names)</label>
+<label class="schuse" id="schusel" hidden><input type="checkbox" id="schuse"> Also include my Tournament Bracket Simulator draw (with the real pair names)</label>
 <div class="schrow">
 <label><b>Courts</b><input id="schcourts" type="number" min="1" max="20" inputmode="numeric" value="${SIM.schc||3}"></label>
 <label><b>Start time</b><input id="schstart" type="time" value="${esc(SIM.schs||'08:00')}"></label>
 <label><b>Minutes per game</b><select id="schmin">${[20,25,30].map(m=>`<option value="${m}"${(SIM.schm||30)===m?' selected':''}>${m} min${m===30?' (suggested)':''}</option>`).join('')}</select></label>
-<label><b>Court price per hour</b><input id="schprice" type="number" min="0" step="any" inputmode="decimal" placeholder="optional, e.g. 60" value="${SIM.schp||''}"></label>
+<label><b>Court price per hour</b><input id="schprice" type="number" min="0" step="any" inputmode="decimal" placeholder="optional" value="${SIM.schp||''}"></label>
 </div>
 <p class="note">30 minutes is suggested, to leave enough time for warm-ups and longer games.</p>
 <div class="simrow"><button class="primary" id="schgo">🗓️ Make the schedule</button><button id="schdl">⬇️ Download (Excel)</button></div>
@@ -999,7 +999,7 @@ function bindCalc(){pairBind();schRowsDraw();$('#schgo').addEventListener('click
   const home=$('#tab-home');home.hidden=false;home.querySelectorAll('.simback').forEach(x=>x.remove());
   home.querySelectorAll('.simpick>button[data-tab]').forEach(b=>{const t=b.dataset.tab,tool=$('#tab-'+t);const sec=document.createElement('section');sec.className='simsec';b.replaceWith(sec);sec.append(b,tool);tool.querySelectorAll('.simback').forEach(x=>x.remove());tool.classList.add('tool');
     if(t==='pair'){const h=document.createElement('div');h.className='phead';h.innerHTML=b.innerHTML;b.replaceWith(h);sec.classList.add('pairsec','open');tool.hidden=false;return}b.insertAdjacentHTML('beforeend','<span class="stog"></span>');const set=on=>{tool.hidden=!on;b.setAttribute('aria-expanded',on);b.querySelector('.stog').textContent=on?'Collapse ▲':'Expand ▼';sec.classList.toggle('open',on)};set(open.has(t));const tg=on=>{on?open.add(t):open.delete(t);set(on);try{localStorage.setItem(OK,JSON.stringify([...open]))}catch(e){}};sec._tg=tg;b.addEventListener('click',()=>tg(tool.hidden))});
-  {const pk=home.querySelector('.simpick'),ps=pk.querySelector('.pairsec');if(ps){const L=document.createElement('div');L.className='simleft';pk.querySelectorAll(':scope>.simsec:not(.pairsec)').forEach(x=>L.append(x));pk.prepend(ps);pk.append(L);pk.classList.add('simtwo');const W=document.createElement('div');W.className='wall simall';W.innerHTML='<button type="button" data-sall="1">Expand all</button><button type="button" data-sall="0">Collapse all</button>';L.prepend(W);W.addEventListener('click',e=>{const x=e.target.closest('button[data-sall]');if(!x)return;L.querySelectorAll('.simsec').forEach(z=>z._tg&&z._tg(x.dataset.sall==='1'))})}
+  {const pk=home.querySelector('.simpick'),ps=pk.querySelector('.pairsec');if(ps){const L=document.createElement('div');L.className='simleft';pk.querySelectorAll(':scope>.simsec:not(.pairsec)').forEach(x=>L.append(x));const RC=document.createElement('div');RC.className='simright';RC.append(ps);const sc=L.querySelector('#tab-sched')?.closest('.simsec');if(sc)RC.append(sc);pk.prepend(RC);pk.append(L);pk.classList.add('simtwo');const W=document.createElement('div');W.className='wall simall';W.innerHTML='<button type="button" data-sall="1">Expand all</button><button type="button" data-sall="0">Collapse all</button>';L.prepend(W);W.addEventListener('click',e=>{const x=e.target.closest('button[data-sall]');if(!x)return;pk.querySelectorAll('.simsec').forEach(z=>z._tg&&z._tg(x.dataset.sall==='1'))})}
    const nv=()=>{const n=document.querySelector('.topnav');if(n)document.documentElement.style.setProperty('--navh',n.offsetHeight+'px')};nv();if(!window.__nvb){window.__nvb=1;addEventListener('resize',nv)}}
   home.querySelector('.note').textContent='Planning tools for tournaments. The results are a preliminary plan to help you picture your upcoming event, not final figures. The Pair Eligibility Checker is always open; tap any other simulator to expand or collapse it, or use Expand all / Collapse all.'}
 addEventListener('beforeprint',()=>document.querySelectorAll('.simg details').forEach(d=>d.open=true));
