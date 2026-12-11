@@ -819,7 +819,7 @@ function shutRun(){const n=cnum('#spairs'),spg=Math.max(1,cnum('#cspg')),spt=Mat
   const G=calcGames(n),shut=G.games*spg,base=Math.ceil(shut/spt),tubes=base+ext;{const h=$('#cexth');if(h)h.textContent=ext?`💡 ${ext} extra tube${ext>1?'s are':' is'} added as a buffer. You can reduce this if you have spare shuttlecocks or expect fewer games.`:'💡 No extra tubes added. Adding a few is safer, in case of extra games or broken shuttlecocks.'}
   o.innerHTML=`<div class="calcres"><div class="cbig"><span class="ck">Estimated Total Games</span><span class="cv">${G.games}</span><span class="note">${G.g} group${G.g>1?'s':''} of 4, then semifinals and a final${G.added?` (${G.n} pairs + ${G.added} TBA)`:''}</span></div><div class="cbig"><span class="ck">Tubes to buy</span><span class="cv">${tubes}</span><span class="note">${canEdit?`${G.games} games × ${spg} = ${shut} shuttlecocks = ${base} tubes, + ${ext} extra`:`includes ${ext} extra tube${ext===1?'':'s'}`}</span></div></div>
 ${canEdit?`<p class="ownonly">🔒 Only you can see the breakdown below.</p><table class="ctab"><tbody>${calcRows(G)}<tr><th>Shuttlecocks (games × ${spg})</th><td>${shut}</td></tr><tr><th>Tubes (${spt} per tube) + ${ext} extra</th><td><b>${tubes}</b></td></tr></tbody></table>
-`:''}<p class="note">Assumes groups of 4 pairs playing round robin, followed by semifinals and a final (no 3rd-place match), using ${spg} shuttlecock${spg>1?'s':''} per game and ${spt} shuttlecocks per tube. This is a preliminary plan to help you picture your upcoming tournament, not a final figure.</p>`}
+`:''}<p class="note">Assumes groups of 4 pairs playing round robin, followed by semifinals and a final (no 3rd-place match), using ${spg} shuttlecock${spg>1?'s':''} per game. This is a preliminary plan to help you picture your upcoming tournament, not a final figure.</p>`}
 function courtRun(){const n=cnum('#kpairs'),courts=Math.max(1,cnum('#kcourts'));SIM.kp=n;SIM.kc=courts;const o=$('#courtout');
   if(n<4){o.innerHTML='<p class="simwarn">Enter at least 4 pairs.</p>';return}
   const G=calcGames(n),hrs=m=>Math.ceil(G.games*m/60/courts),cs=courts>1?'s':'';
@@ -1044,23 +1044,23 @@ async function schPages(kind){const R=schRun();if(!R)return null;
         txt(m.ko?m.stage:m.stage,MX+352,y+29,180,`600 19px ${BF}`,m.ko?RED:INK);
         if(m.ko)txt(m.txt,MX+552,y+29,cols[4][2]-20,`600 19px ${BF}`);else{const k=m.a.split('|'),l=m.b.split('|'),A=schPairName(C,+k[1],+k[2]),B=schPairName(C,+l[1],+l[2]),w=cols[4][2]-20;
           x.font=`700 19px ${BF}`;const a=fit(A,(w-50)/2);txt(a,MX+552,y+29,0,`700 19px ${BF}`);let X=MX+552+x.measureText(a).width+10;txt('vs',X,y+29,0,`400 17px ${BF}`,MUT);X+=32;txt(B,X,y+29,(w-50)/2,`700 19px ${BF}`)}
-        x.fillStyle='#e4e2ee';x.fillRect(MX,y+44,W-MX*2,1);y+=46});y+=8});
+        x.strokeStyle=INK;x.lineWidth=1.5;x.strokeRect(MX,y,W-MX*2,46);x.beginPath();[MX+76,MX+176,MX+336,MX+536].forEach(xl=>{x.moveTo(xl,y);x.lineTo(xl,y+46)});x.stroke();y+=46});y+=8});
   }else{
     D.forEach(d=>{const C=d.c,gc=Math.max(...d.br.map(b=>Math.max(...b.pairs.map(p=>p.games.length),1)));
-      const ban=()=>{rr(MX,y,W-MX*2,76,14,d.col);txt(C.name,MX+22,y+52,300,`800 42px ${CF}`,INK);txt(d.info,MX+240,y+47,W-MX*2-262,`600 20px ${BF}`,'#2b2b3d');y+=92};
-      d.br.forEach((b,bi)=>{const RH=98,h=56+34+b.pairs.length*RH+18;if(bi===0){need(92+h);ban()}else if(need(h))ban();
-        rr(MX,y,W-MX*2,h-18,14,'rgba(255,255,255,.86)','#dcd9ea');x.fillStyle=d.col;x.fillRect(MX+1,y+14,8,h-46);
+      const ban=()=>{rr(MX,y,W-MX*2,76,14,d.col,INK);txt(C.name,MX+22,y+52,300,`800 42px ${CF}`,INK);txt(d.info,MX+240,y+47,W-MX*2-262,`600 20px ${BF}`,'#2b2b3d');y+=92};
+      d.br.forEach((b,bi)=>{const RH=98,h=66+30+b.pairs.length*RH+12+18;if(bi===0){need(92+h);ban()}else if(need(h))ban();
+        rr(MX,y,W-MX*2,h-18,14,'rgba(255,255,255,.86)',INK);x.fillStyle=d.col;x.fillRect(MX+1,y+14,8,h-46);
         txt(b.name,MX+26,y+40,400,`800 30px ${CF}`,NAVY);txt(`${b.pairs.length} pairs · round robin`,W-MX-22,y+38,0,`600 18px ${BF}`,MUT,'right');
         const PX=MX+26,PW=280,GX=PX+PW+10,GW=(W-MX-20-GX)/gc;let yy=y+66;
         txt('Pair',PX,yy+18,0,`700 16px ${BF}`,MUT);for(let k=0;k<gc;k++)txt('Game '+(k+1),GX+k*GW+12,yy+18,0,`700 16px ${BF}`,MUT);yy+=30;
         b.pairs.forEach((p,pi)=>{if(pi%2===0){x.fillStyle='rgba(42,31,120,.045)';x.fillRect(MX+12,yy,W-MX*2-24,RH)}
           txt(p.name,PX,yy+56,PW-10,`800 26px ${CF}`,INK);
-          p.games.forEach((g,k)=>{const X=GX+k*GW+12,w=GW-22;txt(`${R.tm(g.m.si)} · Court ${g.m.court}`,X,yy+32,w,`700 19px ${BF}`,NAVY);txt('vs '+g.vs,X,yy+60,w,`600 18px ${BF}`,INK);txt('Game no. '+g.m.no,X,yy+86,w,`400 16px ${BF}`,MUT)});yy+=RH});
+          p.games.forEach((g,k)=>{const X=GX+k*GW+12,w=GW-22;txt(`${R.tm(g.m.si)} · Court ${g.m.court}`,X,yy+32,w,`700 19px ${BF}`,NAVY);txt('vs '+g.vs,X,yy+60,w,`600 18px ${BF}`,INK);txt('Game no. '+g.m.no,X,yy+86,w,`400 16px ${BF}`,MUT)});yy+=RH});{const L=MX+12,Rt=W-MX-12,top=y+66;x.strokeStyle=INK;x.lineWidth=2;x.strokeRect(L,top,Rt-L,yy-top);x.beginPath();for(let r=0;r<=b.pairs.length;r++){const yl=top+30+r*RH;x.moveTo(L,yl);x.lineTo(Rt,yl)}[GX-6,...Array.from({length:gc-1},(_,k)=>GX+(k+1)*GW)].forEach(xl=>{x.moveTo(xl,top);x.lineTo(xl,yy)});x.stroke()}
         y+=h});
-      if(d.ko.length){const h=56+d.ko.length*44+18;need(h);rr(MX,y,W-MX*2,h-18,14,'rgba(255,255,255,.86)','#dcd9ea');x.fillStyle=RED;x.fillRect(MX+1,y+14,8,h-46);
+      if(d.ko.length){const h=56+d.ko.length*44+18;need(h);rr(MX,y,W-MX*2,h-18,14,'rgba(255,255,255,.86)',INK);x.fillStyle=RED;x.fillRect(MX+1,y+14,8,h-46);
         txt('Knockout · '+C.name,MX+26,y+40,500,`800 30px ${CF}`,NAVY);let yy=y+56;
         d.ko.forEach(m=>{txt(R.tm(m.si),MX+26,yy+29,120,`700 19px ${BF}`,NAVY);txt('Court '+m.court,MX+150,yy+29,90,`700 19px ${BF}`);txt('No. '+m.no,MX+250,yy+29,90,`400 18px ${BF}`,MUT);
-          txt(m.stage,MX+350,yy+29,200,`700 19px ${BF}`,RED);txt(m.txt,MX+560,yy+29,W-MX-580-MX+40,`600 19px ${BF}`);yy+=44});y+=h}
+          txt(m.stage,MX+350,yy+29,200,`700 19px ${BF}`,RED);txt(m.txt,MX+560,yy+29,W-MX-580-MX+40,`600 19px ${BF}`);x.strokeStyle=INK;x.lineWidth=2;x.strokeRect(MX+12,yy,W-MX*2-24,44);x.beginPath();[MX+140,MX+240,MX+340,MX+550].forEach(xl=>{x.moveTo(xl,yy);x.lineTo(xl,yy+44)});x.stroke();yy+=44});y+=h}
       y+=10});
   }
   pages.forEach((cv,i)=>{x=cv.getContext('2d');{const ww=860,wh=ww*wm.height/wm.width;x.globalAlpha=.09;x.drawImage(wm,(W-ww)/2,(H-wh)/2+80,ww,wh);x.globalAlpha=1}x.fillStyle='#e4e2ee';x.fillRect(MX,H-62,W-MX*2,2);
