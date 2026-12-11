@@ -1086,8 +1086,6 @@ function schTplXlsx(){schRowsRead();const rows=SIM.schRows,H=v=>({v,s:2}),B=v=>(
     [H('Sl'),H('Category'),H('Brackets'),H('Pairs per bracket'),H('How many will proceed to next round'),H('Who advances (filled in for you)')]];
   rows.forEach((r,i)=>{const Q=schQual(r);R.push([B(String(i+1)),B(r.n),B(String(r.b)),B(String(r.p)),B(String(Q.seeds.length)),B(`${Q.desc} → ${Q.round}`)])});
   for(let k=0;k<3;k++)R.push([B(String(rows.length+k+1)),B(''),B(''),B(''),B(''),B('')]);
-  R.push([],[H('Pair names (optional)'),H('Category'),H('Bracket'),H('No.'),H('Pair name'),H('')]);
-  rows.forEach(r=>{for(let g=0;g<r.b;g++)for(let k=0;k<r.p;k++)R.push([B(''),B(r.n),B(GL(g)),B(String(k+1)),B((r.names||[])[g*r.p+k]||''),B('')])});
   return pssqXlsx('Tournament setup template','Fill in the white boxes, save, then upload this file in the Tournament Schedule Simulator. How many proceed: 2 = Final, 3 or 4 = Semifinal, 5 to 8 = Quarterfinal.',['Setting','Value'],R,[34,14,12,18,34,46])}
 function schTplApply(rows){const T=r=>(r||[]).map(v=>String(v??'').trim()),find=re=>rows.findIndex(r=>T(r).some(v=>re.test(v)));
   const val=re=>{const i=find(re);if(i<0)return '';const r=T(rows[i]),j=r.findIndex(v=>re.test(v));return r.slice(j+1).find(v=>v)||''};
@@ -1104,6 +1102,7 @@ function schTplApply(rows){const T=r=>(r||[]).map(v=>String(v??'').trim()),find=
     for(let i=ph+1;i<rows.length;i++){const r=T(rows[i]),c=cats.find(x=>x.n===r[c2]);if(!c||!r[n2])continue;const g=Math.max(0,(r[b2]||'A').toUpperCase().charCodeAt(0)-65),k=Math.max(0,(parseInt(r[k2])||1)-1);
       if(g<c.b&&k<c.p){c.names=c.names||[];c.names[g*c.p+k]=r[n2].slice(0,40)}}
     cats.forEach(c=>{if(c.names){for(let j=0;j<c.b*c.p;j++)c.names[j]=c.names[j]||`${c.n}-${GL(Math.floor(j/c.p))}${j%c.p+1}`}})}
+  cats.forEach(c=>{if(c.names)return;const o=(SIM.schRows||[]).find(x=>x.n===c.n&&x.b===c.b&&x.p===c.p&&x.names&&x.names.length);if(o)c.names=o.names.slice()});
   SIM.schRows=cats;if(name)SIM.schn=name.slice(0,60);
   if(st){let h,m;const f=parseFloat(st);if(/^\d*\.\d+$/.test(st)&&f<1){const t=Math.round(f*1440);h=Math.floor(t/60);m=t%60}else{const mm=st.match(/(\d{1,2})(?::(\d{2}))?\s*([ap])?/i);if(mm){h=+mm[1]%24;m=+(mm[2]||0);if(mm[3]){h%=12;if(/p/i.test(mm[3]))h+=12}}}
     if(h!==undefined)SIM.schs=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`}
