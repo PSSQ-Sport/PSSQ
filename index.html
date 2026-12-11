@@ -84,7 +84,7 @@ label input,label select,.trow input{font:16px Barlow,sans-serif;min-height:44px
 .logo{width:60px;height:60px;object-fit:contain;margin:-4px 0}
 .bname{font:700 20px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.3px}.bname small{display:block;font:500 13px Barlow,sans-serif;text-transform:none;color:#c4bfe6;margin-top:3px}
 .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:flex-end}.links::-webkit-scrollbar{display:none}
-.links a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 12px;border-radius:10px;color:#e6e3f5;text-decoration:none;font:600 14px Barlow,sans-serif;white-space:nowrap;min-height:44px;justify-content:center}
+.links a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 12px;border-radius:10px;color:#e6e3f5;text-decoration:none;font:600 14px Barlow,sans-serif;white-space:nowrap;min-height:44px;justify-content:center}.links a{position:relative}.nbadge{position:absolute;top:3px;right:4px;background:#d7261e;color:#fff;font:800 10px/1 Barlow,sans-serif;letter-spacing:.5px;padding:3px 6px;border-radius:99px;box-shadow:0 0 0 2px #1a1450;animation:nbp 1.6s ease-in-out infinite}@keyframes nbp{50%{transform:scale(1.12)}}@media(prefers-reduced-motion:reduce){.nbadge{animation:none}}
 .links a .ic{font-size:20px;line-height:1}
 .links a:hover{background:rgba(255,255,255,.08)}.links a[aria-current=page]{background:rgba(247,212,23,.16);color:var(--lime)}
 .navedit{flex:none;background:transparent;color:#fff;border-color:rgba(255,255,255,.3);padding:0 12px}
@@ -467,8 +467,14 @@ const DEFPAGE={simulators:{title:'Simulators',body:'Coming soon: badminton simul
 const DEFNEWS={"launch": {"kind": "News", "date": "2026-12-11", "title": "Unofficial Launch: The PSSQ Player Finder", "body": "Today, 11 December 2026, we are happy to share the unofficial launch of the PSSQ Player Finder. The idea was born right after our PSSQ Badminton Tournament - 1st Anniversary Extravaganza (30 August 2024).\n\nWith the finder you can search more than 1,000 players with their levels and tournament history, view our organizational chart, browse Tournament Records from PSSQ and other groups, and plan tournaments with eThink's Simulators, including the Pair Eligibility Checker. Take a look at some of them below.\n\nWe built it with our time and passion to give back to the badminton community in Qatar, and we hope it can help communities beyond Qatar too. We will keep improving it and keep it friendly and easy to use for everyone.\n\nCreated by the PSSQ Team. A special thank you to the team for all their effort. See you on the court! 🏸", "ts": 1796970000000, "imgs": [{"src": "news-pair3.png", "cap": "Pair Eligibility Checker: sample check for Marz and Steff (both E+, champions together), suggested level D-"}, {"src": "news-court2.png", "cap": "Court Calculator: how many hours to book each court for a tournament"}, {"src": "news-bracket6.png", "cap": "Bracket Simulator: sample Men's and Women's Doubles draws of our Committee and Coordinators"}]}};
 let nav=null,pages={},news={},canEdit=false,view='',sdb=null;
 const navItems=()=>(nav&&nav.length?nav:DEFNAV);
+function tabKey(n){try{
+  if(n.type==='news'){const ps=Object.values({...DEFNEWS,...news}).filter(p=>p&&!p.deleted);return ps.length?ps.map(p=>(p.date||'')+'|'+(p.ts||0)).sort().pop():''}
+  if(n.type==='tournaments'){const L=typeof all==='function'?all():[];if(!L.length)return '';const ev=new Set();let c=0;for(const p of L)for(const t of p.tournaments||[]){ev.add(t.e);if(t.r)c++}return ev.size+':'+c}
+}catch(e){}return ''}
+function navNew(n){const k=tabKey(n);if(!k)return false;const K='pssq-seen-'+n.id;let seen=null;try{seen=localStorage.getItem(K)}catch(e){}
+  if(n.id===view){try{localStorage.setItem(K,k)}catch(e){}return false}return seen!==k}
 function drawNav(){
-  $('#links').innerHTML=navItems().map(n=>`<a href="#${esc(n.id)}" data-v="${esc(n.id)}"${n.id===view?' aria-current="page"':''}><span class="ic" aria-hidden="true">${n.icon==='ethink'?'<img class="icimg" src="ethink.png" alt="">':esc(n.icon||'•')}</span>${esc(n.label)}</a>`).join('');
+  $('#links').innerHTML=navItems().map(n=>`<a href="#${esc(n.id)}" data-v="${esc(n.id)}"${n.id===view?' aria-current="page"':''}><span class="ic" aria-hidden="true">${n.icon==='ethink'?'<img class="icimg" src="ethink.png" alt="">':esc(n.icon||'•')}</span>${esc(n.label)}${navNew(n)?'<span class="nbadge" title="New update since your last visit">NEW</span>':''}</a>`).join('');
   $('#navedit').hidden=!canEdit;$('#add').hidden=!canEdit;$('#fbtop').href=fbUrl();$('#fbfoot').href=fbUrl();$('#tttop').href=ttUrl();$('#emtop').href='mailto:'+emAddr();$('#emfoot').href='mailto:'+emAddr();$('#emfoot span').textContent='Contact us: '+emAddr();$('#ttfoot').href=ttUrl();
 }
 function paras(t){return String(t||'').split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean).map(s=>`<p>${esc(s)}</p>`).join('')}
