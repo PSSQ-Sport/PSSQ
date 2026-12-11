@@ -905,12 +905,14 @@ function bindSim(){
 </script>
 <script>
 // Anonymous visitor stats (GoatCounter, account pssqfinder). Runs on the public GitHub copy only; each tab is counted as its own page.
+// The visit badge is private: it shows only in a browser where the owner opened the site once with ?stats=on (?stats=off hides it again).
 (function(){if(/claude/i.test(location.hostname))return;window.goatcounter={no_onload:true};
 var send=function(){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:location.pathname+location.search+(location.hash||'#home')})}catch(e){}};
 var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://pssqfinder.goatcounter.com/count');s.onload=send;
 addEventListener('hashchange',send);document.head.appendChild(s);
 var C='https://pssqfinder.goatcounter.com/counter/TOTAL.json',g=function(q){return fetch(C+q,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})};
-var show=function(n){var el=document.getElementById('vstats');if(!el)return;Promise.all([g('').then(function(x){return x&&x.count&&x.count!=='0'?x:g('?start=2023-08-01')}),g('?start=week')]).then(function(r){
+var me=false;try{var sp=new URLSearchParams(location.search).get('stats');if(sp==='on')localStorage.setItem('pssq-stats','1');if(sp==='off')localStorage.removeItem('pssq-stats');me=localStorage.getItem('pssq-stats')==='1'}catch(e){}
+var show=function(n){var el=document.getElementById('vstats');if(!el||!me)return;Promise.all([g('').then(function(x){return x&&x.count&&x.count!=='0'?x:g('?start=2023-08-01')}),g('?start=week')]).then(function(r){
   if(r[0]&&r[0].count&&r[0].count!=='0'){el.textContent='👀 '+r[0].count+' visits so far'+(r[1]&&r[1].count&&r[1].count!=='0'?' · '+r[1].count+' this week':'');el.hidden=false}
   else{if(el.hidden){el.textContent='👀 Visitor count is starting, check back soon';el.hidden=false}if(n<3)setTimeout(function(){show(n+1)},n?30000:6000)}})};
 show(0);setTimeout(function(){show(3)},8000)})();
