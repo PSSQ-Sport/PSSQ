@@ -884,5 +884,12 @@ function bindSim(){
 }
 }
 </script>
+<script>
+// Anonymous visitor stats (GoatCounter, account pssqfinder). Runs on the public GitHub copy only; each tab is counted as its own page.
+(function(){if(/claude/i.test(location.hostname))return;window.goatcounter={no_onload:true};
+var send=function(){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:location.pathname+location.search+(location.hash||'#home')})}catch(e){}};
+var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://pssqfinder.goatcounter.com/count');s.onload=send;
+addEventListener('hashchange',send);document.head.appendChild(s)})();
+</script>
 </body>
 </html>
