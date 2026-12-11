@@ -638,8 +638,7 @@ const GL=i=>{let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m
 function simHTML(){
   return `<div class="page sim"><div id="tab-home"${SIM.tab&&SIM.tab!=='home'?' hidden':''}><h1 class="ethh"><img src="ethink.png" alt="eThink logo" width="56" height="56">eThink’s Simulators</h1><p class="note">Planning tools for PSSQ tournaments. Pick one:</p>
 <div class="simpick"><button data-tab="br"><span class="spi">🗂️</span><b>Tournament Bracket Simulator</b><span class="note">Enter or upload the pairs and draw the groups, with round-robin matches and saved history.</span></button>
-<button data-tab="games"><span class="spi">🔢</span><b>Tournament Total Games</b><span class="note">Work out how many games a tournament category will have from the number of pairs.</span></button>
-<button data-tab="shut"><span class="spi">🏸</span><b>Tournament Shuttlecock Calculator</b><span class="note">Work out how many tubes of shuttlecocks to buy for a tournament category.</span></button>
+<button data-tab="shut"><span class="spi">🏸</span><b>Tournament Games &amp; Shuttlecock Calculator</b><span class="note">From the number of pairs, see how many games a tournament category will have and how many tubes of shuttlecocks to buy.</span></button>
 <button data-tab="court"><span class="spi">⏱️</span><b>Tournament Court Calculator</b><span class="note">Work out how many hours to book each court for a tournament.</span></button>
 <button data-tab="sched"><span class="spi">🗓️</span><b>Tournament Schedule Simulator</b><span class="note">Plan which match goes on which court and at what time, so no pair plays two games in a row.</span></button>
 <button data-tab="pair"><span class="spi">🤝</span><b>Player Pairing Checker</b><span class="note">Check if two players can pair up to play in a level.</span></button></div></div>
@@ -662,8 +661,8 @@ function simHTML(){
 <div id="simmsg" role="status"></div>
 </div>
 <div id="simout"></div><section class="simhist"><h2>Previous draws</h2><p class="note" id="simwhere"></p><div id="simhl"></div></section></div>
-<div id="tab-shut"${SIM.tab==='shut'?'':' hidden'}><button class="simback" data-tab="home">← All simulators</button><h1>Tournament Shuttlecock Calculator</h1>
-<p class="note">How many tubes of shuttlecocks to buy for one tournament category.</p>
+<div id="tab-shut"${SIM.tab==='shut'?'':' hidden'}><button class="simback" data-tab="home">← All simulators</button><h1>Tournament Games &amp; Shuttlecock Calculator</h1>
+<p class="note">How many games one tournament category will have, and how many tubes of shuttlecocks to buy.</p>
 <div class="simbox calc">
 <label><b>Number of pairs</b><input id="spairs" type="number" min="2" max="200" inputmode="numeric" value="${SIM.sp||16}"></label>
 <label><b>Extra tubes</b><input id="cext" type="number" min="0" max="100" inputmode="numeric" value="${SIM.ce??5}"><span class="note">💡 5 extra tubes are added as a buffer. You can reduce this if you have spare shuttlecocks or expect fewer games.</span></label>
@@ -677,8 +676,6 @@ function simHTML(){
 <label><b>Number of pairs</b><input id="kpairs" type="number" min="2" max="200" inputmode="numeric" value="${SIM.kp||16}"></label>
 <label><b>Number of courts</b><input id="kcourts" type="number" min="1" max="50" inputmode="numeric" value="${SIM.kc||2}"></label>
 </div><div id="courtout"></div></div>
-<div id="tab-games"${SIM.tab==='games'?'':' hidden'}><h1>Tournament Total Games</h1><p class="note">How many games one tournament category will have.</p>
-<div class="simbox calc"><label><b>Number of pairs</b><input id="gpairs" type="number" min="2" max="200" inputmode="numeric" value="${SIM.gp||16}"></label></div><div id="gamesout"></div></div>
 <div id="tab-sched"${SIM.tab==='sched'?'':' hidden'}><h1>Tournament Schedule Simulator</h1><p class="note">Plan the match order for a tournament day: which match is on which court, and at what time.</p>
 <div class="simbox">
 <label class="schtn"><b>Tournament name</b><input id="schname" maxlength="60" placeholder="e.g. PSSQ 2nd Anniversary Tournament" value="${esc(SIM.schn||'')}"></label>
@@ -819,9 +816,9 @@ const cnum=id=>Math.max(0,Math.floor(+($(id).value)||0));
 function shutRun(){const n=cnum('#spairs'),spg=Math.max(1,cnum('#cspg')),spt=Math.max(1,cnum('#cspt')),ext=cnum('#cext');SIM.sp=n;SIM.cs=spg;SIM.ct=spt;SIM.ce=ext;const o=$('#shutout');
   if(n<4){o.innerHTML='<p class="simwarn">Enter at least 4 pairs.</p>';return}
   const G=calcGames(n),shut=G.games*spg,base=Math.ceil(shut/spt),tubes=base+ext;
-  o.innerHTML=`<div class="calcres"><div class="cbig"><span class="ck">Tubes to buy</span><span class="cv">${tubes}</span><span class="note">${canEdit?`${shut} shuttlecocks = ${base} tubes, + ${ext} extra`:`includes ${ext} extra tube${ext===1?'':'s'}`}</span></div><div class="cbig csm"><span class="ck">Estimated Total Games</span><span class="cv">${G.games}</span>${canEdit?`<span class="note">${spg} shuttlecocks per game</span>`:''}</div></div>
+  o.innerHTML=`<div class="calcres"><div class="cbig"><span class="ck">Estimated Total Games</span><span class="cv">${G.games}</span><span class="note">${G.g} group${G.g>1?'s':''} of 4, then semifinals and a final${G.added?` (${G.n} pairs + ${G.added} TBA)`:''}</span></div><div class="cbig"><span class="ck">Tubes to buy</span><span class="cv">${tubes}</span><span class="note">${canEdit?`${G.games} games × ${spg} = ${shut} shuttlecocks = ${base} tubes, + ${ext} extra`:`includes ${ext} extra tube${ext===1?'':'s'}`}</span></div></div>
 ${canEdit?`<p class="ownonly">🔒 Only you can see the breakdown below.</p><table class="ctab"><tbody>${calcRows(G)}<tr><th>Shuttlecocks (games × ${spg})</th><td>${shut}</td></tr><tr><th>Tubes (${spt} per tube) + ${ext} extra</th><td><b>${tubes}</b></td></tr></tbody></table>
-<p class="note">Assumes ${spg} shuttlecocks per game and groups of 4 pairs, followed by semifinals and a final (no 3rd-place match). This is a preliminary plan to help you picture your upcoming tournament, not a final figure.</p>`:''}`}
+`:''}<p class="note">Assumes groups of 4 pairs playing round robin, followed by semifinals and a final (no 3rd-place match)${canEdit?`, and ${spg} shuttlecocks per game`:''}. This is a preliminary plan to help you picture your upcoming tournament, not a final figure.</p>`}
 function courtRun(){const n=cnum('#kpairs'),courts=Math.max(1,cnum('#kcourts'));SIM.kp=n;SIM.kc=courts;const o=$('#courtout');
   if(n<4){o.innerHTML='<p class="simwarn">Enter at least 4 pairs.</p>';return}
   const G=calcGames(n),hrs=m=>Math.ceil(G.games*m/60/courts),cs=courts>1?'s':'';
@@ -1080,7 +1077,7 @@ function pairRun(){const o=$('#pairout'),A=pairPick(1),Bq=pairPick(2);
 function bindCalc(){pairBind();schRowsDraw();$('#schreset').addEventListener('click',()=>{try{localStorage.removeItem(SCH_KEY)}catch(e){}SIM.schRows=null;SIM.schc=3;SIM.schs='08:00';SIM.schm=30;SIM.schp=0;SIM.schn='';$('#schname').value='';$('#schcourts').value=3;$('#schstart').value='08:00';$('#schmin').value='30';$('#schprice').value='';schRowsDraw();schRun();$('#schmsg').textContent='Reset to the sample. Your own entries are cleared.'});$('#schgo').addEventListener('click',schRun);['#schcats','#schcourts','#schstart','#schmin','#schuse','#schprice','#schname'].forEach(id=>$(id).addEventListener('change',schRun));$('#schadd').addEventListener('click',()=>{schRowsRead();SIM.schRows.push({n:'',b:2,p:4,k:'sf'});schRowsDraw();const ins=$('#schcats').querySelectorAll('.schc input[data-f=n]');ins[ins.length-1].focus()});$('#schcats').addEventListener('change',e=>{if(e.target.matches('[data-f=q],[data-f=r],[data-f=b],[data-f=p]')){schRowsRead();schRowsDraw();schRun()}});$('#schcats').addEventListener('click',e=>{const x=e.target.closest('.schx');if(!x)return;schRowsRead();SIM.schRows.splice(+x.dataset.x,1);schRowsDraw();schRun()});$('#schdl').addEventListener('click',()=>{if(!schRun())return;simDownload(schTitle()+' schedule grid.xlsx',schXlsx,$('#schmsg'))});
   $('#schpdf1').addEventListener('click',()=>{if(!schRun())return;$('#schmsg').textContent='Preparing the PDF…';simDownload(schTitle()+' Schedule.pdf',()=>schPdf('oop'),$('#schmsg'))});
   $('#schpdf2').addEventListener('click',()=>{if(!schRun())return;$('#schmsg').textContent='Preparing the PDF…';simDownload(schTitle()+' - Schedule per Category.pdf',()=>schPdf('cat'),$('#schmsg'))});
-  $('#schxl2').addEventListener('click',()=>{if(!schRun())return;simDownload(schTitle()+' - Schedule per Category.xlsx',schCatXlsx,$('#schmsg'))});schRun();['#spairs','#cspg','#cspt','#cext'].forEach(id=>$(id).addEventListener('input',shutRun));['#kpairs','#kcourts'].forEach(id=>$(id).addEventListener('input',courtRun));$('#gpairs').addEventListener('input',gamesRun);shutRun();courtRun();gamesRun();
+  $('#schxl2').addEventListener('click',()=>{if(!schRun())return;simDownload(schTitle()+' - Schedule per Category.xlsx',schCatXlsx,$('#schmsg'))});schRun();['#spairs','#cspg','#cspt','#cext'].forEach(id=>$(id).addEventListener('input',shutRun));['#kpairs','#kcourts'].forEach(id=>$(id).addEventListener('input',courtRun));shutRun();courtRun();
   const OK='pssq-sim-open';let open;try{open=new Set(JSON.parse(localStorage.getItem(OK)||'[]'))}catch(e){open=null}if(!open)open=SIM.open||new Set();SIM.open=open;
   const home=$('#tab-home');home.hidden=false;home.querySelectorAll('.simback').forEach(x=>x.remove());
   home.querySelectorAll('.simpick>button[data-tab]').forEach(b=>{const t=b.dataset.tab,tool=$('#tab-'+t);const sec=document.createElement('section');sec.className='simsec';b.replaceWith(sec);sec.append(b,tool);tool.querySelectorAll('.simback').forEach(x=>x.remove());tool.classList.add('tool');
