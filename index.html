@@ -158,7 +158,7 @@ textarea{font:16px/1.5 Barlow,sans-serif;padding:10px;border-radius:8px;border:1
 .calc input{font:600 20px Barlow,sans-serif;min-height:48px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:200px}
 .cmore summary{cursor:pointer;font-weight:600;color:var(--court);min-height:36px;display:flex;align-items:center}
 .cmore[open]{display:grid;gap:10px}.cmore input{font-size:17px;min-height:42px;max-width:140px}
-.calcres{display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 16px}.calcres>.cbig{flex:1 1 200px}.calcres>.cbig.csm{flex-basis:100%}
+.schrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.schrow label{display:grid;gap:4px}.schuse{display:flex;gap:8px;align-items:center}.schwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}.schtab{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}.schtab th,.schtab td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}.schtab thead th{background:var(--court);color:#fff;position:sticky;top:0}.schtab td.t{font-weight:700;white-space:nowrap}.schtab .sc{display:block;font-size:12px;font-weight:700;color:var(--court)}.schtab .ko{background:color-mix(in srgb,#f7d417 18%,var(--card))}.schtab .rest{color:var(--muted);font-style:italic}@media(prefers-color-scheme:dark){.schtab .sc{color:#f7d417}}.calcres{display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 16px}.calcres>.cbig{flex:1 1 200px}.calcres>.cbig.csm{flex-basis:100%}
 .cbig{display:grid;gap:2px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--court);border-radius:14px;padding:14px 16px}
 .cbig:nth-child(2){border-top-color:var(--lime)}.cbig:nth-child(3){border-top-color:#d7261e}
 .ck{font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.4px;color:var(--muted)}
@@ -478,7 +478,7 @@ const DEFNEWS={"launch": {"kind": "News", "date": "2026-12-11", "title": "Unoffi
 let nav=null,pages={},news={},canEdit=false,view='',sdb=null;
 const navItems=()=>(nav&&nav.length?nav:DEFNAV);
 // Bump SIM_VER whenever eThink's Simulators gets a new update, so visitors see the NEW badge.
-const SIM_VER='2026-12-11b';
+const SIM_VER='2026-12-12a';
 function tabKey(n){try{
   if(n.type==='news'){const ps=Object.values({...DEFNEWS,...news}).filter(p=>p&&!p.deleted);return ps.length?ps.map(p=>(p.date||'')+'|'+(p.ts||0)).sort().pop():''}
   if(n.type==='simulators')return SIM_VER;
@@ -639,6 +639,7 @@ function simHTML(){
 <button data-tab="games"><span class="spi">🔢</span><b>Estimated Total Games</b><span class="note">Work out how many games a tournament category will have from the number of pairs.</span></button>
 <button data-tab="shut"><span class="spi">🏸</span><b>Shuttlecock Calculator</b><span class="note">Work out how many tubes of shuttlecocks to buy for a tournament category.</span></button>
 <button data-tab="court"><span class="spi">⏱️</span><b>Court Calculator</b><span class="note">Work out how many hours to book each court for a tournament.</span></button>
+<button data-tab="sched"><span class="spi">🗓️</span><b>Schedule Simulator</b><span class="note">Plan which match goes on which court and at what time, so no pair plays two games in a row.</span></button>
 <button data-tab="pair"><span class="spi">🤝</span><b>Pair Eligibility Checker</b><span class="note">Check if two players can pair up to play in a level.</span></button></div></div>
 <div id="tab-br"${SIM.tab==='br'?'':' hidden'}><button class="simback" data-tab="home">← All simulators</button><h1>Bracket Simulator</h1>
 <p class="note">Enter the pairs in the pool, or upload an Excel file, then draw the groups. Groups of 4 pairs are used when the pool is 4, 8, 12, 16, 20… pairs, groups of 5 when it is 5, 10, 15, 25, 30, 35…, and groups of 3 when it is 6 or 9 pairs. For any other number, TBA pairs are added to reach the next of these sizes.</p>
@@ -676,6 +677,19 @@ function simHTML(){
 </div><div id="courtout"></div></div>
 <div id="tab-games"${SIM.tab==='games'?'':' hidden'}><h1>Estimated Total Games</h1><p class="note">How many games one tournament category will have.</p>
 <div class="simbox calc"><label><b>Number of pairs</b><input id="gpairs" type="number" min="2" max="200" inputmode="numeric" value="${SIM.gp||16}"></label></div><div id="gamesout"></div></div>
+<div id="tab-sched"${SIM.tab==='sched'?'':' hidden'}><h1>Schedule Simulator</h1><p class="note">Plan the match order for a tournament day: which match is on which court, and at what time.</p>
+<div class="simbox">
+<label for="schcats"><b>Categories and number of pairs, one per line</b> <span class="note">e.g. MDD, 12</span></label>
+<textarea id="schcats" rows="4" style="min-height:96px" placeholder="MDC, 8&#10;MDD, 12&#10;WDE, 8">${esc(SIM.sch||'MDC, 8\nMDD, 12\nWDE, 8')}</textarea>
+<label class="schuse" id="schusel" hidden><input type="checkbox" id="schuse"> Also include my Bracket Simulator draw (with the real pair names)</label>
+<div class="schrow">
+<label><b>Courts</b><input id="schcourts" type="number" min="1" max="20" inputmode="numeric" value="${SIM.schc||3}"></label>
+<label><b>Start time</b><input id="schstart" type="time" value="${esc(SIM.schs||'08:00')}"></label>
+<label><b>Minutes per game</b><input id="schmin" type="number" min="10" max="90" inputmode="numeric" value="${SIM.schm||25}"></label>
+</div>
+<div class="simrow"><button class="primary" id="schgo">🗓️ Make the schedule</button><button id="schdl">⬇️ Download (Excel)</button></div>
+<div id="schmsg" role="status" class="note"></div>
+</div><div id="schout"></div></div>
 <div id="tab-pair" hidden><h1>Pair Eligibility Checker</h1><p class="note">Type the names of two players to see which level they can play together. It goes by the higher of the two players' current levels.</p>
 <div class="simbox calc pairbox"><label><b>Player 1</b><input id="pp1" list="pplist" placeholder="Type the player's name" autocomplete="off"></label>
 <label><b>Player 2</b><input id="pp2" list="pplist" placeholder="Type the player's name" autocomplete="off"></label><datalist id="pplist"></datalist></div><div id="pairout"></div></div></div>`;
@@ -732,7 +746,7 @@ function simXlsx(name){const rows=[];
   return pssqXlsx(String(name||'').trim()||'Bracket draw','Generated with eThink’s Simulators · '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),['Group','No.','Player 1','Player 2'],rows,[12,8,28,28,28]);
 }
 let simDL;
-async function simDownload(name,text){const m=$('#simmsg');if(simDL===undefined){try{simDL=await window.claude.use('downloads')}catch(e){simDL=null}}if(!simDL){try{const data=typeof text==='function'?await text():text;const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:/\.xlsx$/i.test(name)?'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'text/csv'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);m.textContent=''}catch(e){m.textContent='Download is not available here.'}return}try{const data=typeof text==='function'?await text():text;await simDL.save({filename:name,data});m.textContent=''}catch(e){m.textContent=e&&e.code==='declined'?'Download cancelled.':'Download is not available here.'}}
+async function simDownload(name,text,mel){const m=mel||$('#simmsg');if(simDL===undefined){try{simDL=await window.claude.use('downloads')}catch(e){simDL=null}}if(!simDL){try{const data=typeof text==='function'?await text():text;const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:/\.xlsx$/i.test(name)?'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'text/csv'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);m.textContent=''}catch(e){m.textContent='Download is not available here.'}return}try{const data=typeof text==='function'?await text():text;await simDL.save({filename:name,data});m.textContent=''}catch(e){m.textContent=e&&e.code==='declined'?'Download cancelled.':'Download is not available here.'}}
 // minimal .xlsx reader (zip + XML), no libraries
 async function simUnzip(buf){
   const dv=new DataView(buf),u8=new Uint8Array(buf);let e=-1;
@@ -808,6 +822,36 @@ function courtRun(){const n=cnum('#kpairs'),courts=Math.max(1,cnum('#kcourts'));
   o.innerHTML=`<div class="calcres"><div class="cbig"><span class="ck">Hours per court · 30 min games</span><span class="cv">${hrs(30)} <small>hrs</small></span><span class="note">${hrs(30)*courts} hours in all courts</span></div><div class="cbig"><span class="ck">Hours per court · 25 min games</span><span class="cv">${hrs(25)} <small>hrs</small></span><span class="note">${hrs(25)*courts} hours in all courts</span></div><div class="cbig csm"><span class="ck">Estimated Total Games</span><span class="cv">${G.games}</span><span class="note">about ${Math.ceil(G.games/courts)} per court</span></div></div>
 ${canEdit?`<p class="ownonly">🔒 Only you can see the breakdown below.</p><table class="ctab"><tbody>${calcRows(G)}<tr><th>At 30 min per game</th><td>${G.games} × 30 min ÷ ${courts} court${cs} = <b>${hrs(30)} hrs per court</b></td></tr><tr><th>At 25 min per game</th><td>${G.games} × 25 min ÷ ${courts} court${cs} = <b>${hrs(25)} hrs per court</b></td></tr></tbody></table>`:''}
 <p class="note">Results are based on 30 minutes or 25 minutes per game${canEdit?', rounded up to whole hours, with groups of 4 pairs followed by semifinals and a final (no 3rd-place match)':''}. This is a preliminary plan to help you picture your upcoming tournament, not a final figure.</p>`}
+function schParse(t){return String(t||'').split(/\r?\n/).map(l=>{const m=l.trim().match(/^(.*?)[\s,:;\-–]+(\d+)\s*(?:pairs?)?$/i);return m&&m[1].trim()?{name:m[1].trim().slice(0,40),n:Math.min(200,+m[2])}:null}).filter(c=>c&&c.n>=2)}
+function schBuild(){const cats=schParse($('#schcats').value),courts=Math.max(1,Math.min(20,cnum('#schcourts'))),mins=Math.max(10,Math.min(90,cnum('#schmin')||25)),st=($('#schstart').value||'08:00').split(':').map(Number);
+  const C=[];
+  cats.forEach(c=>{const G=calcGames(c.n),groups=[];let k=1;for(let g=0;g<G.g;g++){const gr=[];for(let i=0;i<4;i++)gr.push(k<=c.n?GL(g)+(i+1):'TBA');k+=4;groups.push(gr)}C.push({name:c.name,groups,n:c.n})});
+  if($('#schuse').checked&&SIM.groups&&SIM.groups.length)C.push({name:String(SIM.name||'').trim().slice(0,40)||'My draw',groups:SIM.groups.map(g=>g.map(simName)),n:SIM.pairs.length,real:true});
+  const M=[];
+  C.forEach((c,ci)=>{c.ci=ci;c.groups.forEach((g,gi)=>simRR(g).forEach((ms,ri)=>ms.forEach(([x,y])=>{if(g[x]==='TBA'&&g[y]==='TBA')return;M.push({ci,stage:'Group '+GL(gi),r:ri,a:ci+'|'+gi+'|'+x,b:ci+'|'+gi+'|'+y,txt:`${g[x]} vs ${g[y]}`})})));
+    M.push({ci,stage:'Semifinal 1',r:90,ko:1,txt:'Semifinal 1'},{ci,stage:'Semifinal 2',r:90,ko:1,txt:'Semifinal 2'},{ci,stage:'Final',r:99,ko:2,txt:'Final'})});
+  const last={},slots=[];let left=M.length,s=0,rested=0;
+  const doneBy=(ci,pred)=>M.filter(m=>m.ci===ci&&pred(m)).every(m=>m.slot!==undefined&&m.slot<s-0);
+  while(left>0&&s<2000){const row=[],busy=new Set();
+    const ready=M.filter(m=>m.slot===undefined&&(!m.ko||(m.ko===1?M.filter(x=>x.ci===m.ci&&!x.ko).every(x=>x.slot!==undefined&&x.slot<s-1):M.filter(x=>x.ci===m.ci&&x.ko===1).every(x=>x.slot!==undefined&&x.slot<s-1))));
+    ready.sort((x,y)=>x.r-y.r||((x.ci-s%Math.max(1,C.length)+C.length)%C.length)-((y.ci-s%Math.max(1,C.length)+C.length)%C.length));
+    const ok=(m,strict)=>m.ko?!busy.has('ko'+m.ci+m.stage):!busy.has(m.a)&&!busy.has(m.b)&&(!strict||(last[m.a]!==s-1&&last[m.b]!==s-1));
+    for(const m of ready){if(row.length>=courts)break;if(ok(m,true)){row.push(m);busy.add(m.a);busy.add(m.b)}}
+    if(!row.length)for(const m of ready){if(row.length>=courts)break;if(ok(m,false)){row.push(m);busy.add(m.a);busy.add(m.b);rested++}}
+    row.forEach(m=>{m.slot=s;if(!m.ko){last[m.a]=s;last[m.b]=s}left--});slots.push(row);s++}
+  while(slots.length&&!slots[slots.length-1].length)slots.pop();
+  const t0=st[0]*60+(st[1]||0),tm=i=>{const v=t0+i*mins,h=Math.floor(v/60)%24,mm=v%60;return `${(h%12)||12}:${String(mm).padStart(2,'0')} ${h<12?'AM':'PM'}`};
+  return{C,M,slots,courts,mins,tm,rested,end:tm(slots.length)}}
+function schRun(){const o=$('#schout'),msg=$('#schmsg');SIM.sch=$('#schcats').value;SIM.schc=cnum('#schcourts');SIM.schs=$('#schstart').value;SIM.schm=cnum('#schmin');
+  $('#schusel').hidden=!(SIM.groups&&SIM.groups.length);
+  const R=schBuild();if(!R.C.length){o.innerHTML='';msg.textContent='Enter at least one category with 2 or more pairs, like "MDD, 12".';return null}msg.textContent='';
+  const games=R.M.length,cs=R.courts>1?'s':'';
+  o.innerHTML=`<div class="calcres"><div class="cbig"><span class="ck">Last game starts</span><span class="cv">${R.tm(R.slots.length-1)}</span><span class="note">all games done by about ${R.end}</span></div><div class="cbig"><span class="ck">Total games</span><span class="cv">${games}</span><span class="note">on ${R.courts} court${cs}, ${R.mins} min each</span></div></div>
+<div class="schwrap"><table class="schtab"><thead><tr><th>Time</th>${Array.from({length:R.courts},(_,i)=>`<th>Court ${i+1}</th>`).join('')}</tr></thead><tbody>${R.slots.map((row,i)=>`<tr><td class="t">${R.tm(i)}</td>${Array.from({length:R.courts},(_,c)=>{const m=row[c];return m?`<td${m.ko?' class="ko"':''}><span class="sc">${esc(R.C[m.ci].name)}${m.ko?'':' · '+esc(m.stage)}</span>${m.ko?(m.ko===2?'🏆 Final':esc(m.stage)):esc(m.txt)}</td>`:`<td class="rest">${row.length?'—':'Rest break'}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>
+<p class="note">Each category plays groups of 4 pairs (round robin), then 2 semifinals and a final, the same as the other calculators. Pairs are shown by group and number (A1 = Group A, pair 1)${R.C.some(c=>c.real)?', except your Bracket Simulator draw, which shows the real names':''}. The schedule avoids a pair playing two games in a row${R.rested?` wherever the courts allow (${R.rested} game${R.rested>1?'s':''} could not avoid it)`:''}, and each category's semifinals and final start after a short rest. This is a preliminary plan to help you picture your upcoming tournament, not a final schedule.</p>`;
+  return R}
+function schXlsx(){const R=schRun();if(!R)return null;const rows=[];R.slots.forEach((row,i)=>row.forEach((m,c)=>rows.push([R.tm(i),'Court '+(c+1),R.C[m.ci].name,m.stage,m.ko?(m.ko===2?'Final':'Semifinal'):m.txt])));
+  return pssqXlsx('Tournament schedule','Generated with eThink’s Simulators · '+R.slots.length+' time slots, '+R.courts+' court'+(R.courts>1?'s':'')+', '+R.mins+' min per game · '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),['Time','Court','Category','Stage','Match'],rows,[12,10,16,16,40])}
 function gamesRun(){const n=cnum('#gpairs');SIM.gp=n;const o=$('#gamesout');if(n<4){o.innerHTML='<p class="simwarn">Enter at least 4 pairs.</p>';return}
   const G=calcGames(n);o.innerHTML=`<div class="calcres"><div class="cbig"><span class="ck">Estimated Total Games</span><span class="cv">${G.games}</span><span class="note">${G.g} group${G.g>1?'s':''} of 4, then semifinals and a final${G.added?` (${G.n} pairs + ${G.added} TBA)`:''}</span></div></div>
 ${canEdit?`<p class="ownonly">🔒 Only you can see the breakdown below.</p><table class="ctab"><tbody>${calcRows(G)}</tbody></table>`:''}<p class="note">Assumes groups of 4 pairs playing round robin, followed by semifinals and a final (no 3rd-place match). This is a preliminary plan to help you picture your upcoming tournament, not a final figure.</p>`}
@@ -871,7 +915,7 @@ function pairRun(){const o=$('#pairout'),A=pairPick(1),Bq=pairPick(2);
     :`<span class="psl">✅ Suggested level: <b>${HL}</b></span><br>${lvlWhy}, so they can't play in a level below ${HL}. If they'd like a challenge, they may also play one level higher, ${NXo.t}.`;
   const gapN=diff?ladIdx(lo.level)-ladIdx(hi.level):0,gapNote=gapN>=4?`<p class="psug pgap">⚠️ Not recommended: ${esc(hi.name)} (${esc(hi.level)}) and ${esc(lo.name)} (${esc(lo.level)}) are ${gapN} levels apart. With a gap this big, the game may feel uneven for both of them, so it's better to find a partner closer to each player's level.</p>`:'';
   o.innerHTML=`<p class="pverd ${strict?'pno':'pok'}">${msg}</p>${gapNote}${why?`<p class="psug pchamp">${why}</p>`:''}<p class="note">${kind}.${tog.length?` They have played together before: ${tog.map(x=>esc(x.e)+' ('+esc(x.c)+(x.r?', '+esc(x.r):'')+')').join('; ')}.`:''}</p><div class="pres">${pairInfo(a)}${pairInfo(b)}</div><p class="pdisc">📌 Remarks: This is a guide only. The final decision is still at the discretion of the tournament organizers.</p>`}
-function bindCalc(){pairBind();['#spairs','#cspg','#cspt','#cext'].forEach(id=>$(id).addEventListener('input',shutRun));['#kpairs','#kcourts'].forEach(id=>$(id).addEventListener('input',courtRun));$('#gpairs').addEventListener('input',gamesRun);shutRun();courtRun();gamesRun();
+function bindCalc(){pairBind();$('#schgo').addEventListener('click',schRun);['#schcats','#schcourts','#schstart','#schmin','#schuse'].forEach(id=>$(id).addEventListener('change',schRun));$('#schdl').addEventListener('click',()=>{if(!schRun())return;simDownload('PSSQ tournament schedule.xlsx',schXlsx,$('#schmsg'))});schRun();['#spairs','#cspg','#cspt','#cext'].forEach(id=>$(id).addEventListener('input',shutRun));['#kpairs','#kcourts'].forEach(id=>$(id).addEventListener('input',courtRun));$('#gpairs').addEventListener('input',gamesRun);shutRun();courtRun();gamesRun();
   const OK='pssq-sim-open';let open;try{open=new Set(JSON.parse(localStorage.getItem(OK)||'[]'))}catch(e){open=null}if(!open)open=SIM.open||new Set();SIM.open=open;
   const home=$('#tab-home');home.hidden=false;home.querySelectorAll('.simback').forEach(x=>x.remove());
   home.querySelectorAll('.simpick>button[data-tab]').forEach(b=>{const t=b.dataset.tab,tool=$('#tab-'+t);const sec=document.createElement('section');sec.className='simsec';b.replaceWith(sec);sec.append(b,tool);tool.querySelectorAll('.simback').forEach(x=>x.remove());tool.classList.add('tool');
