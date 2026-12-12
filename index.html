@@ -985,8 +985,12 @@ function schHint(R){const late=R.t0+R.dur>1440,long=R.dur>10*60;if(!late&&!long)
   if(R.mins>25){const A=schBuild({courts:R.courts,mins:25,fast:1});alts.push(`25-min games: done by ${A.end} (${H(A.dur)})`)}
   return `<p class="simwarn">⏰ This schedule runs for ${H(R.dur)}${late?' and finishes after midnight':''}. To finish earlier, add courts, use shorter games, or start earlier. For example: ${alts.join(' · ')}.</p>`}
 const schH=x=>String(+x.toFixed(2));
-function schCost(R){const p=SIM.schp||0,cur=SIM.schcur||'QAR',full=R.courts*R.slots.length*R.mins/60,save=full-R.ch,money=v=>(+v.toFixed(2)).toLocaleString('en-US');
-  return `<div class="cbig"><span class="ck">Court time to book</span><span class="cv">${schH(R.ch)} h</span><span class="note">${R.cEnd.some(e=>e<R.slots.length)?`courts released after their last game (${schH(full)} h if all are kept to the end)`:`all ${R.courts} court${R.courts>1?'s':''} are used until the end`}</span></div><div class="cbig"><span class="ck">Court cost</span><span class="cv">${p?cur+' '+money(R.ch*p):'—'}</span>${p?'':'<span class="note">Enter the court price per hour above</span>'}</div>`}
+// Court booking in whole hours: every court is booked from the start; only whole free hours at the end are released.
+function schBook(R){const D=R.slots.length*R.mins,tot=Math.ceil(D/60-1e-9),per=R.cEnd.map(e=>Math.max(e>0?1:0,tot-Math.floor((D-e*R.mins)/60+1e-9)));return{per,total:per.reduce((a,b)=>a+b,0),tot}}
+function schCourtList(a){const n=a.map(c=>c+1);if(n.length===1)return 'Court '+n[0];const run=n.every((v,i)=>!i||v===n[i-1]+1);if(run&&n.length>3)return `Court ${n[0]} to ${n[n.length-1]}`;return 'Court '+n.slice(0,-1).join(', ')+' & '+n[n.length-1]}
+function schBookGroups(B){const g=[];B.per.forEach((h,c)=>{const l=g[g.length-1];if(l&&l.h===h)l.c.push(c);else g.push({h,c:[c]})});return g.map(x=>`${schCourtList(x.c)}: ${x.h} hour${x.h===1?'':'s'}`)}
+function schCost(R){const p=SIM.schp||0,cur=SIM.schcur||'QAR',B=schBook(R),money=v=>(+v.toFixed(2)).toLocaleString('en-US');
+  return `<div class="cbig"><span class="ck">Court time to book</span><span class="cv">${B.total} h</span><span class="note">${schBookGroups(B).map(esc).join('<br>')}<br>Refer to the Schedule grid. You may add extra hours for possible delays.</span></div><div class="cbig"><span class="ck">Court cost</span><span class="cv">${p?cur+' '+money(B.total*p):'—'}</span>${p?'':'<span class="note">Enter the court price per hour above</span>'}</div>`}
 let SCH_T;
 // Tournament Schedule Simulator: hidden from visitors until SCH_PUBLIC is true. The owner sees it, and so does any device opened once with ?schedule=on (?schedule=off undoes it).
 const SCH_PUBLIC=false;
@@ -1058,7 +1062,7 @@ async function schPages(kind){schBuild({deep:1});const R=schRun();if(!R)return n
     if(need(RH))head();x.fillStyle='#efedf9';x.fillRect(MX,y,W-MX*2,RH);txt('Court free from',MX+TW,y+RH/2+6,TW*2-8,`700 ${fs}px ${BF}`,NAVY,'center');
     for(let c=0;c<n;c++)txt(R.tm(R.cEnd[c]),XC(c)+CW/2,y+RH/2+6,CW-8,`700 ${fs}px ${BF}`,NAVY,'center');x.strokeStyle=INK;x.lineWidth=1.2;x.strokeRect(MX,y,W-MX*2,RH);y+=RH+18;
     {const cw=(W-MX*2)/2;R.C.forEach((c,ci)=>{const X=MX+(ci%2)*cw,Y=y+Math.floor(ci/2)*28;rr(X,Y,70,22,11,SCH_COL[ci%SCH_COL.length],INK);txt(c.name,X+35,Y+17,62,`800 16px ${CF}`,INK,'center');txt(schSum(c,true),X+80,Y+17,cw-90,`500 13px ${BF}`,INK)});y+=LGR*28+4}
-    txt(`Court time: ${schH(R.ch)} court-hours if each court is released after its last game.`,MX,y+20,W-MX*2,`700 17px ${BF}`,NAVY);y+=32;
+    txt(`Court time to book: ${schBook(R).total} hours (${schBookGroups(schBook(R)).join(' · ')})`,MX,y+20,W-MX*2,`700 17px ${BF}`,NAVY);y+=32;
   }else if(kind==='oop'){const cols=[[MX,'No.',70],[MX+80,'Court',90],[MX+180,'Category',150],[MX+340,'Stage',190],[MX+540,'Match',W-MX-540-MX]];
     const head=()=>{rr(MX,y,W-MX*2,40,10,NAVY);cols.forEach(([X,t])=>txt(t,X+12,y+27,0,`700 18px ${BF}`,'#fff'));y+=48};head();
     R.slots.forEach((row,i)=>{if(need(52+46))head();
