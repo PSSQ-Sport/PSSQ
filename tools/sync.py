@@ -60,8 +60,18 @@ def main(raw, dump):
     photos = {f.rsplit('.', 1)[0]: 'photos/' + f for f in sorted(os.listdir(pdir))}
     html = patch(open(raw, encoding='utf-8').read(), photos)
     open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(html)
+    # Leave out saved edits for players that players.json doesn't have (for example
+    # temporary sample players filtered out by filter_players.py) unless the edit
+    # itself names the player, so the page never shows a nameless card.
+    known = {p.get('id') for p in json.load(open(os.path.join(ROOT, 'players.json'), encoding='utf-8'))}
+    overrides = {}
+    for pid, v in db.get("players", {}).items():
+        if pid not in known and not (isinstance(v, dict) and v.get('name')):
+            print('left out saved edit for unknown player:', pid)
+            continue
+        overrides[pid] = v
     data = {"note": "Snapshot of the saved edits from the Claude artifact, used by the GitHub Pages copy.",
-            "players": db.get("players", {}), "site": db.get("site", {}), "news": db.get("news", {})}
+            "players": overrides, "site": db.get("site", {}), "news": db.get("news", {})}
     text = json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
     used = {v.get('photo') for v in data['players'].values() if isinstance(v, dict) and v.get('photo')}
     for m in re.findall(r'/_blob/([0-9a-f]{16,64})', text):
