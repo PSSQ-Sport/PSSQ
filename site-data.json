@@ -45,7 +45,7 @@
    "name": "Daniel",
    "nat": "PH",
    "org": "",
-   "photo": "39545cd2800244773e106136faa83acc",
+   "photo": "984845d48a9615337f9700d4bd4cb264",
    "pssqId": "#004",
    "remarks": "Level set to E+ by PSSQ admin",
    "role": "Committee",
@@ -253,6 +253,77 @@
      "p": "Ryan A.",
      "pid": "p0417",
      "r": "Semifinalist"
+    }
+   ]
+  },
+  "p0417": {
+   "category": "MDE-",
+   "cats": "MDE-, MDF, MDF+",
+   "deleted": false,
+   "full": "Ryan Adapun",
+   "gender": "Men",
+   "level": "E-",
+   "name": "Ryan A",
+   "nat": "PH",
+   "org": "",
+   "photo": "d985d75dce1be56ad2d5df33403202e2",
+   "pssqId": "#017",
+   "remarks": "Level from highest category played: MDE- (PSSQ 2026: Iba Ka - Anniversary Tournament)",
+   "role": "Coordinator",
+   "tournaments": [
+    {
+     "c": "MDF",
+     "e": "PICPA Presidents Cup 2025",
+     "p": "Jaime",
+     "pid": "p0168",
+     "r": "Champion"
+    },
+    {
+     "c": "MDF+",
+     "e": "TRB: Battle of the Legends",
+     "p": "Bryan M",
+     "pid": "p0063",
+     "r": "Champion"
+    },
+    {
+     "c": "MDE-",
+     "e": "BADMAN Shuttle Power 2nd Anniversary",
+     "p": "Jaime",
+     "pid": "p0168",
+     "r": "Runner-up"
+    },
+    {
+     "c": "MDF",
+     "e": "The Badmintoinks Game: Battle for Survival 2025",
+     "p": "Mads",
+     "pid": "p0296",
+     "r": "Runner-up"
+    },
+    {
+     "c": "MDE-",
+     "e": "PSSQ Special Match Series 8: Summer Smashaya",
+     "p": "Jaime",
+     "r": "Semifinalist"
+    },
+    {
+     "c": "MDE-",
+     "e": "PSSQ Anniversary Tournament - TWOgether Again",
+     "p": "Krissy",
+     "pid": "p0277",
+     "r": "Semifinalist"
+    },
+    {
+     "c": "MDE-",
+     "e": "PSOQ 8th Anniversary",
+     "p": "Jaime",
+     "r": ""
+    },
+    {
+     "c": "MDE-",
+     "e": "PSSQ 2026: Iba Ka - Anniversary Tournament",
+     "p": "Bryan M",
+     "pid": "p0063",
+     "r": ""
     }
    ]
   },
