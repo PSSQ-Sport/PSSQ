@@ -228,6 +228,29 @@
   "p0786": {
    "photo": "bd21422c81ef796fc5035895dbae3d25"
   },
+  "p0958": {
+   "category": "WDE-",
+   "cats": "WDE-",
+   "deleted": false,
+   "gender": "Women",
+   "level": "E-",
+   "name": "Shaira",
+   "nat": "PH",
+   "org": "",
+   "photo": "59497d43205b72e26f62bb1cdf0eecbc",
+   "pssqId": "#012",
+   "remarks": "Level from highest category played: WDE- (PSOQ 8th Anniversary)",
+   "role": "Coordinator",
+   "tournaments": [
+    {
+     "c": "WDE-",
+     "e": "PSOQ 8th Anniversary",
+     "p": "Ayen",
+     "pid": "p0526",
+     "r": ""
+    }
+   ]
+  },
   "p1076": {
    "category": "",
    "cats": "",
