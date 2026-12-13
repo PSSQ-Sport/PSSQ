@@ -35,6 +35,12 @@ def patch(html, photos):
          "if(!simDL){try{const data=typeof text==='function'?await text():text;const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:/\\.xlsx$/i.test(name)?'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'text/csv'}));"
          "a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);"
          "m.textContent=''}catch(e){m.textContent='Download is not available here.'}return}"),
+        # Home-screen icon on phones (GitHub copy only).
+        ("</head>",
+         '<link rel="apple-touch-icon" href="apple-touch-icon.png">'
+         '<link rel="manifest" href="manifest.webmanifest">'
+         '<meta name="apple-mobile-web-app-title" content="PSSQ">'
+         '<meta name="theme-color" content="#2a1f78">\n</head>'),
     ]
     bad = []
     for old, new in edits:
