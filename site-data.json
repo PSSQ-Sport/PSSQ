@@ -5,17 +5,189 @@
   "p0016": {
    "photo": "f2f682615e83e8e1bedc78267cdf5162"
   },
-  "p0090": {
+  "p0064": {
+   "category": "F",
+   "cats": "MDE-",
    "deleted": false,
    "gender": "Men",
+   "level": "E-",
+   "name": "Bullet",
+   "nat": "PH",
+   "org": "PSSQ",
+   "photo": "42b6e189de800a1967492d73596a9da1",
+   "pssqId": "#001",
+   "remarks": "Raised from official F to E-: played MDE- in PSSQ 2026: Iba Ka - Anniversary Tournament",
+   "role": "Committee",
+   "tournaments": [
+    {
+     "c": "MDE-",
+     "e": "PSOQ 8th Anniversary",
+     "p": "Kevin",
+     "pid": "p0863",
+     "r": ""
+    },
+    {
+     "c": "MDE-",
+     "e": "PSSQ 2026: Iba Ka - Anniversary Tournament",
+     "p": "Joveth",
+     "pid": "p0242",
+     "r": ""
+    }
+   ]
+  },
+  "p0090": {
+   "category": "MDD",
+   "cats": "MDD, MDD-, MDE+, MDE, MDC/D",
+   "deleted": false,
+   "full": "Daniel Galang",
+   "gender": "Men",
+   "level": "E+",
    "name": "Daniel",
+   "nat": "PH",
    "org": "",
-   "photo": "8dd6b010625d7e5b1db3b1232701c756",
+   "photo": "39545cd2800244773e106136faa83acc",
    "pssqId": "#004",
-   "role": "Committee"
+   "remarks": "Level set to E+ by PSSQ admin",
+   "role": "Committee",
+   "tournaments": [
+    {
+     "c": "MDE",
+     "e": "PICPA Presidents Cup 2025",
+     "p": "Ali",
+     "pid": "p0016",
+     "r": "Champion"
+    },
+    {
+     "c": "MDD-",
+     "e": "BSQ Anniversary Tournament",
+     "p": "Ali",
+     "pid": "p0016",
+     "r": "Champion"
+    },
+    {
+     "c": "MDE+",
+     "e": "PSSQ Badminton Tournament - 1st Anniversary Extravaganza",
+     "p": "Danial",
+     "pid": "p0088",
+     "r": "Champion"
+    },
+    {
+     "c": "MDE",
+     "e": "1st PNP Anniversary Tournament",
+     "p": "Ali",
+     "pid": "p0016",
+     "r": "Runner-up"
+    },
+    {
+     "c": "MDC/D",
+     "e": "PSSQ Special Match Series 8: Summer Smashaya",
+     "p": "Chaddy",
+     "pid": "p0070",
+     "r": "Semifinalist"
+    },
+    {
+     "c": "MDE",
+     "e": "PG Tournament 2025",
+     "p": "Tino",
+     "pid": "p0464",
+     "r": "Semifinalist"
+    },
+    {
+     "c": "MDE+",
+     "e": "PSOQ 8th Anniversary",
+     "p": "Ali",
+     "pid": "p0016",
+     "r": ""
+    },
+    {
+     "c": "MDD",
+     "e": "PSSQ 2026: Iba Ka - Anniversary Tournament",
+     "p": "Ali",
+     "pid": "p0016",
+     "r": ""
+    },
+    {
+     "c": "MDE+",
+     "e": "PSSQ Anniversary Tournament - TWOgether Again",
+     "p": "Riyaz",
+     "pid": "p0402",
+     "r": ""
+    }
+   ]
   },
   "p0106": {
-   "photo": "728d8777b218e9117932f5b76b1d842d"
+   "category": "E-",
+   "cats": "MDE-",
+   "deleted": false,
+   "gender": "Men",
+   "level": "E-",
+   "name": "Drew (PSSQ)",
+   "nat": "PH",
+   "org": "PSSQ",
+   "photo": "a1d89dda1f6dc9aa6f739708e31cbf96",
+   "pssqId": "#006",
+   "remarks": "Official PSSQ record level (E-)",
+   "role": "Committee",
+   "tournaments": [
+    {
+     "c": "MDE-",
+     "e": "PSOQ 8th Anniversary",
+     "p": "Yandrei",
+     "r": ""
+    }
+   ]
+  },
+  "p0168": {
+   "category": "F",
+   "cats": "MxdE-, MDE-, MDF",
+   "deleted": false,
+   "full": "James Basilio",
+   "gender": "Men",
+   "level": "E-",
+   "name": "Jaime",
+   "nat": "PH",
+   "org": "PSSQ",
+   "photo": "4e35443c04cd1fe06f04e78807b483e7",
+   "pssqId": "#007",
+   "remarks": "Raised from official F to E-: played MDE- in PSSQ Special Match Series 8: Summer Smashaya",
+   "role": "Committee",
+   "tournaments": [
+    {
+     "c": "MDF",
+     "e": "PICPA Presidents Cup 2025",
+     "p": "Ryan A",
+     "pid": "p0417",
+     "r": "Champion"
+    },
+    {
+     "c": "MDE-",
+     "e": "BADMAN Shuttle Power 2nd Anniversary",
+     "p": "Ryan A",
+     "pid": "p0417",
+     "r": "Runner-up"
+    },
+    {
+     "c": "MDE-",
+     "e": "PSSQ Special Match Series 8: Summer Smashaya",
+     "p": "Ryan",
+     "pid": "p0417",
+     "r": "Semifinalist"
+    },
+    {
+     "c": "MxdE-",
+     "e": "Kuys Ed Cup - ED_ition 2",
+     "p": "Jammela",
+     "pid": "p0626",
+     "r": "Semifinalist"
+    },
+    {
+     "c": "MDE-",
+     "e": "PSOQ 8th Anniversary",
+     "p": "Ryan",
+     "pid": "p0417",
+     "r": ""
+    }
+   ]
   },
   "p0447": {
    "photo": "5782be28f496d5ba0803440b9952ec3c"
@@ -23,11 +195,53 @@
   "p0493": {
    "photo": "7770e6f0701fc2f87fd6d0942558649b"
   },
+  "p0613": {
+   "category": "F",
+   "cats": "WDF",
+   "deleted": false,
+   "gender": "Women",
+   "level": "F",
+   "name": "Herdy",
+   "nat": "PH",
+   "org": "PSSQ",
+   "photo": "8c3e66722c488d507796ba398af4818d",
+   "pssqId": "#010",
+   "remarks": "Official PSSQ record level (F)",
+   "role": "Coordinator",
+   "tournaments": [
+    {
+     "c": "WDF",
+     "e": "PSSQ 2026: Iba Ka - Anniversary Tournament",
+     "p": "Riz",
+     "pid": "p0763",
+     "r": ""
+    },
+    {
+     "c": "WDF",
+     "e": "PSSQ Badminton Tournament - 1st Anniversary Extravaganza",
+     "p": "Tweety",
+     "pid": "p0800",
+     "r": ""
+    }
+   ]
+  },
   "p0786": {
    "photo": "bd21422c81ef796fc5035895dbae3d25"
   },
   "p1076": {
-   "photo": "3a193acfbb6432ece487ec728d19f434"
+   "category": "",
+   "cats": "",
+   "deleted": false,
+   "gender": "Men",
+   "level": "F",
+   "name": "Kuys Ed",
+   "nat": "PH",
+   "org": "PSSQ",
+   "photo": "1e6077468103a4e9b4986712b1138462",
+   "pssqId": "#002",
+   "remarks": "Level set to F by PSSQ admin",
+   "role": "Committee",
+   "tournaments": []
   }
  },
  "site": {}
