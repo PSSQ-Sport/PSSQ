@@ -546,6 +546,92 @@
     }
    ]
   },
+  "p0720": {
+   "category": "E-",
+   "cats": "WDE+, MxdE+, WDE, WDE-, WDF",
+   "deleted": false,
+   "gender": "Women",
+   "level": "E+",
+   "name": "Marz",
+   "nat": "PH",
+   "org": "PSSQ",
+   "photo": "ccdbb32d09ec38f3f0cb7767ef3c669f",
+   "pssqId": "#011",
+   "remarks": "Raised from official E- to E+: played WDE+ in PSSQ 2026: Iba Ka - Anniversary Tournament",
+   "role": "Coordinator",
+   "tournaments": [
+    {
+     "c": "WDE+",
+     "e": "Lilo's Cup 2026",
+     "p": "Steff",
+     "pid": "p0786",
+     "r": "Runner-up"
+    },
+    {
+     "c": "WDE",
+     "e": "PNP 2nd Anniversary Tournament",
+     "p": "Steff",
+     "pid": "p0786",
+     "r": "Champion"
+    },
+    {
+     "c": "WDE",
+     "e": "PG 10th Anniversary Tournament 2026",
+     "p": "Steff",
+     "pid": "p0786",
+     "r": "Champion"
+    },
+    {
+     "c": "WDF",
+     "e": "SSQ Eid Tournament 2024",
+     "p": "Steff",
+     "pid": "p0786",
+     "r": "Champion"
+    },
+    {
+     "c": "WDE+",
+     "e": "PSOQ 8th Anniversary",
+     "p": "Steff",
+     "pid": "p0786",
+     "r": "Runner-up"
+    },
+    {
+     "c": "WDE+",
+     "e": "PSSQ 2026: Iba Ka - Anniversary Tournament",
+     "p": "Steff",
+     "pid": "p0786",
+     "r": "Runner-up"
+    },
+    {
+     "c": "WDE+",
+     "e": "PSSQ Special Match Series 8: Summer Smashaya",
+     "p": "Steff",
+     "pid": "p0786",
+     "r": "Runner-up"
+    },
+    {
+     "c": "WDE",
+     "e": "The Badmintoinks Game: Battle for Survival 2025",
+     "p": "Steff",
+     "pid": "p0786",
+     "r": "Runner-up"
+    },
+    {
+     "c": "MxdE+",
+     "e": "Kuys Ed Cup - ED_ition 3",
+     "p": "Wasif",
+     "pid": "p0488",
+     "r": "Semifinalist"
+    },
+    {
+     "c": "WDE-",
+     "e": "PSSQ Badminton Tournament - 1st Anniversary Extravaganza",
+     "p": "Steff",
+     "pid": "p0786",
+     "r": ""
+    }
+   ]
+  },
   "p0786": {
    "photo": "bd21422c81ef796fc5035895dbae3d25"
   },
