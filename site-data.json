@@ -266,7 +266,7 @@
    "name": "Ryan A",
    "nat": "PH",
    "org": "",
-   "photo": "d985d75dce1be56ad2d5df33403202e2",
+   "photo": "8d57ec59cbc3795b4a7f28ddedb3b487",
    "pssqId": "#017",
    "remarks": "Level from highest category played: MDE- (PSSQ 2026: Iba Ka - Anniversary Tournament)",
    "role": "Coordinator",
@@ -379,6 +379,71 @@
   },
   "p0493": {
    "photo": "7770e6f0701fc2f87fd6d0942558649b"
+  },
+  "p0567": {
+   "category": "E+, E-",
+   "cats": "WDD, WDE+, MxdE+",
+   "deleted": false,
+   "gender": "Women",
+   "level": "D",
+   "name": "Dana",
+   "nat": "QA",
+   "org": "PSSQ",
+   "photo": "0312d1ba156d49eb3613d7a9c904020f",
+   "pssqId": "#009",
+   "remarks": "Raised from official E+ to D: played WDD in PSSQ 2026: Iba Ka - Anniversary Tournament",
+   "role": "Coordinator",
+   "tournaments": [
+    {
+     "c": "WDD",
+     "e": "PSSQ Special Match Series 8: Summer Smashaya",
+     "p": "Jessa",
+     "pid": "p0638",
+     "r": "Champion"
+    },
+    {
+     "c": "WDD",
+     "e": "PG 10th Anniversary Tournament 2026",
+     "p": "Rachel",
+     "pid": "p0757",
+     "r": "Runner-up"
+    },
+    {
+     "c": "WDD",
+     "e": "PSSQ 2026: Iba Ka - Anniversary Tournament",
+     "p": "lily",
+     "pid": "p0693",
+     "r": "Semifinalist"
+    },
+    {
+     "c": "WDD",
+     "e": "D Eagles 9th Anniversary Tournament",
+     "p": "Jessa",
+     "pid": "p0638",
+     "r": "Semifinalist"
+    },
+    {
+     "c": "WDD",
+     "e": "PSSQ Anniversary Tournament - TWOgether Again",
+     "p": "Rachel",
+     "pid": "p0757",
+     "r": "Semifinalist"
+    },
+    {
+     "c": "MxdE+",
+     "e": "Kuys Ed Cup - ED_ition 2",
+     "p": "Riyaz",
+     "pid": "p0402",
+     "r": "Semifinalist"
+    },
+    {
+     "c": "WDE+",
+     "e": "PSSQ Badminton Tournament - 1st Anniversary Extravaganza",
+     "p": "Jessa",
+     "pid": "p0638",
+     "r": ""
+    }
+   ]
   },
   "p0611": {
    "category": "WDE-",
