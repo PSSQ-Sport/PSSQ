@@ -10,7 +10,7 @@ Each run:
    for the newest `updatedAt` and document count. If all match `sync-state.json`, stop: nothing changed.
 2. Otherwise read every file `list_files` shows (only the changed ones by sha256)
    with `read_file` and copy all but index.html into the repo root. Copy players.json through
-   `python3 -I tools/filter_players.py SRC players.json`, which leaves out players and entries marked `"temp": true`. Delete root files the artifact no longer has
+   `python3 -I tools/filter_players.py SRC players.json`, which leaves out players and entries marked `"temp": true`, except ids in its `ALLOW_TEMP` list (owner-approved samples, kept whole with their temp flags). Delete root files the artifact no longer has
    (keep this repo's own: site-data.json, sync-state.json, README.md, LICENSE, SYNC.md, apple-touch-icon.png, icon-192.png, icon-512.png, icon-maskable-512.png, manifest.webmanifest, .nojekyll, tools/, photos/).
    Save the raw index.html and a DB dump `{"players":{id:data},"site":{...},"news":{...}}` to /tmp.
 3. `python3 -I tools/sync.py /tmp/raw.html /tmp/db.json`. For each id under "missing photos",
