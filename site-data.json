@@ -21,6 +21,13 @@
    "tournaments": [
     {
      "c": "MDE-",
+     "e": "Lilo's Cup 2026",
+     "p": "Ryan A",
+     "pid": "p0417",
+     "r": "Runner-up"
+    },
+    {
+     "c": "MDE-",
      "e": "PSOQ 8th Anniversary",
      "p": "Kevin",
      "pid": "p0863",
@@ -271,6 +278,13 @@
    "remarks": "Level from highest category played: MDE- (PSSQ 2026: Iba Ka - Anniversary Tournament)",
    "role": "Coordinator",
    "tournaments": [
+    {
+     "c": "MDE-",
+     "e": "Lilo's Cup 2026",
+     "p": "Bullet",
+     "pid": "p0064",
+     "r": "Runner-up"
+    },
     {
      "c": "MDF",
      "e": "PICPA Presidents Cup 2025",
