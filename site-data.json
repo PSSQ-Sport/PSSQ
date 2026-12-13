@@ -189,11 +189,135 @@
     }
    ]
   },
+  "p0206": {
+   "category": "MDD",
+   "cats": "MDD",
+   "deleted": false,
+   "gender": "Men",
+   "level": "D",
+   "name": "Jerry",
+   "nat": "PH",
+   "org": "",
+   "photo": "d9ff979ccc500a87e3b7982b00f0fac1",
+   "pssqId": "#018",
+   "remarks": "Level from highest category played: MDD (PSSQ 2026: Iba Ka - Anniversary Tournament)",
+   "role": "Coordinator",
+   "tournaments": [
+    {
+     "c": "MDD",
+     "e": "PSSQ 2026: Iba Ka - Anniversary Tournament",
+     "p": "Ayat",
+     "pid": "p0050",
+     "r": ""
+    }
+   ]
+  },
+  "p0277": {
+   "category": "MDE+",
+   "cats": "MxdE+, MDE+, MDE-, MDF",
+   "deleted": false,
+   "gender": "Men",
+   "level": "E+",
+   "name": "Krissy",
+   "nat": "PH",
+   "org": "",
+   "photo": "96c9287b34415099d8c9af97dda74a0f",
+   "pssqId": "#015",
+   "remarks": "Level from highest category played: MDE+ (PSSQ 2026: Iba Ka - Anniversary Tournament)",
+   "role": "Coordinator",
+   "tournaments": [
+    {
+     "c": "MDF",
+     "e": "PG 10th Anniversary Tournament 2026",
+     "p": "Matt",
+     "pid": "p0314",
+     "r": "Champion"
+    },
+    {
+     "c": "MDE+",
+     "e": "PSSQ 2026: Iba Ka - Anniversary Tournament",
+     "p": "Matt",
+     "pid": "p0314",
+     "r": "Semifinalist"
+    },
+    {
+     "c": "MxdE+",
+     "e": "Kuys Ed Cup - ED_ition 3",
+     "p": "Steff",
+     "pid": "p0786",
+     "r": "Semifinalist"
+    },
+    {
+     "c": "MDE-",
+     "e": "PSSQ Anniversary Tournament - TWOgether Again",
+     "p": "Ryan A.",
+     "pid": "p0417",
+     "r": "Semifinalist"
+    }
+   ]
+  },
   "p0447": {
    "photo": "5782be28f496d5ba0803440b9952ec3c"
   },
   "p0493": {
    "photo": "7770e6f0701fc2f87fd6d0942558649b"
+  },
+  "p0611": {
+   "category": "WDE-",
+   "cats": "WDE+, WDE-, WDF",
+   "deleted": false,
+   "gender": "Women",
+   "level": "E+",
+   "name": "Hazel",
+   "nat": "PH",
+   "org": "",
+   "photo": "66eb6f9ea07bb7d806c3593c4f5c8400",
+   "pssqId": "#013",
+   "remarks": "Level from highest category played: WDE+ (PSOQ 8th Anniversary)",
+   "role": "Coordinator",
+   "tournaments": [
+    {
+     "c": "WDE-",
+     "e": "PSSQ Special Match Series 8: Summer Smashaya",
+     "p": "Krazyl",
+     "pid": "p0679",
+     "r": "Champion"
+    },
+    {
+     "c": "WDE-",
+     "e": "PSSQ 2026: Iba Ka - Anniversary Tournament",
+     "p": "Khryzel",
+     "pid": "p0679",
+     "r": "Runner-up"
+    },
+    {
+     "c": "WDE+",
+     "e": "PSOQ 8th Anniversary",
+     "p": "K",
+     "r": "Semifinalist"
+    },
+    {
+     "c": "WDE-",
+     "e": "PSSQ Special Match Series 7: Yuletide Badminton Cup",
+     "p": "Jammela",
+     "pid": "p0626",
+     "r": "Semifinalist"
+    },
+    {
+     "c": "WDE-",
+     "e": "PSSQ Anniversary Tournament - TWOgether Again",
+     "p": "Shey",
+     "pid": "p0780",
+     "r": ""
+    },
+    {
+     "c": "WDF",
+     "e": "PSSQ Badminton Tournament - 1st Anniversary Extravaganza",
+     "p": "Ice",
+     "pid": "p0614",
+     "r": ""
+    }
+   ]
   },
   "p0613": {
    "category": "F",
