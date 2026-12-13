@@ -385,8 +385,8 @@ function wFilter(o){const q=norm(WQ);let any=false;
 function renderWins(list){
   const CO=['MDA/B','MDA','MDB','MDB+C','MDBC','MDC','MDC/D','MDD+','MDD','MDD-','MDE+','MDE','MDE-','MDF','MDF+','MDF-','MDG','WDC','WDC/D','WDD','WDE+','WDE','WDE-','WDEF','WDF','WDF+','WDF-','WDG','MxdC','MxdCE/DD','MxdD','MxdE+','MxdE-','MxdF'],SO={Champion:0,'Finalist (1/2)':1,'Runner-up':1,'3rd Place':2,Semifinalist:2,'4th Place':3};
   const g={};
-  for(const p of list)for(const t of p.tournaments||[]){if(!t.r)continue;((g[t.e]??={})[t.c]??=[]).push({n:p.name,p:t.p,r:t.r,id:p.id,pid:t.pid})}
-  const SX={};for(const p of list)for(const t of p.tournaments||[]){if(!t.e)continue;const k=SX[t.e]??=new Set();k.add(norm(p.name));if(p.full)k.add(norm(p.full));if(t.p)k.add(norm(t.p))}
+  for(const p of list)for(const t of p.tournaments||[]){if(!t.r||t.temp)continue;((g[t.e]??={})[t.c]??=[]).push({n:p.name,p:t.p,r:t.r,id:p.id,pid:t.pid})}
+  const SX={};for(const p of list)for(const t of p.tournaments||[]){if(!t.e||t.temp)continue;const k=SX[t.e]??=new Set();k.add(norm(p.name));if(p.full)k.add(norm(p.full));if(t.p)k.add(norm(t.p))}
   if(!openEv){openEv=new Set();const f=PSSQ_EV.find(e=>g[e]);if(f)openEv.add(f)}
   const one=(e,dt)=>{const i=ALL_EV.indexOf(e),op=openEv.has(e);const ds=esc(norm(e)+' '+norm(dt)+'|'+[...(SX[e]||[])].join('|'));return !g[e]?`<div class="wev" data-s="${ds}"><div class="wevh"><h2>${esc(e)}<span class="dt">${esc(dt)}</span></h2></div><p class="note soon">Results coming soon</p></div>`:`<div class="wev" data-s="${ds}"><div class="wevh"><h2>${esc(e)}<span class="dt">${esc(dt)}</span></h2><button type="button" class="wtog" data-ev="${i}" aria-expanded="${op}" aria-controls="wg${i}">${op?'Hide results':'Show results'}</button></div><div class="wgrid" id="wg${i}"${op?'':' hidden'}>${Object.keys(g[e]).sort((a,b)=>(CO.indexOf(a)+99)%999-(CO.indexOf(b)+99)%999).map(c=>{
     const used=new Set(),rows=[];
@@ -485,7 +485,7 @@ function tabKey(n){try{
   if(n.type==='news'){const ps=Object.values({...DEFNEWS,...news}).filter(p=>p&&!p.deleted);return ps.length?ps.map(p=>(p.date||'')+'|'+(p.ts||0)).sort().pop():''}
   if(n.type==='simulators')return SIM_VER;
   if(n.type==='org'){const L=(typeof all==='function'?all():[]).filter(p=>!p.deleted&&((p.role&&p.role!=='Player')||/^(bullet|kuys ed)$/i.test(p.name)));if(!L.length)return '';const str=L.map(p=>p.name+'|'+(p.role||'')+'|'+(p.pssqId||'')).sort().join(';');let h=0;for(let i=0;i<str.length;i++)h=(h*31+str.charCodeAt(i))|0;return L.length+':'+(h>>>0).toString(36)}
-  if(n.type==='tournaments'){const L=typeof all==='function'?all():[];if(!L.length)return '';const ev=new Set();let c=0;for(const p of L)for(const t of p.tournaments||[]){ev.add(t.e);if(t.r)c++}return ev.size+':'+c}
+  if(n.type==='tournaments'){const L=typeof all==='function'?all():[];if(!L.length)return '';const ev=new Set();let c=0;for(const p of L)for(const t of p.tournaments||[]){if(t.temp)continue;ev.add(t.e);if(t.r)c++}return ev.size+':'+c}
 }catch(e){}return ''}
 function navNew(n){const k=tabKey(n);if(!k)return false;const K='pssq-seen-'+n.id;let seen=null;try{seen=localStorage.getItem(K)}catch(e){}
   if(n.id===view){try{localStorage.setItem(K,k)}catch(e){}return false}return seen!==k}
