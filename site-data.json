@@ -330,6 +330,53 @@
   "p0447": {
    "photo": "5782be28f496d5ba0803440b9952ec3c"
   },
+  "p0471": {
+   "category": "F",
+   "cats": "MDE-, MxdF, MDF, MDF+",
+   "deleted": false,
+   "gender": "Men",
+   "level": "E-",
+   "name": "Van (PSSQ)",
+   "nat": "PH",
+   "org": "PSSQ",
+   "pssqId": "#019",
+   "remarks": "Raised from official F to E-: played MDE- in PSSQ 2026: Iba Ka - Anniversary Tournament",
+   "role": "Coordinator",
+   "tournaments": [
+    {
+     "c": "MDF+",
+     "e": "QSS 1st Anniversary Tournament",
+     "p": "Kurt",
+     "pid": "p1058",
+     "r": "Champion"
+    },
+    {
+     "c": "MDF+",
+     "e": "TRB: Battle of the Legends",
+     "p": "Jilgeous",
+     "pid": "p0217",
+     "r": "Runner-up"
+    },
+    {
+     "c": "MxdF",
+     "e": "Kuys Ed Cup - ED_ition 2",
+     "p": "Mhidz",
+     "r": "Semifinalist"
+    },
+    {
+     "c": "MDE-",
+     "e": "PSSQ 2026: Iba Ka - Anniversary Tournament",
+     "p": "Ian",
+     "r": ""
+    },
+    {
+     "c": "MDF",
+     "e": "PSSQ Anniversary Tournament - TWOgether Again",
+     "p": "Lordy",
+     "r": ""
+    }
+   ]
+  },
   "p0493": {
    "photo": "7770e6f0701fc2f87fd6d0942558649b"
   },
