@@ -614,7 +614,7 @@ window.claude?.use?.('db').then(async d=>{
 }).catch(()=>{});
 // ===== Bracket simulator =====
 const SIM={pairs:[],groups:null,mode:'random',note:''};
-const SCH_KEY='pssq-sched';try{const v=JSON.parse(localStorage.getItem(SCH_KEY)||'null');if(v&&Array.isArray(v.rows)&&v.rows.some(r=>r&&String(r.n||'').trim())&&!(['MDC24sf0,MDD44qf0,WDE34sf0|3|08:00','MxdF34sf12,MDE34sf12,WDE14f4|4|14:00'].includes(v.rows.map(r=>r.n+r.b+r.p+r.r+(r.names||[]).length).join()+'|'+v.c+'|'+v.s))){SIM.schRows=v.rows;SIM.schc=v.c;SIM.schs=v.s;SIM.schm=v.m;SIM.schp=v.p;SIM.schn=v.n||'';if(v.e!==undefined)SIM.sche=v.e;if(v.u)SIM.schcur=v.u}}catch(e){}
+const SCH_KEY='pssq-sched2';try{localStorage.removeItem('pssq-sched')}catch(e){}try{const v=JSON.parse(localStorage.getItem(SCH_KEY)||'null');if(v&&Array.isArray(v.rows)&&v.rows.some(r=>r&&String(r.n||'').trim())&&!(['MDC24sf0,MDD44qf0,WDE34sf0|3|08:00','MxdF34sf12,MDE34sf12,WDE14f4|4|14:00'].includes(v.rows.map(r=>r.n+r.b+r.p+r.r+(r.names||[]).length).join()+'|'+v.c+'|'+v.s))){SIM.schRows=v.rows;SIM.schc=v.c;SIM.schs=v.s;SIM.schm=v.m;SIM.schp=v.p;SIM.schn=v.n||'';if(v.e!==undefined)SIM.sche=v.e;if(v.u)SIM.schcur=v.u}}catch(e){}
 function schSave(){try{localStorage.setItem(SCH_KEY,JSON.stringify({rows:SIM.schRows,c:SIM.schc,s:SIM.schs,m:SIM.schm,p:SIM.schp,n:SIM.schn||'',e:SIM.sche,u:SIM.schcur||'QAR'}))}catch(e){}}
 function simSizes(n){
   if(n<3)return null;
