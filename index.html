@@ -96,6 +96,7 @@ label input,label select,.trow input{font:16px Barlow,sans-serif;min-height:44px
 .ptools{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 18px}
 .post{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 12px}
 .post h3{margin:0;font:700 24px/1.1 "Barlow Condensed",sans-serif}.post .when{color:var(--muted);font-size:14px;margin:2px 0 8px}
+.wev{scroll-margin-top:190px}.rchamps{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}.rchamps li{font-size:16px;background:rgba(200,230,60,.12);border:1px solid var(--line);border-radius:10px;padding:6px 10px}.rchamps b{display:inline-block;min-width:64px}.rlink{display:inline-block;font-weight:700;padding:8px 14px;border-radius:10px;background:var(--lime);color:#13202e;text-decoration:none;margin-bottom:6px}.rlink:hover{filter:brightness(1.05)}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--lime);color:#13202e;margin-right:6px;vertical-align:2px}
 .secth{font:700 22px "Barlow Condensed",sans-serif;margin:18px 0 10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
 .navrow{display:grid;grid-template-columns:64px 1fr 44px 44px 44px;gap:6px;margin-top:6px}.navrow input{font:16px Barlow,sans-serif;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.navrow button{padding:0}
@@ -322,7 +323,7 @@ select,input,.seg button,.wall button,.wtog{font-size:17px}
 <div class="msg" id="pmsg"></div>
 <div class="acts"><button type="button" id="pcancel">Cancel</button><button class="primary">Save page</button></div></form></dialog>
 <dialog id="wdlg"><form id="wf" method="dialog"><h2 id="wtitle">New post</h2>
-<div class="two"><label>Type<select name="kind"><option>News</option><option>Upcoming event</option></select></label><label>Date<input name="date" type="date"></label></div>
+<div class="two"><label>Type<select name="kind"><option>News</option><option>Upcoming event</option><option>Results</option></select></label><label>Date<input name="date" type="date"></label></div>
 <label>Title<input name="title" required></label>
 <label>Details<textarea name="body"></textarea></label>
 <div class="msg" id="wmsg"></div>
@@ -480,11 +481,28 @@ const DEFNAV=[{id:'about',label:'Home',icon:'🏠',type:'about'},{id:'org',label
 const DEFPAGE={simulators:{title:'Simulators',body:'Coming soon: badminton simulators for PSSQ players.\n\nWatch this space.'},about:{title:'About PSSQ',body:'Pinoy Shuttle Smashers Qatar (PSSQ) is a Filipino badminton community in Doha, started in August 2023.\n\nWe play every Thursday, with friendly matches for players of every level, from beginners to advanced.\n\nThe club also runs tournaments through the year, including the PSSQ Special Match Series (such as Summer Smashaya and the Yuletide Badminton Cup), the Kuys Ed Cup and our anniversary tournaments.\n\nWant to join? Message the PSSQ admins.'}};
 const DEFNEWS={"launch": {"kind": "News", "date": "2026-12-11", "title": "Unofficial Launch: The PSSQ Player Finder", "body": "Today, 11 December 2026, we are happy to share the unofficial launch of the PSSQ Player Finder. The idea was born right after our PSSQ Badminton Tournament - 1st Anniversary Extravaganza (30 August 2024).\n\nWith the finder you can search more than 1,000 players with their levels and tournament history, view our organizational chart, browse Tournament Records from PSSQ and other groups, and plan tournaments with eThink's Simulators, including the Player Pairing Checker. Take a look at some of them below.\n\nWe built it with our time and passion to give back to the badminton community in Qatar, and we hope it can help communities beyond Qatar too. We will keep improving it and keep it friendly and easy to use for everyone.\n\nCreated by the PSSQ Team. A special thank you to the team for all their effort. See you on the court! 🏸", "ts": 1796970000000, "imgs": [{"src": "news-pair3.png", "cap": "Player Pairing Checker: sample check for Marz and Steff (both E+, champions together), suggested level D-"}, {"src": "news-court2.png", "cap": "Court Calculator: how many hours to book each court for a tournament"}, {"src": "news-bracket6.png", "cap": "Bracket Simulator: sample Men's and Women's Doubles draws of our Committee and Coordinators"}]}};
 let nav=null,pages={},news={},canEdit=false,view='',sdb=null;
+// Auto news: a "Results are out" post for every tournament whose results reach Tournament Records.
+// Events in AUTO_OLD already had results before auto posts started (from Lilo's Cup 2026), so they get none.
+const AUTO_OLD=new Set(["1st PNP Anniversary Tournament", "BADMAN Shuttle Power 2nd Anniversary", "BSQ Anniversary Tournament", "D Eagles 9th Anniversary Tournament", "FFGBQ 1st Anniversary Tournament 2026", "Kuys Ed Cup - ED_ition 2", "Kuys Ed Cup - ED_ition 3", "PG 10th Anniversary Tournament 2026", "PG Tournament 2025", "PICPA Presidents Cup 2025", "PNP 2nd Anniversary Tournament", "PSOQ 8th Anniversary", "PSSQ 2026: Iba Ka - Anniversary Tournament", "PSSQ Anniversary Tournament - TWOgether Again", "PSSQ Badminton Tournament - 1st Anniversary Extravaganza", "PSSQ Special Match Series 5: November Clash (The Last Serve of 2024)", "PSSQ Special Match Series 6: Iftar Smash", "PSSQ Special Match Series 7: Yuletide Badminton Cup", "PSSQ Special Match Series 8: Summer Smashaya", "QSS 1st Anniversary Tournament", "QSS 2nd Anniversary Tournament", "SSQ Eid Tournament 2024", "TRB: Battle of the Legends", "The Badmintoinks Game: Battle for Survival 2025"]);
+function evISO(e){const g=PSSQ_GROUPS.flatMap(x=>x.ev).find(x=>x[0]===e);const t=Date.parse(DATES[e]||(g&&g[1])||'');if(isNaN(t))return '';const x=new Date(t),z=n=>String(n).padStart(2,'0');return x.getFullYear()+'-'+z(x.getMonth()+1)+'-'+z(x.getDate())}
+const resId=e=>'res-'+norm(e).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function autoNews(){const out={};let list=[];try{list=all()}catch(e){}if(!list.length)return out;const E={};
+  for(const p of list)for(const t of p.tournaments||[]){if(!t.e||t.temp||AUTO_OLD.has(t.e))continue;const x=E[t.e]??={ppl:new Set(),cats:new Set(),res:0,ch:{}};x.ppl.add(norm(p.name));if(t.c)x.cats.add(t.c);if(!t.r)continue;x.res++;
+    if(/champ/i.test(t.r)&&!/^finalist/i.test(t.r)){const k=[norm(p.name),norm(t.p)].sort().join('|');((x.ch[t.c||'']??={})[k])??={a:p.name,b:t.p||'',id:p.id,pid:t.pid}}}
+  const PO=c=>/^MD/.test(c)?0:/^WD/.test(c)?1:/^Mxd/i.test(c)?2:3,LO=c=>{const i=CORD.indexOf(c.replace(/^(MD|WD|Mxd)/i,''));return i<0?99:i};
+  for(const [e,x] of Object.entries(E)){if(!x.res)continue;const date=evISO(e);
+    const champs=Object.keys(x.ch).sort((a,b)=>PO(a)-PO(b)||LO(a)-LO(b)||a.localeCompare(b)).flatMap(c=>Object.values(x.ch[c]).map(v=>({c,...v})));
+    const n=x.ppl.size,k=x.cats.size;
+    const body=`The results of ${e}${date?' ('+fmtD(date)+')':''} are now in our Tournament Records.\n\n${n} players took to the court${k?` across ${k} categor${k===1?'y':'ies'}`:''}. Congratulations to our champions below, and to every runner-up and semifinalist for the great matches. Thank you as well to each player who joined, to the organizers and to everyone who came to cheer. You made this tournament a success. See you on the court! 🏸`;
+    out[resId(e)]={kind:'Results',date,title:'Results are out: '+e,body,ts:date?Date.parse(date+'T12:00:00'):0,ev:e,champs,auto:true}}
+  return out}
+const allNews=()=>({...autoNews(),...DEFNEWS,...news});
+
 const navItems=()=>(nav&&nav.length?nav:DEFNAV);
 // Bump SIM_VER whenever eThink's Simulators gets a new update, so visitors see the NEW badge.
 const SIM_VER='2026-12-12g';
 function tabKey(n){try{
-  if(n.type==='news'){const ps=Object.values({...DEFNEWS,...news}).filter(p=>p&&!p.deleted);return ps.length?ps.map(p=>(p.date||'')+'|'+(p.ts||0)).sort().pop():''}
+  if(n.type==='news'){const ps=Object.values(allNews()).filter(p=>p&&!p.deleted);return ps.length?ps.map(p=>(p.date||'')+'|'+(p.ts||0)).sort().pop():''}
   if(n.type==='simulators')return SIM_VER;
   if(n.type==='org'){const L=(typeof all==='function'?all():[]).filter(p=>!p.deleted&&((p.role&&p.role!=='Player')||/^(bullet|kuys ed)$/i.test(p.name)));if(!L.length)return '';const str=L.map(p=>p.name+'|'+(p.role||'')+'|'+(p.pssqId||'')).sort().join(';');let h=0;for(let i=0;i<str.length;i++)h=(h*31+str.charCodeAt(i))|0;return L.length+':'+(h>>>0).toString(36)}
   if(n.type==='tournaments'){const L=typeof all==='function'?all():[];if(!L.length)return '';const ev=new Set();let c=0;for(const p of L)for(const t of p.tournaments||[]){if(t.temp)continue;ev.add(t.e);if(t.r)c++}return ev.size+':'+c}
@@ -506,10 +524,10 @@ function showView(){
   const o=$('#other');
   if(it.type==='tournaments'){const list=all();fillEvents(list);o.innerHTML=`<div class="wtop"><h1 style="color:var(--ink)">${esc(it.label)}</h1><input type="search" id="wq" placeholder="🔍 Search a tournament or player" aria-label="Search tournaments or players" value="${esc(WQ)}"></div><p class="note" style="margin:-4px 0 18px">Champions, runners-up and semifinalists, most recent first. Search by tournament name or player name.</p>`+(renderWins(list)||'');$('#wq').addEventListener('input',e=>{WQ=e.target.value;wFilter(o)});if(WQ)wFilter(o);return}
   if(it.type==='news'){
-    const ps=Object.entries({...DEFNEWS,...news}).map(([k,v])=>({...v,id:k})).filter(p=>!p.deleted);const today=new Date().toISOString().slice(0,10);
+    const ps=Object.entries(allNews()).map(([k,v])=>({...v,id:k})).filter(p=>!p.deleted);const today=new Date().toISOString().slice(0,10);
     const up=ps.filter(p=>p.kind==='Upcoming event'&&(p.date||'')>=today).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
     const rest=ps.filter(p=>!up.includes(p)).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.ts||0)-(a.ts||0));
-    const card=p=>`<article class="post"><h3>${esc(p.title)}</h3><div class="when"><span class="tag">${esc(p.kind||'News')}</span>${esc(fmtD(p.date))}</div><div class="prose">${paras(p.body)}</div>${Array.isArray(p.imgs)&&p.imgs.length?`<div class="pimgs">${p.imgs.filter(x=>x&&/^[\w.-]+\.(png|jpe?g|webp)$/i.test(x.src||'')).map(x=>`<figure><img src="${esc(x.src)}" alt="${esc(x.cap||'')}" loading="lazy"><figcaption>${esc(x.cap||'')}</figcaption></figure>`).join('')}</div>`:''}${canEdit?`<button class="edit" data-post="${esc(p.id)}">Edit</button>`:''}</article>`;
+    const card=p=>`<article class="post"><h3>${esc(p.title)}</h3><div class="when"><span class="tag">${esc(p.kind||'News')}</span>${esc(fmtD(p.date))}</div><div class="prose">${paras(p.body)}</div>${(()=>{if(!p.ev)return '';const ch=(autoNews()[p.id]||p).champs||[];return (ch.length?`<ul class="rchamps">${ch.map(x=>`<li><b>🏆 ${esc(x.c)}</b> <a href="#" class="plink" data-go="${esc(x.id)}">${esc(x.a)}</a>${x.b?` &amp; ${x.pid?`<a href="#" class="plink" data-go="${esc(x.pid)}">${esc(x.b)}</a>`:esc(x.b)}`:''}</li>`).join('')}</ul>`:'')+`<a href="#" class="rlink" data-res="${esc(p.ev)}">See full results in Tournament Records →</a>`})()}${Array.isArray(p.imgs)&&p.imgs.length?`<div class="pimgs">${p.imgs.filter(x=>x&&/^[\w.-]+\.(png|jpe?g|webp)$/i.test(x.src||'')).map(x=>`<figure><img src="${esc(x.src)}" alt="${esc(x.cap||'')}" loading="lazy"><figcaption>${esc(x.cap||'')}</figcaption></figure>`).join('')}</div>`:''}${canEdit?`<button class="edit" data-post="${esc(p.id)}">Edit</button>`:''}</article>`;
     o.innerHTML=`<div class="page"><h1>${esc(it.label)}</h1>${canEdit?'<div class="ptools"><button class="primary" id="newpost">+ New post</button></div>':''}`+
       (up.length?`<div class="secth">Upcoming</div>${up.map(card).join('')}`:'')+(rest.length?`<div class="secth">${up.length?'News':'Latest'}</div>${rest.map(card).join('')}`:'')+
       (ps.length?'':'<div class="empty">No news or upcoming events yet.</div>')+'</div>';return}
@@ -553,6 +571,8 @@ $('#nreset').addEventListener('click',()=>saveNav(DEFNAV,fb||'',tt||'',em||''));
 // page editor
 function goTo(id){focusId=id;shown=60;const pi=navItems().find(n=>n.type==='players');const h=pi?pi.id:'players';if(decodeURIComponent(location.hash.slice(1))===h)render();else location.hash=h;setTimeout(()=>{const l=$('#count');if(l)l.scrollIntoView({block:'start',behavior:'smooth'})},60)}
 $('#other').addEventListener('click',e=>{
+  const rs=e.target.closest('[data-res]');if(rs){e.preventDefault();const ev=rs.dataset.res,tn=navItems().find(n=>n.type==='tournaments');if(!tn)return;(openEv??=new Set()).add(ev);WQ='';location.hash=tn.id;
+    setTimeout(()=>{const i=ALL_EV.indexOf(ev),g=i<0?null:document.getElementById('wg'+i),w=g&&g.closest('.wev');if(!w)return;const c=w.closest('.wcol');if(c&&c.classList.contains('wchid'))c.querySelector('.wctog')?.click();w.scrollIntoView({behavior:'smooth',block:'start'})},120);return}
   const pl=e.target.closest('.plink');if(pl){e.preventDefault();goTo(pl.dataset.go);return}
   const setEv=(btn,on)=>{const ev=ALL_EV[+btn.dataset.ev];on?openEv.add(ev):openEv.delete(ev);btn.setAttribute('aria-expanded',on);btn.textContent=on?'Hide results':'Show results';$('#wg'+btn.dataset.ev).hidden=!on};
   const tg=e.target.closest('.wtog');if(tg){setEv(tg,tg.getAttribute('aria-expanded')!=='true');return}
@@ -567,15 +587,15 @@ $('#pf').addEventListener('submit',async e=>{e.preventDefault();const f=$('#pf')
   try{await sdb.doc('site/page_'+view).set(d);pages[view]=d;$('#pdlg').close();showView()}catch(err){$('#pmsg').textContent='Could not save: '+(err&&err.message||'try again')}});
 // news editor
 let postId=null,postDel=false;
-function openPost(id){postId=id;postDel=false;const p=id?(news[id]||DEFNEWS[id]):{kind:'News',date:new Date().toISOString().slice(0,10),title:'',body:''};const f=$('#wf');
+function openPost(id){postId=id;postDel=false;const p=id?(news[id]||DEFNEWS[id]||autoNews()[id]):{kind:'News',date:new Date().toISOString().slice(0,10),title:'',body:''};const f=$('#wf');
   f.elements.kind.value=p.kind||'News';f.elements.date.value=p.date||'';f.elements.title.value=p.title||'';f.elements.body.value=p.body||'';
   $('#wtitle').textContent=id?'Edit post':'New post';$('#wdel').hidden=!id;$('#wdel').textContent='Delete post';$('#wmsg').textContent='';$('#wdlg').showModal()}
 $('#wcancel').addEventListener('click',()=>$('#wdlg').close());
-$('#wf').addEventListener('submit',async e=>{e.preventDefault();const f=$('#wf');const d={kind:f.elements.kind.value,date:f.elements.date.value,title:f.elements.title.value.trim(),body:f.elements.body.value,ts:postId&&(news[postId]||DEFNEWS[postId])?.ts||Date.now(),...((news[postId]||DEFNEWS[postId])?.imgs?{imgs:(news[postId]||DEFNEWS[postId]).imgs}:{})};
+$('#wf').addEventListener('submit',async e=>{e.preventDefault();const f=$('#wf');const d={kind:f.elements.kind.value,date:f.elements.date.value,title:f.elements.title.value.trim(),body:f.elements.body.value,ts:postId&&(news[postId]||DEFNEWS[postId]||autoNews()[postId])?.ts||Date.now(),...((news[postId]||DEFNEWS[postId])?.imgs?{imgs:(news[postId]||DEFNEWS[postId]).imgs}:{}),...((news[postId]||autoNews()[postId])?.ev?{ev:(news[postId]||autoNews()[postId]).ev}:{})};
   if(!d.title){$('#wmsg').textContent='Title is required.';return}const id=postId||'n'+Date.now().toString(36);$('#wmsg').textContent='Saving…';
   try{await sdb.collection('news').doc(id).set(d);news={...news,[id]:d};$('#wdlg').close();showView()}catch(err){$('#wmsg').textContent='Could not save: '+(err&&err.message||'try again')}});
 $('#wdel').addEventListener('click',async()=>{if(!postDel){postDel=true;$('#wdel').textContent='Tap again to delete';return}
-  try{const n={...news};if(DEFNEWS[postId]){const dd={...(news[postId]||DEFNEWS[postId]),deleted:true};await sdb.collection('news').doc(postId).set(dd);n[postId]=dd}else{await sdb.collection('news').doc(postId).delete();delete n[postId]}news=n;$('#wdlg').close();showView()}catch(err){$('#wmsg').textContent='Could not delete: '+(err&&err.message||'try again')}});
+  try{const n={...news};if(DEFNEWS[postId]||autoNews()[postId]){const dd={...(news[postId]||DEFNEWS[postId]||autoNews()[postId]),deleted:true};await sdb.collection('news').doc(postId).set(dd);n[postId]=dd}else{await sdb.collection('news').doc(postId).delete();delete n[postId]}news=n;$('#wdlg').close();showView()}catch(err){$('#wmsg').textContent='Could not delete: '+(err&&err.message||'try again')}});
 showView();
 fetch('flags.json').then(r=>r.json()).then(j=>{FLAGS=j;FURL={};if(base.length)showView();fillNat()}).catch(()=>{});
 fetch('players.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{base=d;showView()}).catch(()=>{$('#count').textContent='Could not load the player list. Reload the page.'});
