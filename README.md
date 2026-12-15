@@ -24,4 +24,4 @@ in each visitor's own browser.
 
 ## Copyright
 
-© 2026 PSSQ. All rights reserved. See LICENSE.
+© 2023 PSSQ. All rights reserved. See LICENSE.
