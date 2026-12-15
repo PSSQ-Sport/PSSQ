@@ -5,6 +5,66 @@
   "p0016": {
    "photo": "f2f682615e83e8e1bedc78267cdf5162"
   },
+  "p0034": {
+   "category": "MDC",
+   "cats": "MDC, MDD",
+   "deleted": false,
+   "gender": "Men",
+   "level": "C",
+   "name": "Arfaat",
+   "nat": "PH",
+   "org": "",
+   "pssqId": "N/A",
+   "remarks": "Level from highest category played: MDC (PSSQ 2026: Iba Ka - Anniversary Tournament)",
+   "role": "Player",
+   "tournaments": [
+    {
+     "c": "MDD",
+     "e": "PSSQ Badminton Tournament - 1st Anniversary Extravaganza",
+     "p": "Mohammed imran",
+     "r": "Champion"
+    },
+    {
+     "c": "MDC",
+     "e": "PSSQ 2026: Iba Ka - Anniversary Tournament",
+     "p": "Imran",
+     "pid": "p0159",
+     "r": ""
+    }
+   ]
+  },
+  "p0045": {
+   "category": "MDD",
+   "cats": "MDE+, MDD",
+   "deleted": false,
+   "gender": "Men",
+   "level": "D",
+   "name": "Asad",
+   "nat": "PK",
+   "org": "",
+   "pssqId": "N/A",
+   "remarks": "Level from highest category played: MDD (PSSQ Anniversary Tournament - TWOgether Again)",
+   "role": "Player",
+   "tournaments": [
+    {
+     "c": "MDE+",
+     "e": "PSSQ 2026: Iba Ka - Anniversary Tournament",
+     "p": "Eka",
+     "pid": "p0586",
+     "r": ""
+    },
+    {
+     "c": "MDD",
+     "e": "PSSQ Anniversary Tournament - TWOgether Again",
+     "p": "Fahad 3",
+     "pid": "p1093",
+     "r": ""
+    }
+   ]
+  },
+  "p0046": {
+   "deleted": true
+  },
   "p0064": {
    "category": "F",
    "cats": "MDE-",
@@ -144,6 +204,141 @@
     }
    ]
   },
+  "p0128": {
+   "deleted": true
+  },
+  "p0129": {
+   "category": "C+, C-",
+   "cats": "MDC",
+   "deleted": false,
+   "gender": "Men",
+   "level": "C+",
+   "name": "Faysal",
+   "nat": "IN",
+   "org": "",
+   "pssqId": "N/A",
+   "remarks": "Official PSSQ record level (C+, C-)",
+   "role": "Player",
+   "tournaments": [
+    {
+     "c": "MDC",
+     "e": "PSSQ Badminton Tournament - 1st Anniversary Extravaganza",
+     "p": "Josvel",
+     "pid": "p0239",
+     "r": ""
+    },
+    {
+     "c": "MDC",
+     "e": "Lilo's Cup 2026",
+     "p": "Fazal",
+     "pid": "p0130",
+     "r": "Champion"
+    },
+    {
+     "c": "MDC",
+     "e": "PSSQ Anniversary Tournament - TWOgether Again",
+     "p": "Fazal",
+     "pid": "p0130",
+     "r": ""
+    }
+   ]
+  },
+  "p0130": {
+   "category": "MDC",
+   "cats": "MDC",
+   "deleted": false,
+   "gender": "Men",
+   "level": "C",
+   "name": "Fazal",
+   "nat": "IN",
+   "org": "",
+   "pssqId": "N/A",
+   "remarks": "Level from highest category played: MDC (PSSQ Anniversary Tournament - TWOgether Again)",
+   "role": "Player",
+   "tournaments": [
+    {
+     "c": "MDC",
+     "e": "Lilo's Cup 2026",
+     "p": "Faysal",
+     "pid": "p0129",
+     "r": "Champion"
+    },
+    {
+     "c": "MDC",
+     "e": "PSSQ Anniversary Tournament - TWOgether Again",
+     "p": "Faysal",
+     "pid": "p0129",
+     "r": ""
+    }
+   ]
+  },
+  "p0140": {
+   "category": "E+",
+   "cats": "MDE+, MDE",
+   "deleted": false,
+   "gender": "Men",
+   "level": "E+",
+   "name": "Fretz",
+   "nat": "PH",
+   "org": "",
+   "pssqId": "N/A",
+   "remarks": "Official PSSQ record level (E+)",
+   "role": "Player",
+   "tournaments": [
+    {
+     "c": "MDE",
+     "e": "SSQ Eid Tournament 2024",
+     "p": "Arnel",
+     "pid": "p0040",
+     "r": "Runner-up"
+    },
+    {
+     "c": "MDE+",
+     "e": "PSSQ 2026: Iba Ka - Anniversary Tournament",
+     "p": "Shahzeb",
+     "pid": "p0439",
+     "r": ""
+    }
+   ]
+  },
+  "p0159": {
+   "category": "MDC",
+   "cats": "MDC, MDD",
+   "deleted": false,
+   "gender": "Men",
+   "level": "C",
+   "name": "Imran",
+   "nat": "PH",
+   "org": "",
+   "pssqId": "N/A",
+   "remarks": "Level from highest category played: MDC (PSSQ 2026: Iba Ka - Anniversary Tournament)",
+   "role": "Player",
+   "tournaments": [
+    {
+     "c": "MDD",
+     "e": "PSSQ Badminton Tournament - 1st Anniversary Extravaganza",
+     "p": "Noore arfaat",
+     "r": "Champion"
+    },
+    {
+     "c": "MDC",
+     "e": "PSSQ 2026: Iba Ka - Anniversary Tournament",
+     "p": "Arfaat",
+     "pid": "p0034",
+     "r": ""
+    },
+    {
+     "c": "MDC",
+     "e": "PSSQ Anniversary Tournament - TWOgether Again",
+     "p": "Jeevan",
+     "pid": "p0190",
+     "r": ""
+    }
+   ]
+  },
+  "p0160": {
+   "deleted": true
+  },
   "p0168": {
    "category": "F",
    "cats": "MxdE-, MDE-, MDF",
@@ -196,6 +391,56 @@
     }
    ]
   },
+  "p0171": {
+   "category": "MDE-",
+   "cats": "MDE-",
+   "deleted": false,
+   "gender": "Men",
+   "level": "E-",
+   "name": "James",
+   "nat": "PH",
+   "org": "",
+   "pssqId": "N/A",
+   "remarks": "Level from highest category played: MDE- (PSSQ Badminton Tournament - 1st Anniversary Extravaganza)",
+   "role": "Player",
+   "tournaments": [
+    {
+     "c": "MDE-",
+     "e": "PSOQ 8th Anniversary",
+     "p": "Nico",
+     "r": ""
+    },
+    {
+     "c": "MDE-",
+     "e": "PSSQ Badminton Tournament - 1st Anniversary Extravaganza",
+     "p": "Shahzeb",
+     "pid": "p0439",
+     "r": ""
+    }
+   ]
+  },
+  "p0190": {
+   "category": "MDC",
+   "cats": "MDC",
+   "deleted": false,
+   "gender": "Men",
+   "level": "C",
+   "name": "Jeevan",
+   "nat": "IN",
+   "org": "",
+   "pssqId": "N/A",
+   "remarks": "Level from highest category played: MDC (PSSQ Anniversary Tournament - TWOgether Again)",
+   "role": "Player",
+   "tournaments": [
+    {
+     "c": "MDC",
+     "e": "PSSQ Anniversary Tournament - TWOgether Again",
+     "p": "Imran",
+     "pid": "p0159",
+     "r": ""
+    }
+   ]
+  },
   "p0206": {
    "category": "MDD",
    "cats": "MDD",
@@ -215,6 +460,28 @@
      "e": "PSSQ 2026: Iba Ka - Anniversary Tournament",
      "p": "Ayat",
      "pid": "p0050",
+     "r": ""
+    }
+   ]
+  },
+  "p0239": {
+   "category": "C+, C-",
+   "cats": "MDC",
+   "deleted": false,
+   "gender": "Men",
+   "level": "C+",
+   "name": "Josvel",
+   "nat": "PH",
+   "org": "",
+   "pssqId": "N/A",
+   "remarks": "Official PSSQ record level (C+, C-)",
+   "role": "Player",
+   "tournaments": [
+    {
+     "c": "MDC",
+     "e": "PSSQ Badminton Tournament - 1st Anniversary Extravaganza",
+     "p": "Faysal",
+     "pid": "p0129",
      "r": ""
     }
    ]
@@ -263,6 +530,66 @@
     }
    ]
   },
+  "p0311": {
+   "category": "A",
+   "cats": "MDA, MDA/B, MDB",
+   "deleted": false,
+   "gender": "Men",
+   "level": "A",
+   "name": "Marvin (Coach)",
+   "nat": "PH",
+   "org": "",
+   "pssqId": "N/A",
+   "remarks": "Official PSSQ record level (A)",
+   "role": "Player",
+   "tournaments": [
+    {
+     "c": "MDA/B",
+     "e": "Lilo's Cup 2026",
+     "p": "JM",
+     "pid": "p0221",
+     "r": "Runner-up"
+    },
+    {
+     "c": "MDA/B",
+     "e": "The Badmintoinks Game: Battle for Survival 2025",
+     "p": "Arlie",
+     "pid": "p0038",
+     "r": "Runner-up"
+    },
+    {
+     "c": "MDA",
+     "e": "PG Tournament 2025",
+     "p": "Carl",
+     "r": "4th Place"
+    },
+    {
+     "c": "MDA/B",
+     "e": "PSOQ 8th Anniversary",
+     "p": "Lucas",
+     "r": ""
+    },
+    {
+     "c": "MDA/B",
+     "e": "PSSQ 2026: Iba Ka - Anniversary Tournament",
+     "p": "Yach",
+     "r": ""
+    },
+    {
+     "c": "MDA",
+     "e": "PSSQ Anniversary Tournament - TWOgether Again",
+     "p": "Prashob",
+     "pid": "p0978",
+     "r": ""
+    },
+    {
+     "c": "MDB",
+     "e": "PSSQ Badminton Tournament - 1st Anniversary Extravaganza",
+     "p": "Jion",
+     "r": ""
+    }
+   ]
+  },
   "p0314": {
    "category": "MDE+",
    "cats": "MDE+, MDF",
@@ -290,6 +617,45 @@
      "p": "Krissy",
      "pid": "p0277",
      "r": "Semifinalist"
+    }
+   ]
+  },
+  "p0369": {
+   "deleted": true
+  },
+  "p0384": {
+   "category": "E-, F",
+   "cats": "MDD-, MDE+, MDE-",
+   "deleted": false,
+   "gender": "Men",
+   "level": "D",
+   "name": "Randel",
+   "nat": "PH",
+   "org": "QPS, PSSQ",
+   "pssqId": "N/A",
+   "remarks": "Raised from official E- to D: played MDD- in D Eagles 9th Anniversary Tournament",
+   "role": "Player",
+   "tournaments": [
+    {
+     "c": "MDD-",
+     "e": "D Eagles 9th Anniversary Tournament",
+     "p": "Shahzeb",
+     "pid": "p0439",
+     "r": "Semifinalist"
+    },
+    {
+     "c": "MDE+",
+     "e": "PSSQ 2026: Iba Ka - Anniversary Tournament",
+     "p": "Henz",
+     "pid": "p0154",
+     "r": ""
+    },
+    {
+     "c": "MDE-",
+     "e": "PSSQ Anniversary Tournament - TWOgether Again",
+     "p": "Bryan M.",
+     "pid": "p0063",
+     "r": ""
     }
    ]
   },
@@ -425,8 +791,153 @@
     }
    ]
   },
+  "p0434": {
+   "category": "MDA",
+   "cats": "MDA",
+   "deleted": false,
+   "gender": "Men",
+   "level": "A",
+   "name": "Shahaan",
+   "nat": "BD",
+   "org": "",
+   "pssqId": "N/A",
+   "remarks": "Level from highest category played: MDA (PSSQ Anniversary Tournament - TWOgether Again)",
+   "role": "Player",
+   "tournaments": [
+    {
+     "c": "MDA",
+     "e": "PSSQ Anniversary Tournament - TWOgether Again",
+     "p": "Thejus",
+     "pid": "p0459",
+     "r": ""
+    },
+    {
+     "c": "MDA",
+     "e": "PSSQ Badminton Tournament - 1st Anniversary Extravaganza",
+     "p": "Sree",
+     "pid": "p0453",
+     "r": ""
+    }
+   ]
+  },
+  "p0435": {
+   "deleted": true
+  },
+  "p0436": {
+   "category": "A",
+   "cats": "MDA, MDA/B",
+   "deleted": false,
+   "gender": "Men",
+   "level": "A",
+   "name": "Shahdath",
+   "nat": "BD",
+   "org": "",
+   "pssqId": "N/A",
+   "remarks": "Official PSSQ record level (A)",
+   "role": "Player",
+   "tournaments": [
+    {
+     "c": "MDA/B",
+     "e": "Lilo's Cup 2026",
+     "p": "Ripon",
+     "pid": "p1164",
+     "r": "Champion"
+    },
+    {
+     "c": "MDA",
+     "e": "PSSQ Badminton Tournament - 1st Anniversary Extravaganza",
+     "p": "Prashob",
+     "pid": "p0978",
+     "r": "Runner-up"
+    }
+   ]
+  },
+  "p0439": {
+   "category": "MDD-",
+   "cats": "MDD-, MDE-, MDE+",
+   "deleted": false,
+   "full": "Shahzeb Siddiqui",
+   "gender": "Men",
+   "level": "D",
+   "name": "Shahzeb",
+   "nat": "IN",
+   "org": "",
+   "pssqId": "N/A",
+   "remarks": "Level from highest category played: MDD- (D Eagles 9th Anniversary Tournament)",
+   "role": "Player",
+   "tournaments": [
+    {
+     "c": "MDD-",
+     "e": "D Eagles 9th Anniversary Tournament",
+     "p": "Randel",
+     "pid": "p0384",
+     "r": "Semifinalist"
+    },
+    {
+     "c": "MDE-",
+     "e": "PSSQ Badminton Tournament - 1st Anniversary Extravaganza",
+     "p": "James",
+     "pid": "p0171",
+     "r": ""
+    },
+    {
+     "c": "MDE+",
+     "e": "PSSQ 2026: Iba Ka - Anniversary Tournament",
+     "p": "Fretz",
+     "pid": "p0140",
+     "r": ""
+    }
+   ]
+  },
+  "p0440": {
+   "deleted": true
+  },
   "p0447": {
    "photo": "5782be28f496d5ba0803440b9952ec3c"
+  },
+  "p0453": {
+   "category": "MDA",
+   "cats": "MDA",
+   "deleted": false,
+   "gender": "Men",
+   "level": "A",
+   "name": "Sree",
+   "nat": "IN",
+   "org": "",
+   "pssqId": "N/A",
+   "remarks": "Level from highest category played: MDA (PSSQ Badminton Tournament - 1st Anniversary Extravaganza)",
+   "role": "Player",
+   "tournaments": [
+    {
+     "c": "MDA",
+     "e": "PSSQ Badminton Tournament - 1st Anniversary Extravaganza",
+     "p": "Shahaan",
+     "pid": "p0434",
+     "r": ""
+    }
+   ]
+  },
+  "p0459": {
+   "category": "MDA",
+   "cats": "MDA",
+   "deleted": false,
+   "gender": "Men",
+   "level": "A",
+   "name": "Thejus",
+   "nat": "IN",
+   "org": "",
+   "pssqId": "N/A",
+   "remarks": "Level from highest category played: MDA (PSSQ Anniversary Tournament - TWOgether Again)",
+   "role": "Player",
+   "tournaments": [
+    {
+     "c": "MDA",
+     "e": "PSSQ Anniversary Tournament - TWOgether Again",
+     "p": "Shahaan",
+     "pid": "p0434",
+     "r": ""
+    }
+   ]
   },
   "p0471": {
    "category": "F",
@@ -540,6 +1051,91 @@
      "e": "PSSQ Badminton Tournament - 1st Anniversary Extravaganza",
      "p": "Jessa",
      "pid": "p0638",
+     "r": ""
+    }
+   ]
+  },
+  "p0586": {
+   "category": "E+",
+   "cats": "MxdD, WDE+, MDE+, WDE, WDE-",
+   "deleted": false,
+   "gender": "Women",
+   "level": "D",
+   "name": "Eka",
+   "nat": "PH",
+   "org": "BFF, PSSQ",
+   "pssqId": "N/A",
+   "remarks": "Raised from official E+ to D: played MxdD in Kuys Ed Cup - ED_ition 3",
+   "role": "Player",
+   "tournaments": [
+    {
+     "c": "WDE+",
+     "e": "QSS 2nd Anniversary Tournament",
+     "p": "Vicky",
+     "pid": "p0806",
+     "r": "Champion"
+    },
+    {
+     "c": "WDE",
+     "e": "SSQ Eid Tournament 2024",
+     "p": "April",
+     "pid": "p0521",
+     "r": "Champion"
+    },
+    {
+     "c": "MxdD",
+     "e": "Kuys Ed Cup - ED_ition 3",
+     "p": "Ru",
+     "pid": "p1081",
+     "r": "Runner-up"
+    },
+    {
+     "c": "WDE+",
+     "e": "BSQ Anniversary Tournament",
+     "p": "April",
+     "pid": "p0521",
+     "r": "Runner-up"
+    },
+    {
+     "c": "WDE+",
+     "e": "PSSQ Special Match Series 8: Summer Smashaya",
+     "p": "Duday",
+     "pid": "p0582",
+     "r": "Semifinalist"
+    },
+    {
+     "c": "WDE-",
+     "e": "PSSQ Special Match Series 8: Summer Smashaya",
+     "p": "Nancy",
+     "pid": "p1054",
+     "r": "Semifinalist"
+    },
+    {
+     "c": "WDE+",
+     "e": "PSOQ 8th Anniversary",
+     "p": "Vicky",
+     "pid": "p0806",
+     "r": ""
+    },
+    {
+     "c": "MDE+",
+     "e": "PSSQ 2026: Iba Ka - Anniversary Tournament",
+     "p": "Asad",
+     "pid": "p0045",
+     "r": ""
+    },
+    {
+     "c": "WDE+",
+     "e": "PSSQ Anniversary Tournament - TWOgether Again",
+     "p": "Ash",
+     "pid": "p0523",
+     "r": ""
+    },
+    {
+     "c": "WDE-",
+     "e": "PSSQ Badminton Tournament - 1st Anniversary Extravaganza",
+     "p": "Lau",
+     "pid": "p0689",
      "r": ""
     }
    ]
@@ -743,6 +1339,35 @@
     }
    ]
   },
+  "p0978": {
+   "category": "MDA",
+   "cats": "MDA",
+   "deleted": false,
+   "gender": "Men",
+   "level": "A",
+   "name": "Prashob",
+   "nat": "IN",
+   "org": "",
+   "pssqId": "N/A",
+   "remarks": "Level from highest category played: MDA (PSSQ Badminton Tournament - 1st Anniversary Extravaganza)",
+   "role": "Player",
+   "tournaments": [
+    {
+     "c": "MDA",
+     "e": "PSSQ Badminton Tournament - 1st Anniversary Extravaganza",
+     "p": "Shahadath",
+     "pid": "p0436",
+     "r": "Runner-up"
+    },
+    {
+     "c": "MDA",
+     "e": "PSSQ Anniversary Tournament - TWOgether Again",
+     "p": "Marvin",
+     "pid": "p0311",
+     "r": ""
+    }
+   ]
+  },
   "p1076": {
    "category": "",
    "cats": "",
@@ -757,6 +1382,28 @@
    "remarks": "Level set to F by PSSQ admin",
    "role": "Committee",
    "tournaments": []
+  },
+  "p1093": {
+   "category": "MDD",
+   "cats": "MDD",
+   "deleted": false,
+   "gender": "Men",
+   "level": "D",
+   "name": "Fahad 3",
+   "nat": "PH",
+   "org": "",
+   "pssqId": "N/A",
+   "remarks": "Level from highest category played: MDD (PSSQ Anniversary Tournament - TWOgether Again); Note: New - split from Fahad (different person)",
+   "role": "Player",
+   "tournaments": [
+    {
+     "c": "MDD",
+     "e": "PSSQ Anniversary Tournament - TWOgether Again",
+     "p": "Asad",
+     "pid": "p0045",
+     "r": ""
+    }
+   ]
   }
  },
  "site": {}
