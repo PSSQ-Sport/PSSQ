@@ -371,6 +371,60 @@
     }
    ]
   },
+  "p0431": {
+   "category": "MDC",
+   "cats": "MDA/B, MDC, MDC/D",
+   "deleted": false,
+   "gender": "Men",
+   "level": "C",
+   "name": "Sean Allen",
+   "nat": "PH",
+   "org": "",
+   "photo": "cc4b62a193aae1d360066c1efbc0d5da",
+   "pssqId": "#014",
+   "remarks": "Level set to C by PSSQ: played A/B but did not place",
+   "role": "Coordinator",
+   "tournaments": [
+    {
+     "c": "MDC",
+     "e": "PNP 2nd Anniversary Tournament",
+     "p": "James",
+     "r": "Champion"
+    },
+    {
+     "c": "MDC",
+     "e": "PG 10th Anniversary Tournament 2026",
+     "p": "Ethan Sia",
+     "r": "Champion"
+    },
+    {
+     "c": "MDC/D",
+     "e": "PSSQ Special Match Series 7: Yuletide Badminton Cup",
+     "p": "Ethan",
+     "pid": "p0125",
+     "r": "Champion"
+    },
+    {
+     "c": "MDC/D",
+     "e": "PSSQ Special Match Series 8: Summer Smashaya",
+     "p": "Yach",
+     "r": "Semifinalist"
+    },
+    {
+     "c": "MDA/B",
+     "e": "PSOQ 8th Anniversary",
+     "p": "Nashif",
+     "r": ""
+    },
+    {
+     "c": "MDC",
+     "e": "PSSQ 2026: Iba Ka - Anniversary Tournament",
+     "p": "Ethan",
+     "pid": "p0125",
+     "r": ""
+    }
+   ]
+  },
   "p0447": {
    "photo": "5782be28f496d5ba0803440b9952ec3c"
   },
