@@ -614,7 +614,7 @@ window.claude?.use?.('db').then(async d=>{
 }).catch(()=>{});
 // ===== Bracket simulator =====
 const SIM={pairs:[],groups:null,mode:'random',note:''};
-const SCH_KEY='pssq-sched2';try{localStorage.removeItem('pssq-sched')}catch(e){}try{const v=JSON.parse(localStorage.getItem(SCH_KEY)||'null');if(v&&Array.isArray(v.rows)&&v.rows.some(r=>r&&String(r.n||'').trim())&&!(['MDC24sf0,MDD44qf0,WDE34sf0|3|08:00','MxdF34sf12,MDE34sf12,WDE14f4|4|14:00'].includes(v.rows.map(r=>r.n+r.b+r.p+r.r+(r.names||[]).length).join()+'|'+v.c+'|'+v.s))){SIM.schRows=v.rows;SIM.schc=v.c;SIM.schs=v.s;SIM.schm=v.m;SIM.schp=v.p;SIM.schn=v.n||'';if(v.e!==undefined)SIM.sche=v.e;if(v.u)SIM.schcur=v.u}}catch(e){}
+const SCH_KEY='pssq-sched3';try{localStorage.removeItem('pssq-sched');localStorage.removeItem('pssq-sched2')}catch(e){}try{const v=JSON.parse(localStorage.getItem(SCH_KEY)||'null');if(v&&Array.isArray(v.rows)&&v.rows.some(r=>r&&String(r.n||'').trim())&&!(['MDC24sf0,MDD44qf0,WDE34sf0|3|08:00','MxdF34sf12,MDE34sf12,WDE14f4|4|14:00'].includes(v.rows.map(r=>r.n+r.b+r.p+r.r+(r.names||[]).length).join()+'|'+v.c+'|'+v.s))){SIM.schRows=v.rows;SIM.schc=v.c;SIM.schs=v.s;SIM.schm=v.m;SIM.schp=v.p;SIM.schn=v.n||'';if(v.e!==undefined)SIM.sche=v.e;if(v.u)SIM.schcur=v.u}}catch(e){}
 function schSave(){try{localStorage.setItem(SCH_KEY,JSON.stringify({rows:SIM.schRows,c:SIM.schc,s:SIM.schs,m:SIM.schm,p:SIM.schp,n:SIM.schn||'',e:SIM.sche,u:SIM.schcur||'QAR'}))}catch(e){}}
 function simSizes(n){
   if(n<3)return null;
@@ -853,7 +853,7 @@ ${canEdit?`<p class="ownonly">🔒 Only you can see the breakdown below.</p><tab
 <p class="note">Results are based on 30 minutes or 25 minutes per game${canEdit?', rounded up to whole hours, with groups of 4 pairs followed by semifinals and a final (no 3rd-place match)':''}. This is a preliminary plan to help you picture your upcoming tournament, not a final figure.</p>`}
 const SCH_COL=['#a9c7ff','#ffb3cf','#b2f2bb','#ffd8a8','#d0bfff','#99e9f2','#ffec99','#ffa8a8','#c0eb75','#eebefa','#ced4da','#ffc078'];
 function schCell(R,m){const c=R.C[m.ci];return m.ko?`${c.name} - ${m.stage.toUpperCase()}`:c.real?m.txt:m.txt.replace(/([A-Z]+\d+) vs ([A-Z]+\d+)/,(_,a,b)=>`${c.name}-${a} vs ${c.name}-${b}`)}
-const SCH_DEF=[['A',3,'sf'],['B',3,'qf'],['C',4,'sf'],['D',3,'sf'],['E',1,'f'],['F',2,'sf'],['G',4,'sf'],['H',4,'sf']].map(([n,b,r])=>({n,b,p:4,r,q:'std',x:{sf:4,qf:8,f:2}[r]}));
+const SCH_DEF=[['A',3,'sf'],['B',3,'qf'],['C',4,'sf']].map(([n,b,r])=>({n,b,p:4,r,q:'std',x:{sf:4,qf:8,f:2}[r]}));
 const SCH_DC=10,SCH_DS='13:00',SCH_DN='PSSQ Tournament';
 const SCH_R={qf:[8,'Quarterfinal'],sf:[4,'Semifinal'],f:[2,'Final']};
 const SCH_ORD=n=>['1st','2nd','3rd','4th','5th','6th','7th','8th'][n]||(n+1)+'th';
