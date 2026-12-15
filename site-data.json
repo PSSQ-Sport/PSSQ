@@ -930,16 +930,30 @@
   },
   "p0165": {
    "category": "MDE-",
-   "cats": "MDE+, MDE, MDE-, MDF+",
+   "cats": "MDC+, MDB, MDE+, MDE, MDE-, MDF+, MDC, MDC/D",
    "gender": "Men",
-   "level": "E+",
+   "level": "B",
    "name": "Ivan",
    "nat": "PH",
    "org": "",
    "pssqId": "N/A",
-   "remarks": "Level from highest category played: MDE+ (PSSQ Special Match Series 7: Yuletide Badminton Cup)",
+   "remarks": "Level from highest category played: MDB (QPS 1st Anniversary Tournament); merged with Ivan (C+) and Ivanells, same person",
    "role": "Player",
    "tournaments": [
+    {
+     "c": "MDC+",
+     "e": "QPS 1st Anniversary Tournament",
+     "p": "Doc Hams",
+     "pid": "p0103",
+     "r": "Champion"
+    },
+    {
+     "c": "MDB",
+     "e": "QPS 1st Anniversary Tournament",
+     "p": "Wakky",
+     "pid": "p0486",
+     "r": "Semifinalist"
+    },
     {
      "c": "MDE+",
      "e": "BADMAN Shuttle Power 2nd Anniversary",
@@ -981,6 +995,27 @@
      "p": "Jhed",
      "pid": "p0213",
      "r": ""
+    },
+    {
+     "c": "MDC",
+     "e": "1st PNP Anniversary Tournament",
+     "p": "Jannah",
+     "pid": "p0177",
+     "r": "Champion"
+    },
+    {
+     "c": "MDC/D",
+     "e": "PSOQ 8th Anniversary",
+     "p": "Cris Edd",
+     "pid": "p0081",
+     "r": ""
+    },
+    {
+     "c": "MDE+",
+     "e": "PSSQ Special Match Series 8: Summer Smashaya",
+     "p": "Jilgeous",
+     "pid": "p0217",
+     "r": "Semifinalist"
     }
    ]
   },
@@ -1517,8 +1552,8 @@
     {
      "c": "MDE+",
      "e": "PSSQ Special Match Series 8: Summer Smashaya",
-     "p": "Ivanells",
-     "pid": "p1046",
+     "p": "Ivan",
+     "pid": "p0165",
      "r": "Semifinalist"
     },
     {
