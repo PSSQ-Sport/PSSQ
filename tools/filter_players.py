@@ -12,7 +12,7 @@ temp flags included, so they can still be removed cleanly later.
 import json
 import sys
 
-ALLOW_TEMP = {'p9001'}  # Albrikan, sample player approved for GitHub
+ALLOW_TEMP = set()  # owner-approved temp ids (none right now)
 
 src, dest = sys.argv[1], sys.argv[2]
 players = json.load(open(src, encoding='utf-8'))
