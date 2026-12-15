@@ -3008,6 +3008,13 @@
    "tournaments": [
     {
      "c": "MDF",
+     "e": "The Racket Buddies Battle Royale",
+     "p": "Kier",
+     "pid": "p0271",
+     "r": "Runner-up"
+    },
+    {
+     "c": "MDF",
      "e": "PSSQ Anniversary Tournament - TWOgether Again",
      "p": "Rhys Maranan",
      "pid": "p0396",
@@ -3293,7 +3300,7 @@
   },
   "p0567": {
    "category": "E+, E-",
-   "cats": "WDD, WDE+, MxdE+, WDC/D",
+   "cats": "WDD, WDE+, MxdE+, WDC/D, WDE",
    "deleted": false,
    "gender": "Women",
    "level": "C/D",
@@ -3305,6 +3312,13 @@
    "remarks": "Raised from official E+ to C/D: played WDC/D in QTBG Badminton Tournament Internal",
    "role": "Coordinator",
    "tournaments": [
+    {
+     "c": "WDE",
+     "e": "The Racket Buddies Battle Royale",
+     "p": "Celyn",
+     "pid": "p0548",
+     "r": "3rd Place"
+    },
     {
      "c": "WDD",
      "e": "PNP Fundraising Tournament in Collaboration with RGGCC",
