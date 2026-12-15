@@ -16,10 +16,10 @@
    PICTURE: the big search bar on a court band, then the player cards
    COLOUR and TYPE: PSSQ logo palette: indigo #2a1f78 dominant, logo yellow #f7d417 accent, red #d7261e and maroon #7c1f2a for highlights, warm off-white or near-black ground; Barlow Condensed + Barlow
    LAYOUT: band with title and search, filter row, card grid; dialog for editing */
-:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#121018);--ink:light-dark(#1b1726,#ecebf2);--muted:light-dark(#5e5a6b,#a9a5ba);--card:light-dark(#fff,#1d1a2a);--line:light-dark(#e2dee8,#312c45);--court:#2a1f78;--lime:#f7d417;--red:#d7261e;--maroon:#7c1f2a;--accent:light-dark(#7c1f2a,#ff9b8f);--focus:light-dark(#4b35c4,#f7d417);--men:light-dark(#3a2fa8,#aaa3ff);--women:light-dark(#b0232a,#ff9a93)}
+:root{color-scheme:light dark;--bg:light-dark(#e6f6f6,#0f1d20);--aq1:light-dark(#d3eff0,#0d2023);--aq2:light-dark(#85ced1,#12373a);--ink:light-dark(#1b1726,#ecebf2);--muted:light-dark(#4a4657,#a9b8ba);--card:light-dark(#fff,#1d1a2a);--line:light-dark(#e2dee8,#312c45);--court:#2a1f78;--lime:#f7d417;--red:#d7261e;--maroon:#7c1f2a;--accent:light-dark(#7c1f2a,#ff9b8f);--focus:light-dark(#4b35c4,#f7d417);--men:light-dark(#3a2fa8,#aaa3ff);--women:light-dark(#b0232a,#ff9a93)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:radial-gradient(ellipse 70% 55% at 100% 0%,rgba(215,38,30,.28),transparent 70%),radial-gradient(ellipse 50% 40% at 0% 100%,rgba(215,38,30,.16),transparent 70%),linear-gradient(180deg,var(--aq1),var(--aq2)) fixed;background-color:var(--aq1);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
 header.band{background:var(--court);color:#fff;position:relative;overflow:hidden}
 header .lines{position:absolute;inset:0;pointer-events:none;opacity:.18}
