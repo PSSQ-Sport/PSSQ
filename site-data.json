@@ -739,7 +739,7 @@
   },
   "p0130": {
    "category": "MDC",
-   "cats": "MDC",
+   "cats": "MDC, MDC/D",
    "deleted": false,
    "gender": "Men",
    "level": "C",
@@ -750,6 +750,13 @@
    "remarks": "Level from highest category played: MDC (PSSQ Anniversary Tournament - TWOgether Again)",
    "role": "Player",
    "tournaments": [
+    {
+     "c": "MDC/D",
+     "e": "QTBG Badminton Tournament Internal",
+     "p": "Afsal",
+     "pid": "p1180",
+     "r": "Semifinalist"
+    },
     {
      "c": "MDC",
      "e": "Lilo's Cup 2026",
@@ -3279,18 +3286,25 @@
   },
   "p0567": {
    "category": "E+, E-",
-   "cats": "WDD, WDE+, MxdE+",
+   "cats": "WDD, WDE+, MxdE+, WDC/D",
    "deleted": false,
    "gender": "Women",
-   "level": "D",
+   "level": "C/D",
    "name": "Dana",
    "nat": "QA",
    "org": "PSSQ",
    "photo": "0312d1ba156d49eb3613d7a9c904020f",
    "pssqId": "#009",
-   "remarks": "Raised from official E+ to D: played WDD in PSSQ 2026: Iba Ka - Anniversary Tournament",
+   "remarks": "Raised from official E+ to C/D: played WDC/D in QTBG Badminton Tournament Internal",
    "role": "Coordinator",
    "tournaments": [
+    {
+     "c": "WDC/D",
+     "e": "QTBG Badminton Tournament Internal",
+     "p": "Jia",
+     "pid": "p0645",
+     "r": "Semifinalist"
+    },
     {
      "c": "WDD",
      "e": "PSSQ Special Match Series 8: Summer Smashaya",
@@ -3467,7 +3481,7 @@
   },
   "p0611": {
    "category": "WDE-",
-   "cats": "WDE+, WDE-, WDF",
+   "cats": "WDE+, WDE-, WDF, WDE",
    "deleted": false,
    "gender": "Women",
    "level": "E+",
@@ -3479,6 +3493,13 @@
    "remarks": "Level from highest category played: WDE+ (PSOQ 8th Anniversary)",
    "role": "Coordinator",
    "tournaments": [
+    {
+     "c": "WDE",
+     "e": "QTBG Badminton Tournament Internal",
+     "p": "Miss K.",
+     "pid": "p1187",
+     "r": "Champion"
+    },
     {
      "c": "WDE-",
      "e": "PSSQ Special Match Series 8: Summer Smashaya",
