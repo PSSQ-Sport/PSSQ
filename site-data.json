@@ -287,7 +287,7 @@
   },
   "p0064": {
    "category": "F",
-   "cats": "MDE-",
+   "cats": "MDE-, MDF",
    "deleted": false,
    "gender": "Men",
    "level": "E-",
@@ -299,6 +299,13 @@
    "remarks": "Raised from official F to E-: played MDE- in PSSQ 2026: Iba Ka - Anniversary Tournament",
    "role": "Committee",
    "tournaments": [
+    {
+     "c": "MDF",
+     "e": "QPS 1st Anniversary Tournament",
+     "p": "Drew (PSSQ)",
+     "pid": "p0106",
+     "r": "Champion"
+    },
     {
      "c": "MDE-",
      "e": "Lilo's Cup 2026",
@@ -601,7 +608,7 @@
   },
   "p0106": {
    "category": "E-",
-   "cats": "MDE-",
+   "cats": "MDE-, MDF",
    "deleted": false,
    "gender": "Men",
    "level": "E-",
@@ -613,6 +620,13 @@
    "remarks": "Official PSSQ record level (E-)",
    "role": "Committee",
    "tournaments": [
+    {
+     "c": "MDF",
+     "e": "QPS 1st Anniversary Tournament",
+     "p": "Bullet",
+     "pid": "p0064",
+     "r": "Champion"
+    },
     {
      "c": "MDE-",
      "e": "PSOQ 8th Anniversary",
@@ -1369,7 +1383,7 @@
   },
   "p0211": {
    "category": "MDD",
-   "cats": "MDD, MDE-",
+   "cats": "MDD, MDE-, MDE+",
    "deleted": false,
    "gender": "Men",
    "level": "D",
@@ -1380,6 +1394,13 @@
    "remarks": "Level from highest category played: MDD (PSSQ Badminton Tournament - 1st Anniversary Extravaganza)",
    "role": "Player",
    "tournaments": [
+    {
+     "c": "MDE+",
+     "e": "QPS 1st Anniversary Tournament",
+     "p": "Zoe",
+     "pid": "p0818",
+     "r": "Semifinalist"
+    },
     {
      "c": "MDE-",
      "e": "PSSQ 2026: Iba Ka - Anniversary Tournament",
@@ -1839,7 +1860,7 @@
   },
   "p0266": {
    "category": "D",
-   "cats": "MDD+",
+   "cats": "MDD+, MDE+",
    "gender": "Men",
    "level": "D",
    "name": "Kennard",
@@ -1849,6 +1870,13 @@
    "remarks": "Official PSSQ record level (D)",
    "role": "Player",
    "tournaments": [
+    {
+     "c": "MDE+",
+     "e": "QPS 1st Anniversary Tournament",
+     "p": "Marlon",
+     "pid": "p0306",
+     "r": "Semifinalist"
+    },
     {
      "c": "MDD+",
      "e": "BSQ Anniversary Tournament",
@@ -2463,6 +2491,13 @@
    "role": "Player",
    "tournaments": [
     {
+     "c": "MDE-",
+     "e": "QPS 1st Anniversary Tournament",
+     "p": "Yach",
+     "pid": "p0493",
+     "r": "Semifinalist"
+    },
+    {
      "c": "MDD-",
      "e": "D Eagles 9th Anniversary Tournament",
      "p": "Shahzeb",
@@ -2561,6 +2596,13 @@
    "remarks": "Official PSSQ record level (D)",
    "role": "Player",
    "tournaments": [
+    {
+     "c": "MDD",
+     "e": "QPS 1st Anniversary Tournament",
+     "p": "Hash",
+     "pid": "p0152",
+     "r": "Finalist (1/2)"
+    },
     {
      "c": "MDD",
      "e": "TRB: Battle of the Legends",
@@ -2879,7 +2921,7 @@
   },
   "p0462": {
    "category": "D",
-   "cats": "MDE+",
+   "cats": "MDE+, MDD",
    "deleted": false,
    "gender": "Men",
    "level": "D",
@@ -2890,6 +2932,13 @@
    "remarks": "Official PSSQ record level (D)",
    "role": "Player",
    "tournaments": [
+    {
+     "c": "MDD",
+     "e": "QPS 1st Anniversary Tournament",
+     "p": "Jerome",
+     "pid": "p0205",
+     "r": "Finalist (1/2)"
+    },
     {
      "c": "MDE+",
      "e": "PSOQ 8th Anniversary",
@@ -3790,6 +3839,13 @@
    "role": "Coordinator",
    "tournaments": [
     {
+     "c": "WDE-",
+     "e": "QPS 1st Anniversary Tournament",
+     "p": "Steff",
+     "pid": "p0786",
+     "r": "Semifinalist"
+    },
+    {
      "c": "WDE+",
      "e": "Lilo's Cup 2026",
      "p": "Steff",
@@ -4445,6 +4501,13 @@
    "remarks": "Level from highest category played: WDE- (PSOQ 8th Anniversary)",
    "role": "Coordinator",
    "tournaments": [
+    {
+     "c": "WDE-",
+     "e": "QPS 1st Anniversary Tournament",
+     "p": "Shey",
+     "pid": "p0780",
+     "r": "Champion"
+    },
     {
      "c": "WDE-",
      "e": "PSOQ 8th Anniversary",
