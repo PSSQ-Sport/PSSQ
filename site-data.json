@@ -2134,6 +2134,13 @@
    "role": "Player",
    "tournaments": [
     {
+     "c": "MDB",
+     "e": "PNP-RGGC Fundraising Tournament",
+     "p": "Doc Hams",
+     "pid": "p0103",
+     "r": "Runner-up"
+    },
+    {
      "c": "MDA/B",
      "e": "Lilo's Cup 2026",
      "p": "JM",
@@ -3298,6 +3305,13 @@
    "remarks": "Raised from official E+ to C/D: played WDC/D in QTBG Badminton Tournament Internal",
    "role": "Coordinator",
    "tournaments": [
+    {
+     "c": "WDD",
+     "e": "PNP-RGGC Fundraising Tournament",
+     "p": "Rachel",
+     "pid": "p0757",
+     "r": "Champion"
+    },
     {
      "c": "WDC/D",
      "e": "QTBG Badminton Tournament Internal",
