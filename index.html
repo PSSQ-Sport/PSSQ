@@ -492,8 +492,8 @@ function autoNews(){const out={};let list=[];try{list=all()}catch(e){}if(!list.l
   const PO=c=>/^MD/.test(c)?0:/^WD/.test(c)?1:/^Mxd/i.test(c)?2:3,LO=c=>{const i=CORD.indexOf(c.replace(/^(MD|WD|Mxd)/i,''));return i<0?99:i};
   for(const [e,x] of Object.entries(E)){if(!x.res)continue;const date=evISO(e);
     const champs=Object.keys(x.ch).sort((a,b)=>PO(a)-PO(b)||LO(a)-LO(b)||a.localeCompare(b)).flatMap(c=>Object.values(x.ch[c]).map(v=>({c,...v})));
-    const n=x.ppl.size,k=x.cats.size;
-    const body=`The results of ${e}${date?' ('+fmtD(date)+')':''} are now in our Tournament Records.\n\n${n} players took to the court${k?` across ${k} categor${k===1?'y':'ies'}`:''}. Congratulations to our champions below, and to every runner-up and semifinalist for the great matches. Thank you as well to each player who joined, to the organizers and to everyone who came to cheer. You made this tournament a success. See you on the court! 🏸`;
+    const k=Object.keys(x.ch).length;
+    const body=`The results of ${e}${date?' ('+fmtD(date)+')':''} are now in our Tournament Records.\n\n${k?`Champions were crowned in ${k} categor${k===1?'y':'ies'}. `:''}Congratulations to our champions below, and to every runner-up and semifinalist for the great matches. Thank you as well to each player who joined, to the organizers and to everyone who came to cheer. You made this tournament a success. See you on the court! 🏸`;
     out[resId(e)]={kind:'Results',date,title:'Results are out: '+e,body,ts:date?Date.parse(date+'T12:00:00'):0,ev:e,champs,auto:true}}
   return out}
 const allNews=()=>({...autoNews(),...DEFNEWS,...news});
