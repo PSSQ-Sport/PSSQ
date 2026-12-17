@@ -1,5 +1,13 @@
 {
- "news": {},
+ "news": {
+  "qatar-national-day-2026": {
+   "body": "Today, 18 December 2026, the whole PSSQ family joins the people of Qatar in celebrating Qatar National Day. Congratulations to His Highness the Amir, to the people of Qatar, and to everyone who calls this country home.\n\nQatar has welcomed our community with open arms. It gives us a place to work, to raise our families, and to do what we love most: play badminton together. We are grateful for the safety, the opportunities and the warm hospitality that make our club and our tournaments possible.\n\nOn this special day we celebrate Qatar's unity, its proud heritage and its bright future. Happy National Day, Qatar! 🇶🇦🏸\n\nWith love and gratitude,\nThe PSSQ Team",
+   "date": "2026-12-18",
+   "kind": "News",
+   "title": "Happy Qatar National Day! 🇶🇦",
+   "ts": 1797541241241
+  }
+ },
  "note": "Snapshot of the saved edits from the Claude artifact, used by the GitHub Pages copy.",
  "players": {
   "p0009": {
