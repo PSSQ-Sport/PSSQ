@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pinoy Shuttle Smashers Qatar (Badminton)</title>
-<meta name="claude:search" content="Club website for Pinoy Shuttle Smashers Qatar, a Filipino badminton community in Doha. Top menu with About, a searchable player roster with levels, photos and tournament history, previous tournament winners, and news and upcoming events. Club admins can edit the menu, page text and news posts.">
+<meta name="claude:search" content="Club website for Pinoy Shuttle Smashers Qatar, a Filipino badminton community in Doha. Top menu with Home (with the organizational chart), a searchable player roster with levels, photos and tournament history, previous tournament winners, and news and upcoming events. A Create Tournament tab lists tournaments, each opening in its own tab with brackets, schedule, tabulation and summary. Club admins can create tournaments and edit the menu, page text and news posts.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -255,6 +255,41 @@ select,input,.seg button,.wall button,.wtog{font-size:17px}
 </style>
 <style id="hdrc">@media(min-width:601px){.topnav .brand{flex:1 1 0;min-width:0;justify-content:center;margin:0;padding-left:168px;gap:16px}.topnav .brand .logo{width:84px;height:84px;margin:-6px 0}.topnav .bname{font-size:clamp(24px,3vw,42px);letter-spacing:.6px;text-align:center}.topnav .bname small{font-size:16px;margin-top:6px}.topnav .fbtop{margin-left:0}}@media(max-width:600px){.topnav .in{justify-content:center}.topnav .brand{flex:1 1 100%;justify-content:center}.topnav .brand .logo{width:48px;height:48px}.topnav .bname{font-size:20px;text-align:center}}</style>
 <style id="aqsplash">:root:root{color-scheme:light;--bg:#e8f6f7;--ink:#1b1726;--muted:#3f4a55;--card:#fde7e4;--line:#efc3be;--court:#2a1f78;--accent:#7c1f2a;--focus:#2a1f78;--men:#3a2fa8;--women:#b0232a}body{background:#85ced1}.topnav{background:#1f6f74}.nbadge{box-shadow:0 0 0 2px #1f6f74}header.band{background:#1f6f74}.hero{background:rgba(255,255,255,.35)}.hero,.wgh,.org h2,.cv,.simtabs button[aria-selected=true],.pairsec>.phead>b,.schnames summary,.schtab .sc,.simhist h2,.simpick .simsec>button>b{color:var(--court)}.foot{color:var(--muted)}</style>
+<style id="tourn">
+.tform .msg{margin:0}
+.tform{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 22px}
+.tform textarea,.tdf textarea{min-height:110px}
+.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.tcard{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--court);border-radius:14px;padding:14px 16px;color:var(--ink);text-decoration:none}
+.tcard:hover{border-color:var(--court)}.tcard b{font:700 24px/1.1 "Barlow Condensed",sans-serif}.tcard .tw{font-size:15px;color:var(--muted)}
+.tcard .topen{margin-top:6px;font-weight:700;color:var(--court)}
+.tview{max-width:1100px;margin:0 auto}.tback{display:inline-block;margin:0 0 10px;font-weight:600;color:var(--court)}
+.thead{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 16px}.thead h1{color:var(--ink)}
+.tdl{grid-template-columns:auto 1fr;gap:4px 14px;font-size:16px;margin:6px 0 10px}.tdl dt{white-space:nowrap}
+.tsecs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.tsecs button{display:flex;gap:6px;align-items:center}
+.tsecs button[aria-selected=true]{background:var(--court);color:#fff;border-color:var(--court)}
+.tn{font-size:12px;font-weight:700;min-width:20px;padding:0 6px;border-radius:99px;background:rgba(127,127,127,.2)}
+.tadd{margin:0 0 4px}.titem{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 14px}
+.tihead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.tihead h3{margin:0;flex:1 1 200px;font:700 24px/1.1 "Barlow Condensed",sans-serif}
+.titools{display:flex;gap:6px;flex-wrap:wrap}.titools button{min-height:40px;padding:0 12px;font-size:14px}
+.scroll{overflow-x:auto}.ttab{border-collapse:collapse;width:100%;font-size:15px}
+.ttab th,.ttab td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.ttab th{background:var(--court);color:#fff;font-weight:600;white-space:nowrap}.ttab tbody tr:nth-child(even){background:color-mix(in srgb,var(--court) 5%,transparent)}
+.timg{display:block;max-width:100%;height:auto;margin:0 auto 10px;border-radius:8px;border:1px solid var(--line);background:#fff}
+#tdlg{width:min(980px,96vw)}.tchk{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:15px}.tchk input{min-height:0;width:20px;height:20px}
+.tgrid{border-collapse:collapse}.tgrid td{padding:2px;border:0}.tgrid input{width:140px;font:15px Barlow,sans-serif;min-height:38px;padding:0 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.tgrid tr:first-child input{font-weight:700}.tgw{max-height:50vh;overflow:auto}
+.bkt{display:flex;gap:18px;min-width:max-content;padding:4px 0}.bround{display:flex;flex-direction:column;width:200px}
+.bh{font:700 16px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);text-align:center;margin:0 0 6px}
+.bms{display:flex;flex-direction:column;justify-content:space-around;flex:1;gap:10px}
+.bm{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.bs{display:block;width:100%;text-align:left;font:500 15px/1.25 Barlow,sans-serif;padding:7px 10px;min-height:36px;border:0;border-radius:0;background:transparent;color:var(--ink)}
+.bs+.bs{border-top:1px solid var(--line)}.bs.win{background:var(--lime);color:#13202e;font-weight:700}.bs.tbd{color:var(--muted);font-style:italic}
+.bsc{display:block;width:100%;border:0;border-top:1px dashed var(--line);font:13px Barlow,sans-serif;padding:4px 10px;min-height:30px;background:transparent;color:var(--muted)}
+.bchamp .bm{border:2px solid var(--lime)}
+.homeorg{margin-top:34px;padding-top:22px;border-top:2px solid var(--line)}
+@media(max-width:600px){.tdl{grid-template-columns:1fr}.tdl dd{margin-bottom:6px}.bround{width:170px}}
+</style>
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="PSSQ"><meta name="theme-color" content="#2a1f78">
 </head>
 <body>
@@ -477,7 +512,7 @@ const PSSQ_EV=PSSQ_GROUPS.flatMap(x=>x.ev.map(e=>e[0]));let ALL_EV=PSSQ_EV.slice
 const evTime=d=>{const t=Date.parse(String(d||'').replace(/^\d+\s*&\s*/,''));return isNaN(t)?(/(\d{4})/.test(d||'')?Date.parse(RegExp.$1+'-01-01'):-1e15):t};
 const DEFFB='https://www.facebook.com/share/1Yy311uTYc/';let fb=null,tt=null;let em=null;let tl=null;const DEFTL='PSSQ — The Heart of Badminton. The Comfort of Home.';const tagline=()=>(tl||DEFTL).trim()||DEFTL;const DEFEM='pssqueuing@gmail.com';const EMRE=/^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i;const emAddr=()=>{const e=(em||DEFEM).trim();return EMRE.test(e)?e:DEFEM};const DEFTT='https://www.tiktok.com/@pssqb';const ttUrl=()=>{const u=(tt||DEFTT).trim();return /^https:\/\//i.test(u)?u:DEFTT};
 const fbUrl=()=>{const u=(fb||DEFFB).trim();return /^https:\/\//i.test(u)?u:DEFFB};
-const DEFNAV=[{id:'about',label:'Home',icon:'🏠',type:'about'},{id:'org',label:'The Organization',icon:'👥',type:'org'},{id:'players',label:'Players',icon:'🏸',type:'players'},{id:'tournaments',label:'Tournament Records',icon:'🏆',type:'tournaments'},{id:'news',label:'News and Upcoming Event',icon:'📰',type:'news'},{id:'simulators',label:'eThink’s Simulators',icon:'ethink',type:'simulators'}];
+const DEFNAV=[{id:'about',label:'Home',icon:'🏠',type:'about'},{id:'players',label:'Players',icon:'🏸',type:'players'},{id:'tournaments',label:'Tournament Records',icon:'🏆',type:'tournaments'},{id:'news',label:'News and Upcoming Event',icon:'📰',type:'news'},{id:'simulators',label:'eThink’s Simulators',icon:'ethink',type:'simulators'},{id:'create',label:'Create Tournament',icon:'📝',type:'create'}];
 const DEFPAGE={simulators:{title:'Simulators',body:'Coming soon: badminton simulators for PSSQ players.\n\nWatch this space.'},about:{title:'About PSSQ',body:'Pinoy Shuttle Smashers Qatar (PSSQ) is a Filipino badminton community in Doha, started in August 2023.\n\nWe play every Thursday, with friendly matches for players of every level, from beginners to advanced.\n\nThe club also runs tournaments through the year, including the PSSQ Special Match Series (such as Summer Smashaya and the Yuletide Badminton Cup), the Kuys Ed Cup and our anniversary tournaments.\n\nWant to join? Message the PSSQ admins.'}};
 const DEFNEWS={"launch": {"kind": "News", "date": "2026-12-11", "title": "Unofficial Launch: The PSSQ Player Finder", "body": "Today, 11 December 2026, we are happy to share the unofficial launch of the PSSQ Player Finder. The idea was born right after our PSSQ Badminton Tournament - 1st Anniversary Extravaganza (30 August 2024).\n\nWith the finder you can search more than 1,000 players with their levels and tournament history, view our organizational chart, browse Tournament Records from PSSQ and other groups, and plan tournaments with eThink's Simulators, including the Player Pairing Checker. Take a look at some of them below.\n\nWe built it with our time and passion to give back to the badminton community in Qatar, and we hope it can help communities beyond Qatar too. We will keep improving it and keep it friendly and easy to use for everyone.\n\nCreated by the PSSQ Team. A special thank you to the team for all their effort. See you on the court! 🏸", "ts": 1796970000000, "imgs": [{"src": "news-pair3.png", "cap": "Player Pairing Checker: sample check for Marz and Steff (both E+, champions together), suggested level D-"}, {"src": "news-court2.png", "cap": "Court Calculator: how many hours to book each court for a tournament"}, {"src": "news-bracket6.png", "cap": "Bracket Simulator: sample Men's and Women's Doubles draws of our Committee and Coordinators"}]}};
 let nav=null,pages={},news={},canEdit=false,view='',sdb=null;
@@ -504,6 +539,8 @@ const SIM_VER='2026-12-12g';
 function tabKey(n){try{
   if(n.type==='news'){const ps=Object.values(allNews()).filter(p=>p&&!p.deleted);return ps.length?ps.map(p=>(p.date||'')+'|'+(p.ts||0)).sort().pop():''}
   if(n.type==='simulators')return SIM_VER;
+  if(n.type==='about'&&!navItems().some(x=>x.type==='org'))return tabKey({type:'org'});
+  if(n.type==='create'){const L=tList();return L.length?L.length+':'+Math.max(...L.map(t=>t.ts||0)):''}
   if(n.type==='org'){const L=(typeof all==='function'?all():[]).filter(p=>!p.deleted&&((p.role&&p.role!=='Player')||/^(bullet|kuys ed)$/i.test(p.name)));if(!L.length)return '';const str=L.map(p=>p.name+'|'+(p.role||'')+'|'+(p.pssqId||'')).sort().join(';');let h=0;for(let i=0;i<str.length;i++)h=(h*31+str.charCodeAt(i))|0;return L.length+':'+(h>>>0).toString(36)}
   if(n.type==='tournaments'){const L=typeof all==='function'?all():[];if(!L.length)return '';const ev=new Set();let c=0;for(const p of L)for(const t of p.tournaments||[]){if(t.temp)continue;ev.add(t.e);if(t.r)c++}return ev.size+':'+c}
 }catch(e){}return ''}
@@ -516,6 +553,8 @@ function drawNav(){
 function paras(t){return String(t||'').split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean).map(s=>`<p>${esc(s)}</p>`).join('')}
 function showView(){
   const items=navItems();let id=decodeURIComponent(location.hash.slice(1));
+  if(/^t-[a-z0-9-]+$/.test(id)){tourView(id);return}tDel=false;
+  let orgJump=false;if(id==='org'&&!items.some(n=>n.id==='org')){const h=items.find(n=>n.type==='about');if(h){id=h.id;orgJump=true}}
   if(!items.some(n=>n.id===id))id=items[0]?.id||'players';
   $('#tltop').textContent=tagline();$('#tlfoot').textContent=tagline();view=id;const it=items.find(n=>n.id===id)||{type:'players'};drawNav();
   const isP=it.type==='players';$('#v-players').hidden=!isP;$('#v-other').hidden=isP;
@@ -531,10 +570,12 @@ function showView(){
     o.innerHTML=`<div class="page"><h1>${esc(it.label)}</h1>${canEdit?'<div class="ptools"><button class="primary" id="newpost">+ New post</button></div>':''}`+
       (up.length?`<div class="secth">Upcoming</div>${up.map(card).join('')}`:'')+(rest.length?`<div class="secth">${up.length?'News':'Latest'}</div>${rest.map(card).join('')}`:'')+
       (ps.length?'':'<div class="empty">No news or upcoming events yet.</div>')+'</div>';return}
+  if(it.type==='create'){renderCreate(o,it);return}
   if(it.type==='org'){o.innerHTML=`<div class="page orgpage">${orgChart()||'<p class="note">Loading…</p>'}</div>`;return}
   if(it.type==='simulators'){if(!o.querySelector('.sim')){o.innerHTML=simHTML();bindSim();bindCalc()}else{const d=o.querySelector('.cmore');if(d)d.hidden=!canEdit;shutRun();courtRun();gamesRun()}return}
   const pg=pages[id]||DEFPAGE[id]||{title:it.label,body:''};
-  o.innerHTML=`<div class="page">${it.type==='about'?`<p class="hero">${esc(tagline())}</p>`:''}<h1>${esc(pg.title||it.label)}</h1>${canEdit?'<div class="ptools"><button id="editpage">✎ Edit this page</button></div>':''}<div class="prose">${paras(pg.body)||'<p class="note">Nothing here yet.</p>'}</div></div>`;
+  o.innerHTML=`<div class="page">${it.type==='about'?`<p class="hero">${esc(tagline())}</p>`:''}<h1>${esc(pg.title||it.label)}</h1>${canEdit?'<div class="ptools"><button id="editpage">✎ Edit this page</button></div>':''}<div class="prose">${paras(pg.body)||'<p class="note">Nothing here yet.</p>'}</div></div>`+(it.type==='about'&&!items.some(n=>n.type==='org')?`<div class="page orgpage homeorg" id="homeorg">${orgChart()||'<p class="note">Loading the organizational chart…</p>'}</div>`:'');
+  if(orgJump)setTimeout(()=>{const h=document.getElementById('homeorg');if(h)h.scrollIntoView({block:'start'})},60);
 }
 
 function orgChart(){const L=(typeof all==='function'?all():[]).filter(p=>!p.deleted);if(!L.length)return'';
@@ -596,16 +637,153 @@ $('#wf').addEventListener('submit',async e=>{e.preventDefault();const f=$('#wf')
   try{await sdb.collection('news').doc(id).set(d);news={...news,[id]:d};$('#wdlg').close();showView()}catch(err){$('#wmsg').textContent='Could not save: '+(err&&err.message||'try again')}});
 $('#wdel').addEventListener('click',async()=>{if(!postDel){postDel=true;$('#wdel').textContent='Tap again to delete';return}
   try{const n={...news};if(DEFNEWS[postId]||autoNews()[postId]){const dd={...(news[postId]||DEFNEWS[postId]||autoNews()[postId]),deleted:true};await sdb.collection('news').doc(postId).set(dd);n[postId]=dd}else{await sdb.collection('news').doc(postId).delete();delete n[postId]}news=n;$('#wdlg').close();showView()}catch(err){$('#wmsg').textContent='Could not delete: '+(err&&err.message||'try again')}});
+// ===== Create Tournament tab: tournaments created here, each with its own brackets, schedule, tabulation and summary =====
+// Stored one document per tournament in the db collection "tourneys" (owner writes, everyone reads).
+// Each one opens in its own browser tab at #t-<id>. Uploaded pictures and PDFs are assets, saved as "/_blob/<id>" urls.
+let tourn={},tNewMsg='',tLoaded=false,tSec='brackets',tSaving=Promise.resolve(),tDel=false;
+const ART_URL='https://claude.ai/artifact/FzPEXks95mnZJJfnAnVU4F';
+const TSECS=[['brackets','Brackets','🏆'],['schedules','Schedule','🕒'],['tabulation','Tabulation','📊'],['summary','Summary','📋']];
+const TTPL={brackets:['Round','Match','Pair 1','Score','Pair 2','Winner'],schedules:['Time','Court','Category','Match','Pair 1','Pair 2'],tabulation:['Category','Group','Pair','Played','Won','Lost','Points for','Points against','Difference','Rank'],summary:['Category','Champion','Runner-up','Semifinalist','Semifinalist']};
+const TFMT=['Knockout','Round robin, then knockout','Round robin','Other'];
+const TF=[['name','Tournament name','text','e.g. PSSQ Christmas Cup 2026'],['date','Start date','date'],['end','End date (if more than one day)','date'],['venue','Venue','text','e.g. Aspire Dome, Court 1 to 6'],['host','Organizer or host','text','e.g. PSSQ'],['cats','Categories','text','e.g. MDC, MDD, WDE, MxdF'],['fmt','Format','select'],['fee','Entry fee','text','e.g. QAR 100 per pair'],['contact','Contact person','text','Name and mobile number'],['notes','Other details','textarea','Rules, shuttlecock, prizes, reminders…']];
+const createId=()=>(navItems().find(n=>n.type==='create')||{}).id||'create';
+const tHref=id=>(window.claude?ART_URL:'')+'#'+id;
+const tUrl=u=>/^(\/_blob\/|photos\/|https:\/\/)/.test(String(u||''))?String(u):'';
+const tList=()=>Object.entries(tourn).map(([id,v])=>({...v,id})).filter(t=>t&&t.name&&!t.deleted).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.ts||0)-(a.ts||0));
+const tDates=t=>t.date?fmtD(t.date)+(t.end&&t.end!==t.date?' to '+fmtD(t.end):''):'Date to be announced';
+const tRows=x=>String(x.tsv||'').split('\n').map(r=>r.split('\t'));
+const tCell=v=>String(v??'').replace(/[\t\r\n]+/g,' ').trim();
+const tToTsv=rows=>rows.map(r=>r.map(tCell).join('\t')).join('\n');
+function tSave(id,d){tourn={...tourn,[id]:d};const p=tSaving.then(()=>sdb.collection('tourneys').doc(id).set(d));tSaving=p.catch(()=>{});return p}
+function tMsg(s){const m=document.getElementById('tmsg');if(m)m.textContent=s}
+async function tSaveNow(id,d,ok){try{await tSave(id,d);if(ok)tMsg(ok);showView()}catch(e){tMsg('Could not save: '+(e&&e.message||'try again'));showView()}}
+function tFields(v){const f=([k,l,ty,ph])=>`<label>${l}${ty==='textarea'?`<textarea name="${k}" rows="4" placeholder="${esc(ph||'')}">${esc(v[k]||'')}</textarea>`:ty==='select'?`<select name="${k}"><option value="">Choose a format</option>${TFMT.map(o=>`<option${v[k]===o?' selected':''}>${o}</option>`).join('')}</select>`:`<input name="${k}" type="${ty}" value="${esc(v[k]||'')}" placeholder="${esc(ph||'')}"${k==='name'?' required':''}>`}</label>`;
+  const by=k=>TF.find(x=>x[0]===k);return f(by('name'))+`<div class="two">${f(by('date'))+f(by('end'))}</div><div class="two">${f(by('venue'))+f(by('host'))}</div><div class="two">${f(by('cats'))+f(by('fmt'))}</div><div class="two">${f(by('fee'))+f(by('contact'))}</div>`+f(by('notes'))}
+function tRead(form){const d={};for(const [k] of TF)d[k]=String(form.elements[k].value||'').trim();if(d.end&&d.date&&d.end<d.date)d.end='';return d}
+function tCard(t){const W={brackets:['bracket','brackets'],schedules:['schedule','schedules'],tabulation:['tabulation sheet','tabulation sheets'],summary:['summary','summaries']};const n=TSECS.map(([k])=>[(t[k]||[]).length,k,...W[k]]).filter(x=>x[0]);
+  return `<a class="tcard" href="${esc(tHref(t.id))}" target="_blank" rel="noopener"><b>${esc(t.name)}</b><span class="tw">📅 ${esc(tDates(t))}${t.venue?` · 📍 ${esc(t.venue)}`:''}</span>${t.cats?`<span class="tw">🏸 ${esc(t.cats)}</span>`:''}<span class="tw">${n.length?n.map(x=>`${x[0]} ${x[0]===1?x[2]:x[3]}`).join(' · '):'Brackets, schedule and tabulation coming soon'}</span><span class="topen">Open in a new tab ↗</span></a>`}
+function renderCreate(o,it){const L=tList();
+  o.innerHTML=`<div class="page tpage"><h1>${esc(it.label)}</h1><p class="note" style="margin:-4px 0 18px">${canEdit?'Fill in the tournament name and details, then open it to add the brackets, schedule, tabulation and summary. Each tournament opens in its own browser tab.':'Tournaments created by PSSQ. Tap one to open it in a new browser tab with its brackets, schedule, tabulation and summary.'}</p>`+
+  (canEdit&&sdb?`<form id="tnew" class="tform"><h2>New tournament</h2>${tFields({host:'PSSQ'})}<div class="acts"><button class="primary" type="submit">Create tournament</button></div><p class="msg" id="tnmsg">${tNewMsg}</p></form>`:'')+
+  `<div class="secth">Tournaments</div>`+(L.length?`<div class="tlist">${L.map(tCard).join('')}</div>`:`<div class="empty">${!tLoaded&&window.claude?'Loading tournaments…':canEdit?'No tournaments yet. Create the first one above.':'No tournaments yet. Check back soon.'}</div>`)+'</div>';
+  const f=o.querySelector('#tnew');if(f)f.addEventListener('submit',async e=>{e.preventDefault();const d=tRead(f),m=f.querySelector('#tnmsg');if(!d.name){m.textContent='Please enter the tournament name.';return}
+    const id='t-'+(norm(d.name).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'tournament')+'-'+Date.now().toString(36);
+    const doc={...d,ts:Date.now(),brackets:[],schedules:[],tabulation:[],summary:[]};tNewMsg='';m.textContent='Saving…';
+    try{await tSave(id,doc);tNewMsg=`Created. <a href="${esc(tHref(id))}" target="_blank" rel="noopener">Open ${esc(d.name)} in a new tab ↗</a> to add its brackets, schedule and tabulation.`;showView()}catch(err){m.textContent='Could not save: '+(err&&err.message||'try again')}})}
+// ---- bracket (knockout) ----
+function seedOrder(P){let a=[1];while(a.length<P){const n=a.length*2;a=a.flatMap(s=>[s,n+1-s])}return a}
+function bracketData(x){const E=(x.entries||[]).map(tCell).filter(Boolean);let P=2;while(P<E.length)P*=2;const res=x.res||{};
+  const slots=seedOrder(P).map(s=>s<=E.length?E[s-1]:null),R=[];let cur=[];for(let m=0;m<P/2;m++)cur.push([slots[2*m],slots[2*m+1]]);
+  for(let r=0;cur.length;r++){const rs=cur.map((pr,m)=>{const k=r+'-'+m,v=res[k]||{};let w=null;const bye0=r===0&&pr[0]===null,bye1=r===0&&pr[1]===null;
+      if(bye1&&pr[0]!==null)w=0;else if(bye0&&pr[1]!==null)w=1;else if(pr[0]&&pr[1]&&(v.w===0||v.w===1))w=v.w;
+      return{k,a:pr[0],b:pr[1],w,s:v.s||'',bye:bye0||bye1}});R.push(rs);if(rs.length===1)break;
+    const nx=[];for(let m=0;m<rs.length;m+=2){const g=q=>q.w===null?(q.bye&&!q.a&&!q.b?null:undefined):(q.w?q.b:q.a);nx.push([g(rs[m]),g(rs[m+1])])}cur=nx}
+  return R}
+const rName=(i,n)=>{const left=2**(n-i);return left===2?'Final':left===4?'Semifinals':left===8?'Quarterfinals':'Round of '+left};
+function bracketHTML(x,idx){const R=bracketData(x);if(!R.length)return '<p class="note">Add the pairs to build this bracket.</p>';const ed=canEdit&&sdb;
+  const side=(q,j)=>{const nm=j?q.b:q.a,lbl=nm===null?(q.bye?'BYE':'TBD'):nm===undefined?'TBD':nm,win=q.w===j;
+    return ed&&nm&&(j?q.a:q.b)?`<button type="button" class="bs${win?' win':''}" data-bw="${idx}|${q.k}|${j}" title="Tap to mark as winner">${esc(lbl)}</button>`:`<div class="bs${win?' win':''}${nm?'':' tbd'}">${esc(lbl)}</div>`};
+  const fin=R[R.length-1][0],champ=fin.w===null?'':(fin.w?fin.b:fin.a);
+  return `<div class="scroll"><div class="bkt">${R.map((rs,i)=>`<div class="bround"><div class="bh">${rName(i,R.length)}</div><div class="bms">${rs.map(q=>`<div class="bm">${side(q,0)}${side(q,1)}${ed&&q.a&&q.b?`<input class="bsc" data-bs="${idx}|${q.k}" value="${esc(q.s)}" placeholder="Score" aria-label="Score">`:q.s?`<div class="bsc">${esc(q.s)}</div>`:''}</div>`).join('')}</div></div>`).join('')}
+  <div class="bround bchamp"><div class="bh">Champion</div><div class="bms"><div class="bm"><div class="bs ${champ?'win':'tbd'}">${champ?'🏆 '+esc(champ):'TBD'}</div></div></div></div></div></div>${ed?'<p class="note">Tap a name to mark the winner of a match, and type the score under it.</p>':''}`}
+function tItem(x,i,n){let body='';
+  if(x.kind==='table'){const rows=tRows(x),hd=x.head!==false&&rows.length>1,w=Math.max(...rows.map(r=>r.length));const tr=(r,t)=>`<tr>${Array.from({length:w},(_,j)=>`<${t}>${esc(r[j]||'')}</${t}>`).join('')}</tr>`;
+    body=`<div class="scroll"><table class="ttab">${hd?`<thead>${tr(rows[0],'th')}</thead>`:''}<tbody>${(hd?rows.slice(1):rows).map(r=>tr(r,'td')).join('')}</tbody></table></div>`}
+  else if(x.kind==='text')body=`<div class="prose">${paras(x.text)}</div>`;
+  else if(x.kind==='image'){const u=tUrl(x.url);body=u?`<img class="timg" src="${esc(u)}" alt="${esc(x.title||'Uploaded picture')}" loading="lazy">`:''}
+  else if(x.kind==='pdf'){const u=tUrl(x.url);body=(x.pages||[]).map(tUrl).filter(Boolean).map((p,j)=>`<img class="timg" src="${esc(p)}" alt="${esc((x.title||'PDF')+' page '+(j+1))}" loading="lazy">`).join('')+(u?`<p><a class="rlink" href="${esc(u)}" target="_blank" rel="noopener">📄 Open the PDF${x.name?': '+esc(x.name):''} ↗</a></p>`:'')}
+  else if(x.kind==='bracket')body=bracketHTML(x,i);
+  return `<section class="titem"><div class="tihead"><h3>${esc(x.title||'Untitled')}</h3>${canEdit&&sdb?`<div class="titools"><button type="button" data-tmv="${i}|-1"${i?'':' disabled'} aria-label="Move up">↑</button><button type="button" data-tmv="${i}|1"${i<n-1?'':' disabled'} aria-label="Move down">↓</button>${/^(table|text|bracket)$/.test(x.kind)?`<button type="button" data-ted="${i}">✎ Edit</button>`:`<button type="button" data-tren="${i}">✎ Rename</button>`}<button type="button" data-tdel="${i}" aria-label="Delete">✕</button></div>`:''}</div>${body}</section>`}
+function tourView(id){$('#tltop').textContent=tagline();$('#tlfoot').textContent=tagline();view=createId();drawNav();$('#v-players').hidden=true;$('#v-other').hidden=false;renderTour($('#other'),id)}
+function renderTour(o,id){const t=tourn[id];
+  if(!t||t.deleted||!t.name){document.title='Tournament · Pinoy Shuttle Smashers Qatar (Badminton)';o.innerHTML=`<div class="page"><a class="tback" href="#${esc(createId())}">← All tournaments</a><h1>Tournament</h1><p class="note">${tLoaded||!window.claude?'This tournament was not found. It may have been removed.':'Loading the tournament…'}</p></div>`;return}
+  document.title=t.name+' · Pinoy Shuttle Smashers Qatar (Badminton)';const items=t[tSec]||[],sl=TSECS.find(s=>s[0]===tSec)[1],ed=canEdit&&sdb;
+  const det=[['📅 Date',tDates(t)],['📍 Venue',t.venue],['🤝 Organizer',t.host],['🏸 Categories',t.cats],['🎯 Format',t.fmt],['💵 Entry fee',t.fee],['☎️ Contact',t.contact]].filter(x=>x[1]);
+  o.innerHTML=`<div class="tview"><a class="tback" href="#${esc(createId())}">← All tournaments</a><header class="thead"><h1>${esc(t.name)}</h1><dl class="tdl">${det.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>${t.notes?`<div class="prose">${paras(t.notes)}</div>`:''}${ed?`<div class="ptools"><button type="button" id="tedit">✎ Edit details</button><button type="button" id="tdelt" class="danger">${tDel?'Tap again to delete':'Delete tournament'}</button></div>`:''}</header>
+  <div class="tsecs" role="tablist" aria-label="Tournament sections">${TSECS.map(([k,l,ic])=>`<button type="button" role="tab" data-tsec="${k}" aria-selected="${k===tSec}">${ic} ${l}<span class="tn">${(t[k]||[]).length}</span></button>`).join('')}</div>
+  ${ed?`<div class="ptools tadd"><button type="button" class="primary" data-tadd="table">+ Type a table</button>${tSec==='brackets'?'<button type="button" class="primary" data-tadd="bracket">+ Build a bracket</button>':''}<button type="button" data-tadd="text">+ Write text</button><button type="button" data-tadd="file">⬆ Upload Excel, CSV, PDF or picture</button><input type="file" id="tfile" hidden multiple accept=".xlsx,.xlsm,.xls,.ods,.csv,.tsv,.txt,.pdf,image/*"></div><p class="msg" id="tmsg"></p>`:''}
+  ${items.length?items.map((x,i)=>tItem(x,i,items.length)).join(''):`<div class="empty">No ${esc(sl.toLowerCase())} yet${ed?'. Add one with the buttons above.':'.'}</div>`}</div>`}
+// ---- editor dialog ----
+function tDlg(html){let d=document.getElementById('tdlg');if(!d){d=document.createElement('dialog');d.id='tdlg';document.body.append(d)}d.innerHTML=html;d.showModal();return d}
+function gridHTML(rows){const w=Math.max(1,...rows.map(r=>r.length));return `<table class="tgrid"><tbody>${rows.map((r,i)=>`<tr>${Array.from({length:w},(_,j)=>`<td><input data-r="${i}" data-c="${j}" value="${esc(r[j]||'')}" aria-label="Row ${i+1} column ${j+1}"></td>`).join('')}</tr>`).join('')}</tbody></table>`}
+function gridRead(d){const rows=[];d.querySelectorAll('.tgrid tr').forEach(tr=>rows.push([...tr.querySelectorAll('input')].map(i=>i.value)));return rows}
+function tEditItem(id,i,kind){const t=tourn[id];const items=t[tSec]||[];const x=i===null?{kind,title:'',head:true}:items[i];const sl=TSECS.find(s=>s[0]===tSec)[1];
+  let rows=x.kind==='table'?(i===null?[TTPL[tSec].slice(),...Array.from({length:4},()=>TTPL[tSec].map(()=>''))]:tRows(x)):null;
+  const body=x.kind==='table'?`<label class="tchk"><input type="checkbox" name="head"${x.head!==false?' checked':''}> First row is the header</label><p class="note" style="margin:0">Type in the cells, or copy cells from Excel and paste them into the first cell.</p><div class="scroll tgw">${gridHTML(rows)}</div><div class="ptools" style="margin:0"><button type="button" data-g="r+">+ Row</button><button type="button" data-g="c+">+ Column</button><button type="button" data-g="r-">− Row</button><button type="button" data-g="c-">− Column</button></div>`
+    :x.kind==='text'?`<label>Text<textarea name="text" rows="10">${esc(x.text||'')}</textarea></label>`
+    :`<label>Pairs or players, one per line, in seeding order (top seed first)<textarea name="entries" rows="10" placeholder="Juan &amp; Pedro&#10;Ana &amp; Liza">${esc((x.entries||[]).join('\n'))}</textarea></label><p class="note" style="margin:0">Byes go to the top seeds when the number is not 2, 4, 8, 16 or 32. Changing the list keeps the results only for matches that stay the same.</p>`;
+  const d=tDlg(`<form method="dialog" class="tdf"><h2>${i===null?'Add to':'Edit'} ${esc(sl)}</h2><label>Title<input name="title" value="${esc(x.title||'')}" placeholder="${x.kind==='bracket'?'e.g. Men’s Doubles C':'e.g. '+esc(sl)+' – Men’s Doubles C'}"></label>${body}<p class="msg" id="tdmsg"></p><div class="acts"><button type="button" id="tdcancel">Cancel</button><button class="primary" type="submit">Save</button></div></form>`);
+  const f=d.querySelector('form'),gw=d.querySelector('.tgw');
+  d.querySelector('#tdcancel').onclick=()=>d.close();
+  if(gw){const redraw=()=>{gw.innerHTML=gridHTML(rows)};
+    d.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{rows=gridRead(d);const g=b.dataset.g,w=Math.max(1,...rows.map(r=>r.length));
+      if(g==='r+')rows.push(Array(w).fill(''));if(g==='c+')rows=rows.map(r=>[...r,'']);if(g==='r-'&&rows.length>1)rows.pop();if(g==='c-'&&w>1)rows=rows.map(r=>r.slice(0,w-1));redraw()});
+    gw.addEventListener('paste',e=>{const inp=e.target.closest('input[data-r]');const tx=(e.clipboardData||window.clipboardData)?.getData('text')||'';if(!inp||!/[\t\n]/.test(tx.trim()))return;e.preventDefault();
+      rows=gridRead(d);const r0=+inp.dataset.r,c0=+inp.dataset.c;tx.replace(/\r/g,'').replace(/\n$/,'').split('\n').forEach((ln,a)=>ln.split('\t').forEach((v,b)=>{while(rows.length<=r0+a)rows.push([]);const r=rows[r0+a];while(r.length<=c0+b)r.push('');r[c0+b]=v}));
+      const w=Math.max(...rows.map(r=>r.length));rows=rows.map(r=>[...r,...Array(w-r.length).fill('')]);redraw()})}
+  f.addEventListener('submit',async e=>{e.preventDefault();const title=f.elements.title.value.trim();let y={...x,title};
+    if(x.kind==='table'){const r=gridRead(d).filter(r=>r.some(v=>v.trim()));if(!r.length){d.querySelector('#tdmsg').textContent='The table is empty.';return}y.tsv=tToTsv(r);y.head=f.elements.head.checked}
+    if(x.kind==='text'){y.text=f.elements.text.value;if(!y.text.trim()){d.querySelector('#tdmsg').textContent='Please write something.';return}}
+    if(x.kind==='bracket'){const E=f.elements.entries.value.split('\n').map(tCell).filter(Boolean);if(E.length<2){d.querySelector('#tdmsg').textContent='Enter at least 2 pairs or players.';return}
+      const old=JSON.stringify(x.entries||[]);y.entries=E;if(old!==JSON.stringify(E))y.res={}}
+    const list=[...(t[tSec]||[])];if(i===null)list.push(y);else list[i]=y;d.querySelector('#tdmsg').textContent='Saving…';
+    try{await tSave(id,{...tourn[id],[tSec]:list});d.close();showView()}catch(err){d.querySelector('#tdmsg').textContent='Could not save: '+(err&&err.message||'try again')}})}
+// ---- uploads ----
+const loadJS=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('Could not load a helper. Check the connection and try again.'));document.head.append(s)});
+async function xlsxLib(){if(!window.XLSX)await loadJS('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');return window.XLSX}
+async function pdfLib(){if(!window.pdfjsLib){const B='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';if(!window.pdfjsWorker)await loadJS(B+'pdf.worker.min.js');await loadJS(B+'pdf.min.js');window.pdfjsLib.GlobalWorkerOptions.workerSrc=B+'pdf.worker.min.js'}return window.pdfjsLib}
+async function tFileItems(file,say){const nm=file.name||'file',ext=(nm.split('.').pop()||'').toLowerCase(),base=nm.replace(/\.[^.]+$/,'');
+  if(/^(xlsx|xlsm|xls|ods|csv|tsv|txt)$/.test(ext)){say('Reading '+nm+'…');const X=await xlsxLib();const wb=X.read(await file.arrayBuffer(),{type:'array'});const out=[];
+    for(const sn of wb.SheetNames){let rows=X.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:false,defval:'',blankrows:false}).map(r=>r.map(tCell));rows=rows.filter(r=>r.some(Boolean));if(!rows.length)continue;
+      let w=Math.max(...rows.map(r=>r.length));while(w>1&&rows.every(r=>!r[w-1]))w--;rows=rows.map(r=>r.slice(0,w));
+      if(rows.length>1500)rows=rows.slice(0,1500);out.push({kind:'table',title:wb.SheetNames.length>1?base+' – '+sn:base,tsv:tToTsv(rows),head:true})}
+    if(!out.length)throw new Error(nm+' has no filled cells.');return out}
+  if(!assets)throw new Error('Uploading pictures and PDFs works only in the editing copy on Claude.');
+  if(ext==='pdf'||file.type==='application/pdf'){say('Uploading '+nm+'…');const r=await assets.upload(new Blob([file],{type:'application/pdf'}));const pages=[];
+    try{const L=await pdfLib();const pdf=await L.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;const N=Math.min(pdf.numPages,30);
+      for(let p=1;p<=N;p++){say(`Turning ${nm} into pictures: page ${p} of ${N}…`);const pg=await pdf.getPage(p),v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:Math.min(3,1600/v0.width)});
+        const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);const cx=c.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:cx,viewport:v}).promise;
+        const b=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.88));const u=await assets.upload(b);pages.push('/_blob/'+u.id)}}catch(e){}
+    return [{kind:'pdf',title:base,url:'/_blob/'+r.id,name:nm,pages}]}
+  if(/^image\//.test(file.type)){say('Uploading '+nm+'…');const r=await assets.upload(file);return [{kind:'image',title:base,url:'/_blob/'+r.id,name:nm}]}
+  throw new Error(nm+': use an Excel, CSV, PDF or picture file.')}
+async function tUpload(id,files){const sec=tSec;let added=[];for(const f of files){try{added=added.concat(await tFileItems(f,tMsg))}catch(e){tMsg('Could not add '+(f.name||'the file')+': '+(e&&e.message||'try again'));if(!added.length)return}}
+  if(!added.length)return;tMsg('Saving…');await tSaveNow(id,{...tourn[id],[sec]:[...(tourn[id][sec]||[]),...added]},'Added '+added.length+' item'+(added.length>1?'s':'')+'.')}
+// ---- clicks inside a tournament ----
+$('#other').addEventListener('click',e=>{const id=decodeURIComponent(location.hash.slice(1));if(!/^t-/.test(id)||!tourn[id])return;const t=tourn[id],el=s=>e.target.closest(s);
+  const sb=el('[data-tsec]');if(sb){tSec=sb.dataset.tsec;tDel=false;showView();return}
+  if(!canEdit||!sdb)return;
+  if(el('#tedit')){const d=tDlg(`<form method="dialog" class="tdf"><h2>Edit tournament details</h2>${tFields(t)}<p class="msg" id="tdmsg"></p><div class="acts"><button type="button" id="tdcancel">Cancel</button><button class="primary" type="submit">Save</button></div></form>`);
+    d.querySelector('#tdcancel').onclick=()=>d.close();const f=d.querySelector('form');f.addEventListener('submit',async ev=>{ev.preventDefault();const v=tRead(f);if(!v.name){d.querySelector('#tdmsg').textContent='Please enter the tournament name.';return}
+      d.querySelector('#tdmsg').textContent='Saving…';try{await tSave(id,{...tourn[id],...v});d.close();showView()}catch(err){d.querySelector('#tdmsg').textContent='Could not save: '+(err&&err.message||'try again')}});return}
+  if(el('#tdelt')){if(!tDel){tDel=true;showView();return}tDel=false;tSaveNow(id,{...t,deleted:true});return}
+  const ad=el('[data-tadd]');if(ad){const k=ad.dataset.tadd;if(k==='file'){document.getElementById('tfile').click();return}tEditItem(id,null,k);return}
+  const list=[...(t[tSec]||[])];
+  const mv=el('[data-tmv]');if(mv){const [i,s]=mv.dataset.tmv.split('|').map(Number);const j=i+s;if(j<0||j>=list.length)return;[list[i],list[j]]=[list[j],list[i]];tSaveNow(id,{...t,[tSec]:list});return}
+  const te=el('[data-ted]');if(te){tEditItem(id,+te.dataset.ted);return}
+  const tr=el('[data-tren]');if(tr){const i=+tr.dataset.tren,d=tDlg(`<form method="dialog" class="tdf"><h2>Rename</h2><label>Title<input name="title" value="${esc(list[i].title||'')}"></label><div class="acts"><button type="button" id="tdcancel">Cancel</button><button class="primary" type="submit">Save</button></div></form>`);
+    d.querySelector('#tdcancel').onclick=()=>d.close();d.querySelector('form').addEventListener('submit',ev=>{ev.preventDefault();list[i]={...list[i],title:ev.target.elements.title.value.trim()};d.close();tSaveNow(id,{...t,[tSec]:list})});return}
+  const td=el('[data-tdel]');if(td){const i=+td.dataset.tdel;if(td.dataset.armed!=='1'){td.dataset.armed='1';td.textContent='Tap again to delete';return}list.splice(i,1);tSaveNow(id,{...t,[tSec]:list},'Deleted.');return}
+  const bw=el('[data-bw]');if(bw){const [i,k,j]=bw.dataset.bw.split('|');const x=list[+i],res={...(x.res||{})},cur=res[k]||{},w=+j;
+    if(cur.w===w)res[k]={...cur,w:null};else res[k]={...cur,w};
+    // a changed winner clears the later rounds' winners that depended on it
+    let [r,m]=k.split('-').map(Number);for(let rr=r+1;rr<12;rr++){m=Math.floor(m/2);const kk=rr+'-'+m;if(res[kk]&&res[kk].w!=null)res[kk]={...res[kk],w:null}}
+    list[+i]={...x,res};tSaveNow(id,{...t,[tSec]:list});return}});
+$('#other').addEventListener('change',e=>{const id=decodeURIComponent(location.hash.slice(1));if(!canEdit||!sdb||!tourn[id])return;
+  if(e.target.id==='tfile'){const fs=[...e.target.files];e.target.value='';if(fs.length)tUpload(id,fs);return}
+  const bs=e.target.closest('[data-bs]');if(bs){const t=tourn[id],[i,k]=bs.dataset.bs.split('|'),list=[...(t[tSec]||[])],x=list[+i],res={...(x.res||{})};res[k]={...(res[k]||{}),s:tCell(bs.value)};list[+i]={...x,res};tSaveNow(id,{...t,[tSec]:list})}});
+
 showView();
 fetch('flags.json').then(r=>r.json()).then(j=>{FLAGS=j;FURL={};if(base.length)showView();fillNat()}).catch(()=>{});
 fetch('players.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{base=d;showView()}).catch(()=>{$('#count').textContent='Could not load the player list. Reload the page.'});
-if(STATIC)fetch('site-data.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{over=j.players||{};const sd=j.site||{},n=sd.nav;if(n){nav=n.items||null;fb=n.fb||null;tt=n.tt||null;em=n.em||null;tl=n.tl||null}const o={};for(const k in sd)if(k.startsWith('page_'))o[k.slice(5)]=sd[k];pages=o;news=j.news||{};$('#status').textContent='';showView()}).catch(()=>{});
+if(STATIC)fetch('site-data.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{over=j.players||{};const sd=j.site||{},n=sd.nav;if(n){nav=n.items||null;fb=n.fb||null;tt=n.tt||null;em=n.em||null;tl=n.tl||null}const o={};for(const k in sd)if(k.startsWith('page_'))o[k.slice(5)]=sd[k];pages=o;news=j.news||{};if(typeof tourn!=='undefined'){tourn=j.tourneys||{};tLoaded=true}$('#status').textContent='';showView()}).catch(()=>{});
 window.claude?.use?.('db').then(async d=>{
   if(!d){$('#status').textContent='';return}
   db=d;sdb=d;col=db.collection('players');
   window.claude.use('user').then(async u=>{canEdit=!!(u&&await u.isOwner());showView();schLock()}).catch(()=>{});
   db.doc('site/nav').onSnapshot(s=>{nav=s.exists?(s.data().items||null):null;fb=s.exists?(s.data().fb||null):null;tt=s.exists?(s.data().tt||null):null;em=s.exists?(s.data().em||null):null;tl=s.exists?(s.data().tl||null):null;showView()},()=>{});
   db.collection('site').onSnapshot(s=>{const o={};for(const x of s.docs)if(x.id.startsWith('page_'))o[x.id.slice(5)]=x.data();pages=o;if(!$('#v-other').hidden)showView()},()=>{});
+  db.collection('tourneys').onSnapshot(s=>{const o={};for(const x of s.docs)o[x.id]=x.data();tourn=o;tLoaded=true;if(!$('#v-other').hidden)showView();else drawNav()},()=>{tLoaded=true});
   db.collection('news').onSnapshot(s=>{const o={};for(const x of s.docs)o[x.id]=x.data();news=o;if(!$('#v-other').hidden)showView()},()=>{});
   try{assets=await window.claude.use('assets')}catch(e){assets=null}
   showView();
