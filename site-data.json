@@ -5496,48 +5496,24 @@
      "kind": "rr",
      "po": [
       {
-       "a": "1st A",
-       "b": "1st E",
+       "a": "Rank 4",
+       "b": "Rank 5",
        "court": "Court 1",
        "no": 97,
-       "stage": "Quarterfinal 1",
+       "stage": "Qualification",
        "time": "4:00 PM - 4:30 PM"
       },
       {
-       "a": "1st B",
-       "b": "Best 2nd #1",
-       "court": "Court 2",
-       "no": 98,
-       "stage": "Quarterfinal 2",
-       "time": "4:00 PM - 4:30 PM"
-      },
-      {
-       "a": "1st C",
-       "b": "Best 2nd #2",
-       "court": "Court 3",
-       "no": 99,
-       "stage": "Quarterfinal 3",
-       "time": "4:00 PM - 4:30 PM"
-      },
-      {
-       "a": "1st D",
-       "b": "Best 2nd #3",
-       "court": "Court 4",
-       "no": 100,
-       "stage": "Quarterfinal 4",
-       "time": "4:00 PM - 4:30 PM"
-      },
-      {
-       "a": "Winner QF1",
-       "b": "Winner QF2",
+       "a": "Rank 1",
+       "b": "Rank 3",
        "court": "Court 1",
        "no": 113,
        "stage": "Semifinal 1",
        "time": "5:00 PM - 5:30 PM"
       },
       {
-       "a": "Winner QF3",
-       "b": "Winner QF4",
+       "a": "Rank 2",
+       "b": "Winner Qualification",
        "court": "Court 2",
        "no": 114,
        "stage": "Semifinal 2",
@@ -5914,47 +5890,15 @@
      "po": [
       {
        "a": "1st A",
-       "b": "2nd C",
-       "court": "Court 1",
-       "no": 136,
-       "stage": "Quarterfinal 1",
-       "time": "8:30 PM - 9:00 PM"
-      },
-      {
-       "a": "1st B",
-       "b": "2nd D",
-       "court": "Court 2",
-       "no": 137,
-       "stage": "Quarterfinal 2",
-       "time": "8:30 PM - 9:00 PM"
-      },
-      {
-       "a": "1st C",
-       "b": "2nd A",
-       "court": "Court 3",
-       "no": 138,
-       "stage": "Quarterfinal 3",
-       "time": "8:30 PM - 9:00 PM"
-      },
-      {
-       "a": "1st D",
-       "b": "2nd B",
-       "court": "Court 4",
-       "no": 139,
-       "stage": "Quarterfinal 4",
-       "time": "8:30 PM - 9:00 PM"
-      },
-      {
-       "a": "Winner QF1",
-       "b": "Winner QF2",
+       "b": "1st C",
        "court": "Court 1",
        "no": 141,
        "stage": "Semifinal 1",
        "time": "9:30 PM - 10:00 PM"
       },
       {
-       "a": "Winner QF3",
-       "b": "Winner QF4",
+       "a": "1st B",
+       "b": "1st D",
        "court": "Court 2",
        "no": 142,
        "stage": "Semifinal 2",
@@ -6294,73 +6238,15 @@
      "po": [
       {
        "a": "1st A",
-       "a1": "21",
-       "a2": "21",
-       "a3": "",
-       "b": "2nd C",
-       "b1": "19",
-       "b2": "19",
-       "court": "Court 5",
-       "no": 53,
-       "stage": "Quarterfinal 1",
-       "time": "1:00 PM - 1:30 PM"
-      },
-      {
-       "a": "1st B",
-       "a1": "21",
-       "a2": "21",
-       "b": "2nd D",
-       "b1": "19",
-       "b2": "19",
-       "court": "Court 6",
-       "no": 54,
-       "stage": "Quarterfinal 2",
-       "time": "1:00 PM - 1:30 PM"
-      },
-      {
-       "a": "1st C",
-       "a1": "21",
-       "a2": "21",
-       "b": "2nd A",
-       "b1": "18",
-       "b2": "18",
-       "court": "Court 7",
-       "no": 55,
-       "stage": "Quarterfinal 3",
-       "time": "1:00 PM - 1:30 PM"
-      },
-      {
-       "a": "1st D",
-       "a1": "21",
-       "a2": "21",
-       "a3": "1",
-       "b": "2nd B",
-       "b1": "18",
-       "b2": "8",
-       "court": "Court 8",
-       "no": 56,
-       "stage": "Quarterfinal 4",
-       "time": "1:00 PM - 1:30 PM"
-      },
-      {
-       "a": "Winner QF1",
-       "a1": "21",
-       "a2": "21",
-       "b": "Winner QF2",
-       "b1": "19",
-       "b2": "9",
+       "b": "1st C",
        "court": "Court 3",
        "no": 67,
        "stage": "Semifinal 1",
        "time": "2:00 PM - 2:30 PM"
       },
       {
-       "a": "Winner QF3",
-       "a1": "21",
-       "a2": "21",
-       "b": "Winner QF4",
-       "b1": "18",
-       "b2": "18",
+       "a": "1st B",
+       "b": "1st D",
        "court": "Court 4",
        "no": 68,
        "stage": "Semifinal 2",
@@ -6623,47 +6509,15 @@
      "po": [
       {
        "a": "1st A",
-       "b": "Best 3rd #2",
-       "court": "Court 2",
-       "no": 116,
-       "stage": "Quarterfinal 1",
-       "time": "5:30 PM - 6:00 PM"
-      },
-      {
-       "a": "2nd A",
-       "b": "2nd B",
-       "court": "Court 3",
-       "no": 117,
-       "stage": "Quarterfinal 2",
-       "time": "5:30 PM - 6:00 PM"
-      },
-      {
-       "a": "1st B",
-       "b": "2nd C",
-       "court": "Court 4",
-       "no": 118,
-       "stage": "Quarterfinal 3",
-       "time": "5:30 PM - 6:00 PM"
-      },
-      {
-       "a": "1st C",
-       "b": "Best 3rd #1",
-       "court": "Court 5",
-       "no": 119,
-       "stage": "Quarterfinal 4",
-       "time": "5:30 PM - 6:00 PM"
-      },
-      {
-       "a": "Winner QF1",
-       "b": "Winner QF2",
+       "b": "1st C",
        "court": "Court 2",
        "no": 126,
        "stage": "Semifinal 1",
        "time": "6:30 PM - 7:00 PM"
       },
       {
-       "a": "Winner QF3",
-       "b": "Winner QF4",
+       "a": "1st B",
+       "b": "Best 2nd #1",
        "court": "Court 3",
        "no": 127,
        "stage": "Semifinal 2",
