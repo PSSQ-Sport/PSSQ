@@ -5009,5 +5009,30 @@
   }
  },
  "site": {},
- "tourneys": {}
+ "tourneys": {
+  "t-kuys-cup-2028-mxw422q1": {
+   "brackets": [
+    {
+     "head": true,
+     "kind": "table",
+     "title": "kuys cup 2028",
+     "tsv": "Mixed Doubles Level F\t\t\t\t\nBRACKET A\tBRACKET B\tBRACKET C\tBRACKET D\tBRACKET E\nKris & Benson\tRica & Eder\tNhoy & Carla\tClint & Nicole\tAlvin & Laine\nJordan & Zhai\tJhae & Mitchay\tMarlon & Ai\tDudan & Jenny\tKelly & Jaypee\nJhun & Jacie\tRenoj & Eva\tVee & Jea\tYandrei & Rachel\tNaj & Kat\nKaiser & Michelle\tMonette & Emjay\tTBA & TBA\tMark & Jong\tSabbah & Habiba\nMixed Doubles Level E-\t\t\t\t\nBRACKET A\tBRACKET B\tBRACKET C\tBRACKET D\t\nPons & Yana\tBuls & Mids\tArif & Joyie\tVan & Shai\t\nNigel & LA\tLiza & Ryan A.\tNishi&Fred\tD.E & Mai\t\nDrew & Rachel\tCarlos & Irish\tMapz & Spydernap\tDhey & Anas\t\nHenz & Joy\tMark & Shy\tJosh & Ruby\tJaime & Jam\t\n\t\t\tJade & Jordan\t\nMixed Doubles Level E+\t\t\t\t\nBRACKET A\tBRACKET B\tBRACKET C\tBRACKET D\t\nKurt & Hazel\tKyle & Brendz\tDaniel & Herdy\tMaldito & Cams\t\nKN & SD\tZoheb & Orly\tNep & Pry\tMike & Giya\t\nRandell & Ana\tFahad & Recca\tVinoth & Samar\tWasif & Marz\t\nShahzeb & Jeanny\tDaniel & Chryslie\tJames J & Dhee\tMatt & Ayen\t\nMixed Doubles Level D\t\t\t\t\nBRACKET A\tBRACKET B\tBRACKET C\t\t\nNaldy & Dana\tJr & Tons\tEmman & Manie\t\t\nTahi & Divya\tSagor & Diomariz\tJuju & Faiz\t\t\nYach & Jane\tSibghat & Mutya\tJessa & Adil\t\t\nRizalyn & Vincii\tCarl & A. Marie\tEka & Ru\t\t\nMixed Doubles Level C\t\t\t\t\nBRACKET A\tBRACKET B\t\t\t\nJoey & Ivy\tClint & Chie\t\t\t\nIan & Betsy\tSean Allen & RL\t\t\t\nArlie & Kay\tToby & Gy\t\t\t\nDante & Jia\tGokul & Rhianne\t\t\t"
+    }
+   ],
+   "cats": "MxdF, MxdE-, MxdE+, MxdD, MxdC",
+   "contact": "Ali Khan - 50079504",
+   "date": "2027-01-01",
+   "end": "2027-01-01",
+   "fee": "100",
+   "fmt": "Round robin, then knockout",
+   "host": "PSSQ",
+   "name": "Kuys Cup 2028",
+   "notes": "",
+   "schedules": [],
+   "summary": [],
+   "tabulation": [],
+   "ts": 1797787160137,
+   "venue": "Hamilton"
+  }
+ }
 }

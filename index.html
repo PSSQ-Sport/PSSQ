@@ -287,6 +287,10 @@ select,input,.seg button,.wall button,.wtog{font-size:17px}
 .bs+.bs{border-top:1px solid var(--line)}.bs.win{background:var(--lime);color:#13202e;font-weight:700}.bs.tbd{color:var(--muted);font-style:italic}
 .bsc{display:block;width:100%;border:0;border-top:1px dashed var(--line);font:13px Barlow,sans-serif;padding:4px 10px;min-height:30px;background:transparent;color:var(--muted)}
 .bchamp .bm{border:2px solid var(--lime)}
+.tgrps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}.tgrp{border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+.tgh{background:var(--court);color:#fff;font:700 17px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.4px;padding:6px 12px}.tgrp ol{margin:0;padding:8px 12px 8px 34px;font-size:15px}.tgrp li{padding:2px 0}
+.tipc{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px;display:grid;gap:8px}.tipc legend{padding:0 6px}.tipc textarea{min-height:120px}
+.tdf .acts{position:sticky;bottom:0;background:var(--card);padding:10px 0 2px;z-index:1}
 .homeorg{margin-top:34px;padding-top:22px;border-top:2px solid var(--line)}
 @media(max-width:600px){.tdl{grid-template-columns:1fr}.tdl dd{margin-bottom:6px}.bround{width:170px}}
 </style>
@@ -693,7 +697,8 @@ function tItem(x,i,n){let body='';
   else if(x.kind==='image'){const u=tUrl(x.url);body=u?`<img class="timg" src="${esc(u)}" alt="${esc(x.title||'Uploaded picture')}" loading="lazy">`:''}
   else if(x.kind==='pdf'){const u=tUrl(x.url);body=(x.pages||[]).map(tUrl).filter(Boolean).map((p,j)=>`<img class="timg" src="${esc(p)}" alt="${esc((x.title||'PDF')+' page '+(j+1))}" loading="lazy">`).join('')+(u?`<p><a class="rlink" href="${esc(u)}" target="_blank" rel="noopener">📄 Open the PDF${x.name?': '+esc(x.name):''} ↗</a></p>`:'')}
   else if(x.kind==='bracket')body=bracketHTML(x,i);
-  return `<section class="titem"><div class="tihead"><h3>${esc(x.title||'Untitled')}</h3>${canEdit&&sdb?`<div class="titools"><button type="button" data-tmv="${i}|-1"${i?'':' disabled'} aria-label="Move up">↑</button><button type="button" data-tmv="${i}|1"${i<n-1?'':' disabled'} aria-label="Move down">↓</button>${/^(table|text|bracket)$/.test(x.kind)?`<button type="button" data-ted="${i}">✎ Edit</button>`:`<button type="button" data-tren="${i}">✎ Rename</button>`}<button type="button" data-tdel="${i}" aria-label="Delete">✕</button></div>`:''}</div>${body}</section>`}
+  else if(x.kind==='groups')body=`<div class="tgrps">${(x.groups||[]).map(g=>`<div class="tgrp"><div class="tgh">${esc(g.name)}</div><ol>${(g.pairs||[]).map(p=>`<li>${esc(p)}</li>`).join('')}</ol></div>`).join('')}</div>`;
+  return `<section class="titem"><div class="tihead"><h3>${esc(x.title||'Untitled')}</h3>${canEdit&&sdb?`<div class="titools"><button type="button" data-tmv="${i}|-1"${i?'':' disabled'} aria-label="Move up">↑</button><button type="button" data-tmv="${i}|1"${i<n-1?'':' disabled'} aria-label="Move down">↓</button>${/^(table|text|bracket|groups)$/.test(x.kind)?`<button type="button" data-ted="${i}">✎ Edit</button>`:`<button type="button" data-tren="${i}">✎ Rename</button>`}<button type="button" data-tdel="${i}" aria-label="Delete">✕</button></div>`:''}</div>${body}</section>`}
 function tourView(id){$('#tltop').textContent=tagline();$('#tlfoot').textContent=tagline();view=createId();drawNav();$('#v-players').hidden=true;$('#v-other').hidden=false;renderTour($('#other'),id)}
 function renderTour(o,id){const t=tourn[id];
   if(!t||t.deleted||!t.name){document.title='Tournament · Pinoy Shuttle Smashers Qatar (Badminton)';o.innerHTML=`<div class="page"><a class="tback" href="#${esc(createId())}">← All tournaments</a><h1>Tournament</h1><p class="note">${tLoaded||!window.claude?'This tournament was not found. It may have been removed.':'Loading the tournament…'}</p></div>`;return}
@@ -701,7 +706,7 @@ function renderTour(o,id){const t=tourn[id];
   const det=[['📅 Date',tDates(t)],['📍 Venue',t.venue],['🤝 Organizer',t.host],['🏸 Categories',t.cats],['🎯 Format',t.fmt],['💵 Entry fee',t.fee],['☎️ Contact',t.contact]].filter(x=>x[1]);
   o.innerHTML=`<div class="tview"><a class="tback" href="#${esc(createId())}">← All tournaments</a><header class="thead"><h1>${esc(t.name)}</h1><dl class="tdl">${det.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>${t.notes?`<div class="prose">${paras(t.notes)}</div>`:''}${ed?`<div class="ptools"><button type="button" id="tedit">✎ Edit details</button><button type="button" id="tdelt" class="danger">${tDel?'Tap again to delete':'Delete tournament'}</button></div>`:''}</header>
   <div class="tsecs" role="tablist" aria-label="Tournament sections">${TSECS.map(([k,l,ic])=>`<button type="button" role="tab" data-tsec="${k}" aria-selected="${k===tSec}">${ic} ${l}<span class="tn">${(t[k]||[]).length}</span></button>`).join('')}</div>
-  ${ed?`<div class="ptools tadd"><button type="button" class="primary" data-tadd="table">+ Type a table</button>${tSec==='brackets'?'<button type="button" class="primary" data-tadd="bracket">+ Build a bracket</button>':''}<button type="button" data-tadd="text">+ Write text</button><button type="button" data-tadd="file">⬆ Upload Excel, CSV, PDF or picture</button><input type="file" id="tfile" hidden multiple accept=".xlsx,.xlsm,.xls,.ods,.csv,.tsv,.txt,.pdf,image/*"></div><p class="msg" id="tmsg"></p>`:''}
+  ${ed?`<div class="ptools tadd"><button type="button" class="primary" data-tadd="table">+ Type a table</button>${tSec==='brackets'?'<button type="button" class="primary" data-tadd="import">✨ Import pairs for all categories</button><button type="button" class="primary" data-tadd="bracket">+ Build a knockout bracket</button>':''}<button type="button" data-tadd="text">+ Write text</button><button type="button" data-tadd="file">⬆ Upload Excel, CSV, PDF or picture</button><input type="file" id="tfile" hidden multiple accept=".xlsx,.xlsm,.xls,.ods,.csv,.tsv,.txt,.pdf,image/*"></div><p class="msg" id="tmsg"></p>`:''}
   ${items.length?items.map((x,i)=>tItem(x,i,items.length)).join(''):`<div class="empty">No ${esc(sl.toLowerCase())} yet${ed?'. Add one with the buttons above.':'.'}</div>`}</div>`}
 // ---- editor dialog ----
 function tDlg(html){let d=document.getElementById('tdlg');if(!d){d=document.createElement('dialog');d.id='tdlg';document.body.append(d)}d.innerHTML=html;d.showModal();return d}
@@ -710,9 +715,10 @@ function gridRead(d){const rows=[];d.querySelectorAll('.tgrid tr').forEach(tr=>r
 function tEditItem(id,i,kind){const t=tourn[id];const items=t[tSec]||[];const x=i===null?{kind,title:'',head:true}:items[i];const sl=TSECS.find(s=>s[0]===tSec)[1];
   let rows=x.kind==='table'?(i===null?[TTPL[tSec].slice(),...Array.from({length:4},()=>TTPL[tSec].map(()=>''))]:tRows(x)):null;
   const body=x.kind==='table'?`<label class="tchk"><input type="checkbox" name="head"${x.head!==false?' checked':''}> First row is the header</label><p class="note" style="margin:0">Type in the cells, or copy cells from Excel and paste them into the first cell.</p><div class="scroll tgw">${gridHTML(rows)}</div><div class="ptools" style="margin:0"><button type="button" data-g="r+">+ Row</button><button type="button" data-g="c+">+ Column</button><button type="button" data-g="r-">− Row</button><button type="button" data-g="c-">− Column</button></div>`
+    :x.kind==='groups'?`<label>Brackets and pairs<textarea name="grp" rows="14">${esc(grpText(x.groups||[]))}</textarea></label><p class="note" style="margin:0">A bracket name on its own line, its pairs under it, and a blank line between brackets.</p>`
     :x.kind==='text'?`<label>Text<textarea name="text" rows="10">${esc(x.text||'')}</textarea></label>`
     :`<label>Pairs or players, one per line, in seeding order (top seed first)<textarea name="entries" rows="10" placeholder="Juan &amp; Pedro&#10;Ana &amp; Liza">${esc((x.entries||[]).join('\n'))}</textarea></label><p class="note" style="margin:0">Byes go to the top seeds when the number is not 2, 4, 8, 16 or 32. Changing the list keeps the results only for matches that stay the same.</p>`;
-  const d=tDlg(`<form method="dialog" class="tdf"><h2>${i===null?'Add to':'Edit'} ${esc(sl)}</h2><label>Title<input name="title" value="${esc(x.title||'')}" placeholder="${x.kind==='bracket'?'e.g. Men’s Doubles C':'e.g. '+esc(sl)+' – Men’s Doubles C'}"></label>${body}<p class="msg" id="tdmsg"></p><div class="acts"><button type="button" id="tdcancel">Cancel</button><button class="primary" type="submit">Save</button></div></form>`);
+  const d=tDlg(`<form method="dialog" class="tdf"><h2>${i===null?'Add to':'Edit'} ${esc(sl)}</h2><label>Title<input name="title" value="${esc(x.title||'')}" placeholder="${x.kind==='bracket'||x.kind==='groups'?'e.g. Men’s Doubles C':'e.g. '+esc(sl)+' – Men’s Doubles C'}"></label>${body}<p class="msg" id="tdmsg"></p><div class="acts"><button type="button" id="tdcancel">Cancel</button><button class="primary" type="submit">Save</button></div></form>`);
   const f=d.querySelector('form'),gw=d.querySelector('.tgw');
   d.querySelector('#tdcancel').onclick=()=>d.close();
   if(gw){const redraw=()=>{gw.innerHTML=gridHTML(rows)};
@@ -723,6 +729,7 @@ function tEditItem(id,i,kind){const t=tourn[id];const items=t[tSec]||[];const x=
       const w=Math.max(...rows.map(r=>r.length));rows=rows.map(r=>[...r,...Array(w-r.length).fill('')]);redraw()})}
   f.addEventListener('submit',async e=>{e.preventDefault();const title=f.elements.title.value.trim();let y={...x,title};
     if(x.kind==='table'){const r=gridRead(d).filter(r=>r.some(v=>v.trim()));if(!r.length){d.querySelector('#tdmsg').textContent='The table is empty.';return}y.tsv=tToTsv(r);y.head=f.elements.head.checked}
+    if(x.kind==='groups'){y.groups=grpParse(f.elements.grp.value).filter(g=>g.pairs.length);if(!y.groups.length){d.querySelector('#tdmsg').textContent='Add at least one pair.';return}}
     if(x.kind==='text'){y.text=f.elements.text.value;if(!y.text.trim()){d.querySelector('#tdmsg').textContent='Please write something.';return}}
     if(x.kind==='bracket'){const E=f.elements.entries.value.split('\n').map(tCell).filter(Boolean);if(E.length<2){d.querySelector('#tdmsg').textContent='Enter at least 2 pairs or players.';return}
       const old=JSON.stringify(x.entries||[]);y.entries=E;if(old!==JSON.stringify(E))y.res={}}
@@ -749,6 +756,58 @@ async function tFileItems(file,say){const nm=file.name||'file',ext=(nm.split('.'
   throw new Error(nm+': use an Excel, CSV, PDF or picture file.')}
 async function tUpload(id,files){const sec=tSec;let added=[];for(const f of files){try{added=added.concat(await tFileItems(f,tMsg))}catch(e){tMsg('Could not add '+(f.name||'the file')+': '+(e&&e.message||'try again'));if(!added.length)return}}
   if(!added.length)return;tMsg('Saving…');await tSaveNow(id,{...tourn[id],[sec]:[...(tourn[id][sec]||[]),...added]},'Added '+added.length+' item'+(added.length>1?'s':'')+'.')}
+// ---- import pairs for every category from one Excel, CSV, PDF or photo ----
+// Excel and CSV are read on the page; PDFs and photos (and sheets the page can't read) are read by Claude (sample capability).
+const tPair=s=>tCell(s).replace(/\s*(&|\/|\+)\s*/g,' & ').replace(/\s+and\s+/i,' & ').replace(/\s+/g,' ').trim();
+const isGrpHdr=s=>/^(bracket|group|grp|pool|flight|box)\s*[\w-]{1,4}$/i.test(String(s).trim());
+const grpText=gs=>gs.map(g=>[g.name,...g.pairs].join('\n')).join('\n\n');
+const grpParse=t=>String(t||'').replace(/\r/g,'').split(/\n\s*\n/).map(b=>b.split('\n').map(x=>x.trim()).filter(Boolean)).filter(b=>b.length).map((b,i)=>b.length>1&&!/&/.test(b[0])?{name:b[0],pairs:b.slice(1).map(tPair)}:{name:'Bracket '+String.fromCharCode(65+i),pairs:b.map(tPair)});
+function pairsFromRows(rows,sheet){rows=rows.map(r=>r.map(tCell));const cats=[];
+  // 1) a list with columns: Category, Group/Bracket, Pair (or Player 1 + Player 2)
+  const hi=rows.findIndex(r=>r.some(c=>/^(category|cat|event)$/i.test(c))&&r.some(c=>/^(pair|pairs|team|player ?1|player)$/i.test(c)));
+  if(hi>=0){const h=rows[hi].map(c=>c.toLowerCase()),ix=re=>h.findIndex(c=>re.test(c));const ci=ix(/^(category|cat|event)$/),gi=ix(/^(group|bracket|pool|grp|flight)$/),pi=ix(/^(pair|pairs|team)$/),p1=ix(/^player ?1$|^player$/),p2=ix(/^player ?2$|^partner$/);
+    const C={};for(const r of rows.slice(hi+1)){const c=r[ci];let p=pi>=0?r[pi]:'';if(!p&&p1>=0)p=[r[p1],p2>=0?r[p2]:''].filter(Boolean).join(' & ');if(!c||!p)continue;
+      const g=gi>=0&&r[gi]?(isGrpHdr(r[gi])?r[gi]:'Bracket '+r[gi]):'Bracket A';const cc=C[c]??={name:c,groups:{}};(cc.groups[g]??=[]).push(tPair(p))}
+    return Object.values(C).map(c=>({name:c.name,groups:Object.entries(c.groups).map(([name,pairs])=>({name,pairs}))}))}
+  // 2) blocks: a category title row, a row of BRACKET A, BRACKET B… headers, then pairs under each header
+  let cat=null,cols=null;
+  for(const r of rows){const ne=r.map((c,i)=>[c,i]).filter(x=>x[0]);if(!ne.length)continue;
+    if(ne.every(x=>isGrpHdr(x[0]))){if(!cat){cat={name:sheet||'Category',groups:[]};cats.push(cat)}cols=ne.map(([c,i])=>{const g={name:c.replace(/\s+/g,' ').replace(/\b\w/g,m=>m.toUpperCase()).replace(/\b(\w)(\w*)\b/g,(m,a,b)=>m.length<=2?m.toUpperCase():a+b.toLowerCase()),pairs:[]};cat.groups.push(g);return[i,g]});continue}
+    if(ne.length===1&&!/&|\//.test(ne[0][0])&&!/^tba$/i.test(ne[0][0])&&ne[0][0].length<=60){cat={name:ne[0][0],groups:[]};cats.push(cat);cols=null;continue}
+    if(!cols)continue;
+    for(const [c,i] of ne){let g=null;for(const [ci,gg] of cols)if(ci<=i)g=gg;(g||cols[0][1]).pairs.push(tPair(c))}}
+  return cats.filter(c=>c.groups.some(g=>g.pairs.length)).map(c=>({...c,groups:c.groups.filter(g=>g.pairs.length)}))}
+const AI_ASK=`You are reading the line-up of a badminton tournament. Find every category (for example "Mixed Doubles Level F", or codes such as MxdF, MDC, WDE+) and, inside each category, every bracket or group (Bracket A, Group 1, Pool B…) with the pairs listed in it, in the order shown. A pair is two players, usually written "Name & Name" or "Name / Name": write each one as "Name & Name", keeping the spelling. Keep placeholders such as "TBA & TBA". If a category has no brackets, put its pairs in one group named "Bracket A". Do not invent names. Reply with only JSON like {"categories":[{"name":"Mixed Doubles Level F","groups":[{"name":"Bracket A","pairs":["Kris & Benson","Jordan & Zhai"]}]}]}`;
+let sampleFn;const getSample=async()=>{if(sampleFn===undefined){try{sampleFn=await window.claude?.use?.('sample')||null}catch(e){sampleFn=null}}return sampleFn};
+function cleanCats(j){const L=(j&&Array.isArray(j.categories))?j.categories:Array.isArray(j)?j:[];return L.map(c=>({name:tCell(c&&c.name)||'Category',groups:(Array.isArray(c&&c.groups)?c.groups:[]).map((g,i)=>({name:tCell(g&&g.name)||'Bracket '+String.fromCharCode(65+i),pairs:(Array.isArray(g&&g.pairs)?g.pairs:[]).map(tPair).filter(Boolean)})).filter(g=>g.pairs.length)})).filter(c=>c.groups.length)}
+async function tReadPairs(file,say,signal){const nm=file.name||'file',ext=(nm.split('.').pop()||'').toLowerCase();const S=await getSample();
+  const ai=async(text,images)=>{if(!S)throw new Error('Reading PDFs and photos needs Claude, which is only available in the editing copy on Claude.');say('Claude is reading '+nm+'… this can take up to a minute.');
+    try{return cleanCats(await S.json(AI_ASK+(text?'\n\nThe file, as tab-separated text:\n\n'+text.slice(0,150000):'\n\nThe line-up is in the attached picture'+(images.length>1?'s (pages in order).':'.')),{images:images.length?images:undefined,signal,modelTier:'default'}))}
+    catch(e){throw new Error(e&&e.code==='not_granted'?'Claude was not allowed to read the file.':e&&e.code==='rate_limited'?'Claude is busy or your usage limit is reached. Try again later.':e&&e.code==='images_unavailable'?'Sending pictures to Claude is not available here.':e&&e.code==='cancelled'?'Stopped.':'Claude could not read the file'+(e&&e.message?' ('+e.message+')':'')+'.')}};
+  if(/^(xlsx|xlsm|xls|ods|csv|tsv|txt)$/.test(ext)){say('Reading '+nm+'…');const X=await xlsxLib();const wb=X.read(await file.arrayBuffer(),{type:'array'});let cats=[],txt='';
+    for(const sn of wb.SheetNames){const rows=X.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:false,defval:'',blankrows:false});cats=cats.concat(pairsFromRows(rows,wb.SheetNames.length>1?sn:''));txt+=(wb.SheetNames.length>1?'Sheet '+sn+'\n':'')+rows.map(r=>r.map(tCell).join('\t')).join('\n')+'\n\n'}
+    if(cats.length)return cats;return ai(txt,[])}
+  const lim=S?await S.limits().catch(()=>null):null,max=lim&&lim.images?lim.images.maxCount:0;
+  if(ext==='pdf'||file.type==='application/pdf'){if(!S)return ai('',[]);say('Opening '+nm+'…');const L=await pdfLib();const pdf=await L.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+    if(!max){let t='';for(let p=1;p<=pdf.numPages;p++){const c=await (await pdf.getPage(p)).getTextContent();t+=c.items.map(i=>i.str+(i.hasEOL?'\n':' ')).join('')+'\n\n'}if(!t.trim())throw new Error('This PDF has no text Claude can read here. Try a photo or the Excel file.');return ai(t,[])}
+    const imgs=[];for(let p=1;p<=Math.min(pdf.numPages,max);p++){const pg=await pdf.getPage(p),v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:Math.min(3,1800/v0.width)});const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);const cx=c.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:cx,viewport:v}).promise;imgs.push(await new Promise(ok=>c.toBlob(ok,'image/jpeg',.9)))}
+    return ai('',imgs)}
+  if(/^image\//.test(file.type)){if(!max&&S)throw new Error('Sending pictures to Claude is not available here.');return ai('',[file])}
+  throw new Error(nm+': use an Excel, CSV, PDF or photo file.')}
+function tImportDlg(id){const d=tDlg(`<form method="dialog" class="tdf"><h2>Import pairs for all categories</h2><p class="note" style="margin:0">Choose one Excel, CSV, PDF or photo of the line-up. Excel files are read here on the page. PDFs and photos are read by Claude. You can check and fix everything before saving.</p>
+  <label>Line-up file<input type="file" id="tipf" accept=".xlsx,.xlsm,.xls,.ods,.csv,.tsv,.txt,.pdf,image/*"></label><p class="msg" id="tdmsg"></p><div id="tiprev"></div>
+  <div class="acts"><button type="button" id="tdcancel">Cancel</button><button class="primary" type="submit" id="tisave" hidden>Save</button></div></form>`);
+  let ctl=null,cats=[];const msg=s=>{d.querySelector('#tdmsg').textContent=s},prev=d.querySelector('#tiprev'),save=d.querySelector('#tisave');
+  d.querySelector('#tdcancel').onclick=()=>{ctl?.abort();d.close()};d.addEventListener('close',()=>ctl?.abort(),{once:true});
+  const draw=()=>{const ex=new Set((tourn[id].brackets||[]).filter(x=>x.kind==='groups').map(x=>norm(x.title)));
+    prev.innerHTML=cats.length?`<p class="note" style="margin:4px 0 8px">Found ${cats.length} categor${cats.length===1?'y':'ies'}, ${cats.reduce((a,c)=>a+c.groups.reduce((b,g)=>b+g.pairs.length,0),0)} pairs. Each box is one category: a bracket name on its own line, its pairs under it, and a blank line between brackets.</p>`+cats.map((c,i)=>`<fieldset class="tipc"><legend><label class="tchk"><input type="checkbox" data-ci="${i}" checked> Save this category</label></legend><label>Category<input data-cn="${i}" value="${esc(c.name)}"></label>${ex.has(norm(c.name))?'<p class="note" style="margin:0">Replaces the brackets already saved for this category.</p>':''}<label>Brackets and pairs<textarea data-ct="${i}" rows="${Math.min(16,c.groups.reduce((a,g)=>a+g.pairs.length+2,0))}">${esc(grpText(c.groups))}</textarea></label></fieldset>`).join(''):'';
+    save.hidden=!cats.length;save.textContent='Save '+cats.length+' categor'+(cats.length===1?'y':'ies')};
+  d.querySelector('#tipf').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;ctl?.abort();ctl=new AbortController();const my=ctl;cats=[];draw();
+    try{cats=await tReadPairs(f,msg,my.signal);if(my!==ctl)return;msg(cats.length?'Check the pairs below, fix anything that is wrong, then save.':'No pairs were found in this file.');draw()}catch(err){if(my===ctl)msg((err&&err.message)||'Could not read the file.')}});
+  d.querySelector('form').addEventListener('submit',async e=>{e.preventDefault();const t=tourn[id],list=[...(t.brackets||[])];let n=0;
+    cats.forEach((c,i)=>{if(!d.querySelector(`[data-ci="${i}"]`).checked)return;const name=tCell(d.querySelector(`[data-cn="${i}"]`).value)||c.name,groups=grpParse(d.querySelector(`[data-ct="${i}"]`).value).filter(g=>g.pairs.length);if(!groups.length)return;
+      const y={kind:'groups',title:name,groups},k=list.findIndex(x=>x.kind==='groups'&&norm(x.title)===norm(name));if(k>=0)list[k]=y;else list.push(y);n++});
+    if(!n){msg('Nothing to save.');return}msg('Saving…');try{tSec='brackets';await tSave(id,{...t,brackets:list});d.close();tMsg('Saved '+n+' categor'+(n===1?'y':'ies')+'.');showView()}catch(err){msg('Could not save: '+(err&&err.message||'try again'))}})}
 // ---- clicks inside a tournament ----
 $('#other').addEventListener('click',e=>{const id=decodeURIComponent(location.hash.slice(1));if(!/^t-/.test(id)||!tourn[id])return;const t=tourn[id],el=s=>e.target.closest(s);
   const sb=el('[data-tsec]');if(sb){tSec=sb.dataset.tsec;tDel=false;showView();return}
@@ -757,7 +816,7 @@ $('#other').addEventListener('click',e=>{const id=decodeURIComponent(location.ha
     d.querySelector('#tdcancel').onclick=()=>d.close();const f=d.querySelector('form');f.addEventListener('submit',async ev=>{ev.preventDefault();const v=tRead(f);if(!v.name){d.querySelector('#tdmsg').textContent='Please enter the tournament name.';return}
       d.querySelector('#tdmsg').textContent='Saving…';try{await tSave(id,{...tourn[id],...v});d.close();showView()}catch(err){d.querySelector('#tdmsg').textContent='Could not save: '+(err&&err.message||'try again')}});return}
   if(el('#tdelt')){if(!tDel){tDel=true;showView();return}tDel=false;tSaveNow(id,{...t,deleted:true});return}
-  const ad=el('[data-tadd]');if(ad){const k=ad.dataset.tadd;if(k==='file'){document.getElementById('tfile').click();return}tEditItem(id,null,k);return}
+  const ad=el('[data-tadd]');if(ad){const k=ad.dataset.tadd;if(k==='file'){document.getElementById('tfile').click();return}if(k==='import'){tImportDlg(id);return}tEditItem(id,null,k);return}
   const list=[...(t[tSec]||[])];
   const mv=el('[data-tmv]');if(mv){const [i,s]=mv.dataset.tmv.split('|').map(Number);const j=i+s;if(j<0||j>=list.length)return;[list[i],list[j]]=[list[j],list[i]];tSaveNow(id,{...t,[tSec]:list});return}
   const te=el('[data-ted]');if(te){tEditItem(id,+te.dataset.ted);return}
