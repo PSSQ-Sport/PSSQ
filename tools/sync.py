@@ -5,11 +5,13 @@ Usage:
   python3 -I tools/sync.py RAW_INDEX_HTML DB_DUMP_JSON
 
 RAW_INDEX_HTML  index.html exactly as the Claude artifact serves it
-DB_DUMP_JSON    {"players": {id: data}, "site": {id: data}, "news": {id: data}}
+DB_DUMP_JSON    {"players": {id: data}, "site": {id: data}, "news": {id: data},
+                 "tourneys": {id: data}}
                 taken from the artifact's database
 
 players.json, flags.json, logo.png, favicon.png are copied by hand next to this
-repo's index.html, and player photos go in photos/<asset id>.<png|jpg>.
+repo's index.html, and uploaded assets (player photos, tournament pictures and PDFs) go in
+photos/<asset id>.<png|jpg|pdf>.
 The script writes index.html (patched to run without Claude) and site-data.json,
 and prints the photo ids that are referenced but missing from photos/.
 Exits non-zero if a patch no longer fits the page, so a broken copy is never
@@ -29,6 +31,7 @@ def patch(html, photos):
          "if(STATIC)fetch('site-data.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{over=j.players||{};const sd=j.site||{},n=sd.nav;"
          "if(n){nav=n.items||null;fb=n.fb||null;tt=n.tt||null;em=n.em||null;tl=n.tl||null}const o={};"
          "for(const k in sd)if(k.startsWith('page_'))o[k.slice(5)]=sd[k];pages=o;news=j.news||{};"
+         "if(typeof tourn!=='undefined'){tourn=j.tourneys||{};tLoaded=true}"
          "$('#status').textContent='';showView()}).catch(()=>{});\n"
          "window.claude?.use?.('db').then(async d=>{"),
         ("if(!simDL){m.textContent='Download is not available here. Try again in a moment.';return}",
@@ -71,7 +74,8 @@ def main(raw, dump):
             continue
         overrides[pid] = v
     data = {"note": "Snapshot of the saved edits from the Claude artifact, used by the GitHub Pages copy.",
-            "players": overrides, "site": db.get("site", {}), "news": db.get("news", {})}
+            "players": overrides, "site": db.get("site", {}), "news": db.get("news", {}),
+            "tourneys": db.get("tourneys", {})}
     text = json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
     used = {v.get('photo') for v in data['players'].values() if isinstance(v, dict) and v.get('photo')}
     for m in re.findall(r'/_blob/([0-9a-f]{16,64})', text):
