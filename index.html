@@ -1173,11 +1173,11 @@ function rrTabBlocks(t){const R=rrTabList(t),one=RR.sets===1;
   return {w:one?[7,16,9,9,15,24,9,24,24]:[7,16,9,9,15,24,8,8,8,24,24],blocks:[{t:'table',head,rows}]}}
 function rrSumBlocks(t){const d=document.createElement('div');d.innerHTML=rrSummaryHTML(t);const L=(t.tabulation||[]).filter(x=>x.kind==='rr'),cats=d.querySelectorAll('.rrcat'),B=[];const tx=e=>(e.textContent||'').replace(/\s+/g,' ').replace(/ ↗$/,'').trim();
   L.forEach((x,k)=>{const c=cats[k];if(!c)return;B.push({t:'band',text:(catCode(x.title)||x.title)+(catCode(x.title)&&catCode(x.title)!==x.title?' · '+x.title:''),bg:'F97316'});
-    c.querySelectorAll('.rrg').forEach(gEl=>{const tb=gEl.querySelector('table.rrsum');if(!tb)return;const head=[...tb.querySelectorAll('thead th')].map(tx);
+    c.querySelectorAll('.rrg').forEach(gEl=>{const tb=gEl.querySelector('table.rrsum');if(!tb)return;{const h=gEl.querySelector('.tgh');if(h&&/overall/i.test(h.textContent))B.push({t:'h',text:tx(h).replace(/\s*guideline/,' · guideline')})}const head=[...tb.querySelectorAll('thead th')].map(tx);
       const rows=[...tb.querySelectorAll('tbody tr')].map(tr=>[...tr.children].map(td=>{const v=tx(td);return td.classList.contains('rrq')?{v,bg:'16A34A',fg:'FFFFFF'}:td.classList.contains('rrx')?{v,bg:'DC2626',fg:'FFFFFF'}:td.classList.contains('rrtie')?{v,bg:'F59E0B',fg:'FFFFFF'}:v}));
       B.push({t:'table',head,rows});const tie=gEl.querySelector('.rrtiebox');if(tie)B.push({t:'note',text:tx(tie.querySelector('b'))+' '+[...tie.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' ').replace(/\s+/g,' ').trim()})});
     if((x.po||[]).length){const S=rrSeeds(x);const nm=(r,i,sd)=>{const Z=poSide(x,S,i,sd);return (Z.p?Z.p:'')+(Z.p?` (${poLab(r[sd])})`:poLab(r[sd]))};
-      B.push({t:'h',text:'🏆 Playoffs'});
+      B.push({t:'h',text:'🏆 Playoffs'});B.push({t:'tree',x,S});
       const rows=x.po.map((r,i)=>{const w=rrWin(r),pc=poCls(r.stage),St=rrSets(r),Z=w?poSide(x,S,i,w):null;return [String(r.no??''),pc?{v:r.stage||'',bg:STC[pc],fg:'FFFFFF'}:(r.stage||''),[r.time,r.court].filter(Boolean).join(' · '),w==='a'?{v:nm(r,i,'a'),bg:'DCFCE7'}:nm(r,i,'a'),St.map(s=>s[0]+'–'+s[1]).join(', '),w==='b'?{v:nm(r,i,'b'),bg:'DCFCE7'}:nm(r,i,'b'),Z&&Z.p?Z.p:'',w?poRes(r.stage,true):'']});
       B.push({t:'table',head:['Game','Stage','Time · Court','Pair 1','Score','Pair 2','Winner','Result'],rows});
       const fi=x.po.findIndex(r=>poStageGroup(r.stage)==='Final'),fw=fi>=0&&rrWin(x.po[fi]);if(fw){const W=poSide(x,S,fi,fw),Lo=poSide(x,S,fi,fw==='a'?'b':'a');B.push({t:'note',text:`🏆 Champion: ${W.p||'—'}   🥈 Runner-up: ${Lo.p||'—'}`})}}});
@@ -1185,7 +1185,7 @@ function rrSumBlocks(t){const d=document.createElement('div');d.innerHTML=rrSumm
 async function rrXlsx(t,kind){const {w,blocks}=kind==='tab'?rrTabBlocks(t):rrSumBlocks(t);const FL=['FFFFFF','E5E7EB'],fi=c=>{let k=FL.indexOf(c);if(k<0){FL.push(c);k=FL.length-1}return 5+k};
   const rows=[],merges=[],n=w.length,H=5,cv=c=>c&&typeof c==='object'?{v:c.v,s:fi(c.bg||'FFFFFF')}:{v:c??'',s:5};
   blocks.forEach(b=>{if(b.t==='band'){merges.push(`A${H+2+rows.length}:${GL(n-1)}${H+2+rows.length}`);rows.push([{v:b.text,s:fi(b.bg)},...Array(n-1).fill({v:'',s:fi(b.bg)})])}
-    else if(b.t==='h')rows.push([{v:b.text,s:3}]);else if(b.t==='note')rows.push([{v:b.text,s:0}]);
+    else if(b.t==='tree'){}else if(b.t==='h')rows.push([{v:b.text,s:3}]);else if(b.t==='note')rows.push([{v:b.text,s:0}]);
     else{rows.push(b.head.map(h=>({v:h,s:6})));b.rows.forEach(r=>rows.push(r.map(cv)));rows.push([])}});
   return pssqXlsx(t.name+(kind==='tab'?' · Tabulation':' · Summary'),'Downloaded '+new Date().toLocaleString('en-GB',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}),[],rows,w,{fills:FL,merges})}
 async function rrPdf(t,kind){const {w,blocks}=kind==='tab'?rrTabBlocks(t):rrSumBlocks(t);const W=1754,H=1240,M=56,F='Arial, Helvetica, sans-serif',pages=[];let x,y;
@@ -1193,7 +1193,8 @@ async function rrPdf(t,kind){const {w,blocks}=kind==='tab'?rrTabBlocks(t):rrSumB
     x.fillStyle='#2a1f78';x.fillRect(0,0,W,8);x.font=`800 30px ${F}`;x.fillText('🏸 '+t.name+(kind==='tab'?' · Tabulation':' · Summary'),M,58);x.font=`400 18px ${F}`;x.fillStyle='#555';x.textAlign='right';x.fillText('Pinoy Shuttle Smashers Qatar (PSSQ)',W-M,56);x.textAlign='left';y=92};
   const wrap=(s,mw,font)=>{x.font=font;const out=[];for(const para of String(s??'').split('\n')){let line='';for(const wd of para.split(' ')){const tt=line?line+' '+wd:wd;if(x.measureText(tt).width>mw&&line){out.push(line);line=wd}else line=tt}out.push(line)}return out};
   const hex=c=>'#'+c;page();const TW=W-2*M;
-  for(const b of blocks){if(b.t==='band'){if(y+110>H-60)page();x.fillStyle='#F97316';x.fillRect(M,y,TW,44);x.fillStyle='#fff';x.font=`800 24px ${F}`;x.fillText(b.text,M+14,y+30);y+=56;continue}
+  for(const b of blocks){if(b.t==='tree'){const Lo=poLayout(b.x);if(!Lo)continue;const est=Math.min(1,TW/(Lo.cols.length*400+(Lo.fin>=0?250:0)+40))*(44+Lo.slots*138+20);if(y+est>H-60)page();y+=pdfTree(x,b.x,b.S,M,y,TW,F)+14;continue}
+    if(b.t==='band'){if(y+110>H-60)page();x.fillStyle='#F97316';x.fillRect(M,y,TW,44);x.fillStyle='#fff';x.font=`800 24px ${F}`;x.fillText(b.text,M+14,y+30);y+=56;continue}
     if(b.t==='h'||b.t==='note'){const f=b.t==='h'?`800 22px ${F}`:`400 18px ${F}`,ls=wrap(b.text,TW,f);if(y+ls.length*24+10>H-60)page();x.fillStyle=b.t==='h'?'#2a1f78':'#333';x.font=f;ls.forEach(l=>{x.fillText(l,M,y+20);y+=24});y+=8;continue}
     const n=b.head.length,ww=w.slice(0,n),sum=ww.reduce((a,c)=>a+c,0),cw=ww.map(v=>v/sum*TW);
     const drawRow=(cells,hd)=>{const f=hd?`700 16px ${F}`:`400 17px ${F}`,L=cells.map((c,i)=>wrap(c&&typeof c==='object'?c.v:c,cw[i]-14,f)),h=Math.max(...L.map(l=>l.length))*21+14;
@@ -1216,6 +1217,30 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-rrdl
   const m=b.parentElement.querySelector('[data-rrdlmsg]'),say=s=>{if(m)m.textContent=s};say('Preparing the file…');b.disabled=true;
   try{const data=fmt==='pdf'?await rrPdf(t,kind):await rrXlsx(t,kind);const nm=(String(t.name||'Tournament').replace(/[\\/:*?"<>|]+/g,'-').slice(0,70))+(kind==='tab'?' - Tabulation':' - Summary')+(fmt==='pdf'?'.pdf':'.xlsx');await rrSaveFile(nm,data);say('')}
   catch(err){say(err&&err.code==='declined'?'Download cancelled.':'Could not make the file: '+(err&&err.message||'try again'))}finally{b.disabled=false}});
+
+function poLayout(x){const P=x.po||[];const grp=P.map(r=>poStageGroup(r.stage)),cols=PO_ORD.filter(g=>grp.includes(g));if(!cols.length)return null;
+  const col=i=>{const c=cols.indexOf(grp[i]);return c<0?0:c};let slot=0;const Y=P.map(()=>null);
+  const place=i=>{if(Y[i]!==null)return Y[i];Y[i]=NaN;const ys=[];for(const sd of ['a','b']){const j=poSrc(x,i,sd);if(j>=0&&col(j)<col(i)&&Y[j]===null)ys.push(place(j));else if(j>=0&&col(j)<col(i)&&!isNaN(Y[j]))ys.push(Y[j])}Y[i]=ys.length?ys.reduce((a,b)=>a+b,0)/ys.length:(slot++)+.5;return Y[i]};
+  P.map((_,i)=>i).sort((a,b)=>col(b)-col(a)||a-b).forEach(place);return {P,cols,col,Y,slots:slot,fin:P.findIndex(r=>poStageGroup(r.stage)==='Final')}}
+function pdfTree(g,x,S,X0,Y0,maxW,F){const Lo=poLayout(x);if(!Lo)return 0;const {P,cols,col,Y,slots,fin}=Lo;
+  let BW=330,BH=112,GAP=70,SP=BH+26,HD=44,CW=fin>=0?250:0;const natW=cols.length*(BW+GAP)+CW+40,sc=Math.min(1,maxW/natW);
+  const W=natW*sc,H=(HD+slots*SP+20)*sc;g.save();g.translate(X0,Y0);g.scale(sc,sc);
+  g.fillStyle='#1e7b4e';g.fillRect(0,0,natW,H/sc);g.strokeStyle='#fff';g.lineWidth=6;g.strokeRect(3,3,natW-6,H/sc-6);g.strokeStyle='rgba(255,255,255,.4)';g.lineWidth=3;g.strokeRect(16,16,natW-32,H/sc-32);
+  g.beginPath();g.moveTo(natW/2,6);g.lineTo(natW/2,H/sc-6);g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=4;g.stroke();
+  const cx=i=>20+col(i)*(BW+GAP),cy=i=>HD+Y[i]*SP,rowY=(i,sd)=>cy(i)-BH/2+32+(sd==='a'?20:60);
+  g.fillStyle='#fff';g.font=`800 22px ${F}`;g.textAlign='center';cols.forEach((c,k)=>g.fillText((c==='Semi-finals'?'SEMIFINALS':c.toUpperCase()),20+k*(BW+GAP)+BW/2,32));g.textAlign='left';
+  g.strokeStyle='#fff';g.lineWidth=4;P.forEach((r,i)=>{for(const sd of ['a','b']){const j=poSrc(x,i,sd);if(j>=0&&col(j)<col(i)){const x1=cx(j)+BW,y1=cy(j),x2=cx(i),y2=rowY(i,sd),mx=x1+GAP/2;g.beginPath();g.moveTo(x1,y1);g.lineTo(mx,y1);g.lineTo(mx,y2);g.lineTo(x2,y2);g.stroke()}}});
+  const COL={stq:'#2563eb',sts:'#7c3aed',stf:'#c2410c'},fit=(t,w)=>{t=String(t);if(g.measureText(t).width<=w)return t;while(t.length>1&&g.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'};
+  P.forEach((r,i)=>{const A=poSide(x,S,i,'a'),B=poSide(x,S,i,'b'),w=rrWin(r),St=rrSets(r),c=COL[poCls(r.stage)]||'#0f3d27',bx=cx(i),by=cy(i)-BH/2;
+    g.fillStyle='#fff';g.fillRect(bx,by,BW,BH);g.fillStyle=c;g.fillRect(bx,by,BW,32);g.strokeStyle=c;g.lineWidth=3;g.strokeRect(bx,by,BW,BH);
+    g.fillStyle='#fff';g.font=`700 17px ${F}`;g.fillText(fit([r.no?'Game '+r.no:'',poShort(r.stage)].filter(Boolean).join(' · '),BW/2),bx+10,by+22);g.textAlign='right';g.font=`500 15px ${F}`;g.fillText(fit([String(r.time||'').split(/\s*[-–]\s*/)[0],r.court].filter(Boolean).join(' · '),BW/2-14),bx+BW-10,by+22);g.textAlign='left';
+    [['a',A],['b',B]].forEach(([sd,Z],k)=>{const ry=by+32+k*40;if(w===sd){g.fillStyle='#dcfce7';g.fillRect(bx+2,ry,BW-4,40)}if(k){g.fillStyle='#e5e7eb';g.fillRect(bx+2,ry,BW-4,1)}
+      const sd2=poSeed(r[sd]);g.fillStyle=c;g.fillRect(bx+8,ry+8,38,24);g.fillStyle='#fff';g.font=`800 14px ${F}`;g.textAlign='center';g.fillText(sd2||'•',bx+27,ry+25);g.textAlign='left';
+      const sw=St.length*34;g.font=`${w===sd?800:500} 17px ${F}`;g.fillStyle=Z.p?(w&&w!==sd?'#6b7280':'#111'):'#6b7280';g.fillText(fit(Z.p||(/^(winner|loser)/i.test(tCell(Z.lab))?tCell(Z.lab):poLab(Z.lab)||'to be decided'),BW-64-sw-8),bx+54,ry+26);
+      St.forEach((s2,q)=>{const v=sd==='a'?s2[0]:s2[1],won=sd==='a'?s2[0]>s2[1]:s2[1]>s2[0],sx=bx+BW-8-(St.length-q)*34;g.fillStyle=won?'#facc15':'#f3f4f6';g.fillRect(sx,ry+8,30,24);g.fillStyle='#111';g.font=`${won?800:500} 15px ${F}`;g.textAlign='center';g.fillText(String(v),sx+15,ry+25);g.textAlign='left'})})});
+  if(fin>=0){const r=P[fin],w=rrWin(r),Z=w?poSide(x,S,fin,w):null,x1=cx(fin)+BW,y1=cy(fin);g.strokeStyle='#fff';g.lineWidth=4;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1+GAP/2,y1);g.stroke();
+    const bx=x1+GAP/2,by=y1-44;g.fillStyle='#f59e0b';g.fillRect(bx,by,CW-20,88);g.strokeStyle='#fff';g.lineWidth=4;g.strokeRect(bx,by,CW-20,88);g.fillStyle='#7c2d12';g.font=`800 18px ${F}`;g.textAlign='center';g.fillText('🏆 CHAMPION',bx+(CW-20)/2,by+30);g.fillStyle='#111';g.font=`800 19px ${F}`;g.fillText(fit(Z&&Z.p?Z.p:'—',CW-36),bx+(CW-20)/2,by+64);g.textAlign='left'}
+  g.restore();return H}
 
 setTimeout(showView);// after the whole script has run, so a reload on the Simulators tab works
 fetch('flags.json').then(r=>r.json()).then(j=>{FLAGS=j;FURL={};if(base.length)showView();fillNat()}).catch(()=>{});
