@@ -5013,7 +5013,7 @@
   "t-kuys-cup-2028-mxw422q1": {
    "brackets": [
     {
-     "head": true,
+     "head": false,
      "kind": "table",
      "title": "kuys cup 2028",
      "tsv": "Mixed Doubles Level F\t\t\t\t\nBRACKET A\tBRACKET B\tBRACKET C\tBRACKET D\tBRACKET E\nKris & Benson\tRica & Eder\tNhoy & Carla\tClint & Nicole\tAlvin & Laine\nJordan & Zhai\tJhae & Mitchay\tMarlon & Ai\tDudan & Jenny\tKelly & Jaypee\nJhun & Jacie\tRenoj & Eva\tVee & Jea\tYandrei & Rachel\tNaj & Kat\nKaiser & Michelle\tMonette & Emjay\tTBA & TBA\tMark & Jong\tSabbah & Habiba\nMixed Doubles Level E-\t\t\t\t\nBRACKET A\tBRACKET B\tBRACKET C\tBRACKET D\t\nPons & Yana\tBuls & Mids\tArif & Joyie\tVan & Shai\t\nNigel & LA\tLiza & Ryan A.\tNishi&Fred\tD.E & Mai\t\nDrew & Rachel\tCarlos & Irish\tMapz & Spydernap\tDhey & Anas\t\nHenz & Joy\tMark & Shy\tJosh & Ruby\tJaime & Jam\t\n\t\t\tJade & Jordan\t\nMixed Doubles Level E+\t\t\t\t\nBRACKET A\tBRACKET B\tBRACKET C\tBRACKET D\t\nKurt & Hazel\tKyle & Brendz\tDaniel & Herdy\tMaldito & Cams\t\nKN & SD\tZoheb & Orly\tNep & Pry\tMike & Giya\t\nRandell & Ana\tFahad & Recca\tVinoth & Samar\tWasif & Marz\t\nShahzeb & Jeanny\tDaniel & Chryslie\tJames J & Dhee\tMatt & Ayen\t\nMixed Doubles Level D\t\t\t\t\nBRACKET A\tBRACKET B\tBRACKET C\t\t\nNaldy & Dana\tJr & Tons\tEmman & Manie\t\t\nTahi & Divya\tSagor & Diomariz\tJuju & Faiz\t\t\nYach & Jane\tSibghat & Mutya\tJessa & Adil\t\t\nRizalyn & Vincii\tCarl & A. Marie\tEka & Ru\t\t\nMixed Doubles Level C\t\t\t\t\nBRACKET A\tBRACKET B\t\t\t\nJoey & Ivy\tClint & Chie\t\t\t\nIan & Betsy\tSean Allen & RL\t\t\t\nArlie & Kay\tToby & Gy\t\t\t\nDante & Jia\tGokul & Rhianne\t\t\t"
@@ -5028,7 +5028,22 @@
    "host": "PSSQ",
    "name": "Kuys Cup 2028",
    "notes": "",
-   "schedules": [],
+   "schedules": [
+    {
+     "kind": "pdf",
+     "name": "KUYS CUP 2028 Schedule (4).pdf",
+     "pages": [
+      "photos/887df67aa0f239e1f51af46eb6441d2d.jpg",
+      "photos/3062d03fd65e2b9dc5f941ad92639503.jpg",
+      "photos/7f0c9d14fcf0f8b6deea7b95b3b39cd5.jpg",
+      "photos/e91030671bcf6881c99e281ab14fd93d.jpg",
+      "photos/3248da2c9de1381d8d6a8fb13c9eabef.jpg",
+      "photos/f7e5cee90bac9c0ea0df92c0e54eec5c.jpg"
+     ],
+     "title": "KUYS CUP 2028 Schedule (4)",
+     "url": "photos/650be156cf61a1e1c39a1105d68599d1.pdf"
+    }
+   ],
    "summary": [],
    "tabulation": [],
    "ts": 1797787160137,
