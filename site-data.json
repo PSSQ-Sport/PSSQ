@@ -5040,6 +5040,7 @@
      "adv": 1,
      "cap": 21,
      "h2h2": true,
+     "h2h2ref": "7.1",
      "loss": 0,
      "po": "Top 1 pair of each bracket advances to the semi-finals (with 2 brackets, the top 2 of each bracket advance; with 3 brackets, the top 1 of each plus the best 2nd overall). With 4 brackets: A vs C and B vs D. With 5 brackets, Rank 4 vs Rank 5 play a qualification match first. Winners of the semi-finals play the final for Champion and Runner-up.",
      "pts": 21,
@@ -5051,6 +5052,15 @@
       "h2h",
       "pd",
       "h2h"
+     ],
+     "refs": [
+      "7",
+      "7.2.1",
+      "7.2.2",
+      "7.2.3",
+      "7.2.4",
+      "7.2.5",
+      "7.2.6"
      ],
      "sets": 3,
      "win": 0,
@@ -5089,14 +5099,22 @@
        "matches": [
         {
          "a": "Kris & Benson",
+         "a1": "21",
+         "a2": "21",
          "b": "Kaiser & Michelle",
+         "b1": "19",
+         "b2": "19",
          "court": "Court 1",
          "no": 9,
          "time": "10:30 AM - 11:00 AM"
         },
         {
          "a": "Jordan & Zhai",
+         "a1": "21",
+         "a2": "21",
          "b": "Jhun & Jacie",
+         "b1": "19",
+         "b2": "19",
          "court": "Court 2",
          "no": 10,
          "time": "10:30 AM - 11:00 AM"
@@ -5142,14 +5160,22 @@
        "matches": [
         {
          "a": "Rica & Eder",
+         "a1": "21",
+         "a2": "21",
          "b": "Monette & Emjay",
+         "b1": "19",
+         "b2": "19",
          "court": "Court 3",
          "no": 11,
          "time": "10:30 AM - 11:00 AM"
         },
         {
          "a": "Jhae & Mitchay",
+         "a1": "21",
+         "a2": "21",
          "b": "Renoj & Eva",
+         "b1": "19",
+         "b2": "19",
          "court": "Court 4",
          "no": 12,
          "time": "10:30 AM - 11:00 AM"
@@ -5195,14 +5221,22 @@
        "matches": [
         {
          "a": "Nhoy & Carla",
+         "a1": "21",
+         "a2": "21",
          "b": "TBA & TBA",
+         "b1": "19",
+         "b2": "19",
          "court": "Court 5",
          "no": 13,
          "time": "10:30 AM - 11:00 AM"
         },
         {
          "a": "Marlon & Ai",
+         "a1": "21",
+         "a2": "21",
          "b": "Vee & Jea",
+         "b1": "19",
+         "b2": "19",
          "court": "Court 6",
          "no": 14,
          "time": "10:30 AM - 11:00 AM"
@@ -5248,14 +5282,22 @@
        "matches": [
         {
          "a": "Clint & Nicole",
+         "a1": "21",
+         "a2": "21",
          "b": "Mark & Jong",
+         "b1": "19",
+         "b2": "19",
          "court": "Court 7",
          "no": 15,
          "time": "10:30 AM - 11:00 AM"
         },
         {
          "a": "Dudan & Jenny",
+         "a1": "21",
+         "a2": "21",
          "b": "Yandrei & Rachel",
+         "b1": "19",
+         "b2": "19",
          "court": "Court 8",
          "no": 16,
          "time": "10:30 AM - 11:00 AM"
@@ -5723,42 +5765,69 @@
        "matches": [
         {
          "a": "Kurt & Hazel",
+         "a1": "21",
+         "a2": "21",
+         "a3": "",
          "b": "Shahzeb & Jeanny",
+         "b1": "19",
+         "b2": "18",
          "court": "Court 1",
          "no": 1,
          "time": "10:00 AM - 10:30 AM"
         },
         {
          "a": "KN & SD",
+         "a1": "21",
+         "a2": "21",
          "b": "Randell & Ana",
+         "b1": "19",
+         "b2": "19",
          "court": "Court 2",
          "no": 2,
          "time": "10:00 AM - 10:30 AM"
         },
         {
          "a": "Kurt & Hazel",
+         "a1": "21",
+         "a2": "21",
          "b": "Randell & Ana",
+         "b1": "19",
+         "b2": "19",
          "court": "Court 1",
          "no": 17,
          "time": "11:00 AM - 11:30 AM"
         },
         {
          "a": "Shahzeb & Jeanny",
+         "a1": "21",
+         "a2": "21",
          "b": "KN & SD",
+         "b1": "19",
+         "b2": "19",
          "court": "Court 2",
          "no": 18,
          "time": "11:00 AM - 11:30 AM"
         },
         {
          "a": "Kurt & Hazel",
+         "a1": "21",
+         "a2": "19",
+         "a3": "11",
          "b": "KN & SD",
+         "b1": "19",
+         "b2": "21",
+         "b3": "9",
          "court": "Court 1",
          "no": 33,
          "time": "12:00 PM - 12:30 PM"
         },
         {
          "a": "Randell & Ana",
+         "a1": "21",
+         "a2": "21",
          "b": "Shahzeb & Jeanny",
+         "b1": "19",
+         "b2": "19",
          "court": "Court 2",
          "no": 34,
          "time": "12:00 PM - 12:30 PM"
@@ -5776,42 +5845,66 @@
        "matches": [
         {
          "a": "Kyle & Brendz",
+         "a1": "21",
+         "a2": "21",
          "b": "Daniel & Chryslie",
+         "b1": "19",
+         "b2": "18",
          "court": "Court 3",
          "no": 3,
          "time": "10:00 AM - 10:30 AM"
         },
         {
          "a": "Zoheb & Orly",
+         "a1": "21",
+         "a2": "21",
          "b": "Fahad & Recca",
+         "b1": "19",
+         "b2": "19",
          "court": "Court 4",
          "no": 4,
          "time": "10:00 AM - 10:30 AM"
         },
         {
          "a": "Kyle & Brendz",
+         "a1": "21",
+         "a2": "21",
          "b": "Fahad & Recca",
+         "b1": "19",
+         "b2": "19",
          "court": "Court 3",
          "no": 19,
          "time": "11:00 AM - 11:30 AM"
         },
         {
          "a": "Daniel & Chryslie",
+         "a1": "21",
+         "a2": "21",
          "b": "Zoheb & Orly",
+         "b1": "19",
+         "b2": "19",
          "court": "Court 4",
          "no": 20,
          "time": "11:00 AM - 11:30 AM"
         },
         {
          "a": "Kyle & Brendz",
+         "a1": "21",
+         "a2": "21",
          "b": "Zoheb & Orly",
+         "b1": "19",
+         "b2": "19",
          "court": "Court 3",
          "no": 35,
          "time": "12:00 PM - 12:30 PM"
         },
         {
          "a": "Fahad & Recca",
+         "a1": "21",
+         "a2": "21",
          "b": "Daniel & Chryslie",
+         "b1": "19",
+         "b2": "19",
          "court": "Court 4",
          "no": 36,
          "time": "12:00 PM - 12:30 PM"
@@ -5829,42 +5922,66 @@
        "matches": [
         {
          "a": "Daniel & Herdy",
+         "a1": "21",
+         "a2": "21",
          "b": "James J & Dhee",
+         "b1": "19",
+         "b2": "18",
          "court": "Court 5",
          "no": 5,
          "time": "10:00 AM - 10:30 AM"
         },
         {
          "a": "Nep & Pry",
+         "a1": "21",
+         "a2": "21",
          "b": "Vinoth & Samar",
+         "b1": "19",
+         "b2": "19",
          "court": "Court 6",
          "no": 6,
          "time": "10:00 AM - 10:30 AM"
         },
         {
          "a": "Daniel & Herdy",
+         "a1": "21",
+         "a2": "21",
          "b": "Vinoth & Samar",
+         "b1": "19",
+         "b2": "19",
          "court": "Court 5",
          "no": 21,
          "time": "11:00 AM - 11:30 AM"
         },
         {
          "a": "James J & Dhee",
+         "a1": "21",
+         "a2": "21",
          "b": "Nep & Pry",
+         "b1": "19",
+         "b2": "19",
          "court": "Court 6",
          "no": 22,
          "time": "11:00 AM - 11:30 AM"
         },
         {
          "a": "Daniel & Herdy",
+         "a1": "21",
+         "a2": "21",
          "b": "Nep & Pry",
+         "b1": "19",
+         "b2": "19",
          "court": "Court 5",
          "no": 37,
          "time": "12:00 PM - 12:30 PM"
         },
         {
          "a": "Vinoth & Samar",
+         "a1": "21",
+         "a2": "21",
          "b": "James J & Dhee",
+         "b1": "19",
+         "b2": "19",
          "court": "Court 6",
          "no": 38,
          "time": "12:00 PM - 12:30 PM"
@@ -5882,42 +5999,66 @@
        "matches": [
         {
          "a": "Maldito & Cams",
+         "a1": "21",
+         "a2": "21",
          "b": "Matt & Ayen",
+         "b1": "19",
+         "b2": "18",
          "court": "Court 7",
          "no": 7,
          "time": "10:00 AM - 10:30 AM"
         },
         {
          "a": "Mike & Giya",
+         "a1": "21",
+         "a2": "21",
          "b": "Wasif & Marz",
+         "b1": "19",
+         "b2": "19",
          "court": "Court 8",
          "no": 8,
          "time": "10:00 AM - 10:30 AM"
         },
         {
          "a": "Maldito & Cams",
+         "a1": "21",
+         "a2": "21",
          "b": "Wasif & Marz",
+         "b1": "19",
+         "b2": "19",
          "court": "Court 7",
          "no": 23,
          "time": "11:00 AM - 11:30 AM"
         },
         {
          "a": "Matt & Ayen",
+         "a1": "21",
+         "a2": "21",
          "b": "Mike & Giya",
+         "b1": "19",
+         "b2": "19",
          "court": "Court 8",
          "no": 24,
          "time": "11:00 AM - 11:30 AM"
         },
         {
          "a": "Maldito & Cams",
+         "a1": "21",
+         "a2": "21",
          "b": "Mike & Giya",
+         "b1": "19",
+         "b2": "19",
          "court": "Court 7",
          "no": 39,
          "time": "12:00 PM - 12:30 PM"
         },
         {
          "a": "Wasif & Marz",
+         "a1": "21",
+         "a2": "21",
          "b": "Matt & Ayen",
+         "b1": "19",
+         "b2": "19",
          "court": "Court 8",
          "no": 40,
          "time": "12:00 PM - 12:30 PM"
@@ -5936,7 +6077,12 @@
      "po": [
       {
        "a": "1st A",
+       "a1": "21",
+       "a2": "21",
+       "a3": "",
        "b": "2nd C",
+       "b1": "19",
+       "b2": "19",
        "court": "Court 5",
        "no": 53,
        "stage": "Quarterfinal 1",
