@@ -893,10 +893,10 @@ function rrMake(id){const t=tourn[id],cats=tBracketCats(t);if(!cats.length){tMsg
     const y={kind:'rr',title:c.name,groups};if(old)list[list.indexOf(old)]=y;else list.push(y);made++}
   tSaveNow(id,{...t,tabulation:list},`Round-robin tabulation ready for ${made} categor${made===1?'y':'ies'}${kept?` (${kept} scores already typed were kept)`:''}. Type the set scores below.`)}
 // ---- put the round-robin games in the order of the tournament's schedule (from the Schedule section) ----
-const pKey=s=>norm(tPair(s)).replace(/[^a-z0-9&]+/g,'');const gKey=(a,b)=>[pKey(a),pKey(b)].sort().join('|');
+const pKey=s=>norm(tPair(s)).replace(/[l1|]/g,'i').replace(/0/g,'o').replace(/[^a-z0-9&]+/g,'');const gKey=(a,b)=>[pKey(a),pKey(b)].sort().join('|');
 function schedFromRows(rows){const G=[];let time='';
   for(const r0 of rows){const r=(r0||[]).map(tCell).filter(Boolean);if(!r.length)continue;const vi=r.findIndex(c=>/\svs\.?\s/i.test(c)),vs=r.findIndex(c=>/^vs\.?$/i.test(c));
-    if(vi<0&&vs<0){const tm=r.join(' ').match(/\b\d{1,2}:\d{2}\s*(?:AM|PM)?/i);if(tm)time=tm[0].toUpperCase();continue}
+    if(vi<0&&vs<0){const tm=r.join(' ').match(/\b\d{1,2}:\d{2}\s*(?:AM|PM)?(?:\s*[-–]\s*\d{1,2}:\d{2}\s*(?:AM|PM)?)?/i);if(tm)time=tm[0].toUpperCase().replace(/\s*[-–]\s*/,' - ');continue}
     let a,b;if(vi>=0)[a,b]=r[vi].split(/\s+vs\.?\s+/i);else{a=r[vs-1];b=r[vs+1]}if(!a||!b)continue;
     const no=+(r.find(c=>/^\d{1,4}$/.test(c))||0)||G.length+1,court=r.find(c=>/^court\s*\d+/i.test(c))||'',tm=r.find(c=>/\b\d{1,2}:\d{2}\s*(AM|PM)?\b/i.test(c)&&!/\svs\s/i.test(c));
     G.push({no,time:tm?tm.match(/\d{1,2}:\d{2}\s*(AM|PM)?/i)[0].toUpperCase():time,court,a:tPair(a),b:tPair(b)})}return G}
@@ -907,10 +907,11 @@ async function schedGames(t,say){let G=[];const imgs=[];
       for(const p of (x.pages||[]).map(tUrl).filter(Boolean))imgs.push(p)}
     else if(x.kind==='image'&&tUrl(x.url))imgs.push(tUrl(x.url))}
   if(!G.length&&imgs.length){const S=await getSample(),lim=S&&await S.limits().catch(()=>null);if(!lim||!lim.images)throw new Error('The schedule is a picture, and reading pictures needs Claude, which is only available in the editing copy on Claude.');
-    const n=Math.max(1,lim.images.maxCount),ask=`These are pages of a badminton tournament schedule (order of play). List every game in order. For each give its game number, its time slot start (for example "10:00 AM"), the court, and the two pairs exactly as written. Reply with only JSON like {"games":[{"no":1,"time":"10:00 AM","court":"Court 1","a":"Kurt & Hazel","b":"Shahzeb & Jeanny"}]}`;
+    const n=Math.max(1,lim.images.maxCount),ask=`These are pages of a badminton tournament schedule (order of play). List every game in order. The "No." column is the game number. Games are grouped under a time-slot heading such as "10:00 AM - 10:30 AM"; each game's time is the heading above it, written exactly like that. Rows at the top of a page before any heading continue the previous page's slot: give them time "". For each game give its number, time, the court, and the two pairs exactly as written (skip playoff rows such as "1st A vs 2nd C" or "Winner QF1 vs Winner QF2"). Reply with only JSON like {"games":[{"no":1,"time":"10:00 AM - 10:30 AM","court":"Court 1","a":"Kurt & Hazel","b":"Shahzeb & Jeanny"}]}`;
     for(let i=0;i<imgs.length;i+=n){say(`Claude is reading the schedule: pages ${i+1} to ${Math.min(imgs.length,i+n)} of ${imgs.length}… this can take a minute.`);const blobs=await Promise.all(imgs.slice(i,i+n).map(async u=>await (await fetch(u)).blob()));
       let j;try{j=await S.json(ask,{images:blobs,modelTier:'default'})}catch(e){throw new Error(e&&e.code==='rate_limited'?'Claude is busy or your usage limit is reached. Try again later.':e&&e.code==='not_granted'?'Claude was not allowed to read the schedule.':'Claude could not read the schedule pages.')}
-      for(const g of (j&&j.games)||[])if(g&&g.a&&g.b)G.push({no:+g.no||G.length+1,time:tCell(g.time).toUpperCase(),court:tCell(g.court),a:tPair(g.a),b:tPair(g.b)})}}
+      for(const g of (j&&j.games)||[])if(g&&g.a&&g.b)G.push({no:+g.no||G.length+1,time:tCell(g.time).toUpperCase().replace(/\s*[-–]\s*/,' - '),court:tCell(g.court),a:tPair(g.a),b:tPair(g.b)})}}
+  G.sort((x,y)=>x.no-y.no);let last='';for(const g of G){if(g.time)last=g.time;else g.time=last}
   return G}
 async function rrBySchedule(id){const t=tourn[id];if(!(t.tabulation||[]).some(x=>x.kind==='rr')){tMsg('Make the round-robin tabulation first.');return}
   if(!(t.schedules||[]).length){tMsg('Add the schedule in the Schedule section first (a PDF, picture or table).');return}
@@ -1000,7 +1001,7 @@ async function guideRead(g,say){const S=await getSample();if(!S)throw new Error(
   if(det.fmt&&!TFMT.includes(det.fmt))det.fmt='';for(const k of ['date','end'])if(det[k]&&!/^\d{4}-\d{2}-\d{2}$/.test(det[k]))delete det[k];
   return {...g,rules:cleanRules(j&&j.rules),details:det,summary:tCell(j&&j.summary).slice(0,1200),readAt:Date.now()}}
 function guideBox(g,scope){const fl=(g&&g.files)||[];const R=g&&g.rules?cleanRules(g.rules):null;const keep=RR;RR=R||R0;const rt=rrRulesTxt();RR=keep;
-  return `<div class="tguide"><div class="tgtop"><b>📘 ${scope==='site'?'Club tournament guideline':'Tournament guideline'}</b>${canEdit&&sdb?`<button type="button" data-guide="${esc(scope)}">${fl.length||g?.notes?'✎ Open guideline':'⬆ Upload guideline'}</button>`:''}</div>
+  return `<div class="tguide"><div class="tgtop"><b>📘 ${scope==='site'?'Club tournament guideline':'Tournament guideline'}</b>${canEdit&&sdb?`<button type="button" data-guide="${esc(scope)}">${fl.length||g?.notes||g?.rules?'✎ Change guideline':'⬆ Upload guideline'}</button>`:''}</div>
   ${fl.length?`<p class="note">${fl.map(f=>f.url?`<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.name)}</a>`:esc(f.name)).join(' · ')}</p>`:''}${g&&g.summary?`<p>${esc(g.summary)}</p>`:''}
   <p class="note">${R?'Scoring and standings: ':'No rules read yet. The default is used: '}${esc(rt)}</p></div>`}
 function guideDlg(scope){const site=scope==='site',t=site?null:tourn[scope];if(!site&&!t)return;
@@ -1009,7 +1010,8 @@ function guideDlg(scope){const site=scope==='site',t=site?null:tourn[scope];if(!
   const L=tList().filter(x=>x.id!==scope);
   const draw=()=>{const r=g.rules;d.querySelector('#gbody').innerHTML=`${fromClub?'<p class="note">This tournament has no guideline of its own yet, so it starts from the club guideline. Saving here keeps a copy for this tournament only.</p>':''}
     <div class="gfiles">${g.files.length?g.files.map((f,i)=>`<div class="gfile"><span>📄 ${f.url?`<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.name)}</a>`:esc(f.name)}</span><span class="note">${f.text?f.text.length.toLocaleString()+' characters of text':(f.pages||[]).length+' page picture'+((f.pages||[]).length===1?'':'s')}</span><button type="button" data-gdel="${i}" aria-label="Remove ${esc(f.name)}">✕</button></div>`).join(''):'<p class="note">No files yet.</p>'}</div>
-    <label>Add guideline files (PDF, Word, Excel, text or photos)<input type="file" id="gfile" multiple accept=".pdf,.docx,.xlsx,.xls,.csv,.txt,.md,image/*"></label>
+    <label>${g.files.length?'Add more files':'Add guideline files'} (PDF, Word, Excel, text or photos)<input type="file" id="gfile" multiple accept=".pdf,.docx,.xlsx,.xls,.csv,.txt,.md,image/*"></label>
+    ${g.files.length?`<label>🔄 Replace with a new guideline (removes the files above)<input type="file" id="gfilenew" multiple accept=".pdf,.docx,.xlsx,.xls,.csv,.txt,.md,image/*"></label>`:''}
     <label>Rules or notes in your own words (optional)<textarea id="gnotes" rows="4" placeholder="e.g. One set to 31. Win = 2 points, loss = 1 point. Ties broken by head-to-head.">${esc(g.notes||'')}</textarea></label>
     ${site?`<label>Example tournament for Claude to follow (optional)<select id="gref"><option value="">None</option>${L.map(x=>`<option value="${esc(x.id)}"${g.ref===x.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:''}
     <div class="acts" style="justify-content:flex-start"><button type="button" class="primary" id="gread">✨ Read the guideline with Claude</button></div>
@@ -1021,13 +1023,14 @@ function guideDlg(scope){const site=scope==='site',t=site?null:tourn[scope];if(!
     <label class="tchk"><input type="checkbox" data-gr="x3"${r.x3?' checked':''}> Point totals leave out the 3rd set</label>
     <label>Ranking order in each bracket</label><div class="grank">${[0,1,2,3,4].map(i=>`<label>${i+1}.${sel('rank'+i,r.rank[i]||'',[...(i?[['','(nothing more)']]:[]),...Object.entries(RK)])}</label>`).join('')}</div></fieldset>
     ${!site?`<label class="tchk"><input type="checkbox" id="gfill" checked> Fill in this tournament’s empty details from the guideline</label>`:''}`};
-  const d=tDlg(`<form method="dialog" class="tdf"><h2>📘 ${site?'Club tournament guideline':'Guideline for '+esc(t.name)}</h2><p class="note" style="margin:0">Upload the rules or guideline. Claude reads it to set the scoring, standing points and ranking order used in the tabulation and summary${site?', and to fill in new tournaments. Each tournament can also have its own guideline':' of this tournament'}.</p><div id="gbody"></div><p class="msg" id="gmsg"></p><div class="acts"><button type="button" id="tdcancel">Cancel</button><button class="primary" type="submit">Save guideline</button></div></form>`);
+  const d=tDlg(`<form method="dialog" class="tdf"><h2>📘 ${site?'Club tournament guideline':'Guideline for '+esc(t.name)}</h2><p class="note" style="margin:0">Upload the rules or guideline. Claude reads it to set the scoring, standing points and ranking order used in the tabulation and summary${site?', and to fill in new tournaments. Each tournament can also have its own guideline':' of this tournament'}.</p><div id="gbody"></div><p class="msg" id="gmsg"></p><div class="acts">${(site?GUIDE:t.guide)?`<button type="button" id="grem" class="danger">${site?'Remove club guideline':'Remove (use the club guideline)'}</button>`:''}<button type="button" id="tdcancel">Cancel</button><button class="primary" type="submit">Save guideline</button></div></form>`);
   draw();const msg=s=>{d.querySelector('#gmsg').textContent=s};
   const grab=()=>{const q=s=>d.querySelector(s);g.notes=q('#gnotes').value.trim();if(q('#gref'))g.ref=q('#gref').value;const r={...g.rules},rank=[];
     d.querySelectorAll('[data-gr]').forEach(x=>{const k=x.dataset.gr;if(/^rank\d$/.test(k)){if(x.value)rank.push(x.value)}else r[k]=x.type==='checkbox'?x.checked:x.value});g.rules=cleanRules({...r,rank:rank.length?rank:['w']})};
   d.querySelector('#tdcancel').onclick=()=>d.close();
-  d.addEventListener('change',async e=>{if(e.target.id!=='gfile')return;const fs=[...e.target.files];e.target.value='';grab();for(const f of fs){try{g.files.push(await guideFile(f,msg))}catch(err){msg('Could not add '+(f.name||'the file')+': '+(err&&err.message||'try again'))}}draw();if(fs.length&&g.files.length)msg('Added. Tap “Read the guideline with Claude” so the rules are used.')});
-  d.addEventListener('click',async e=>{const x=e.target.closest('[data-gdel]');if(x){grab();g.files.splice(+x.dataset.gdel,1);draw();return}
+  d.querySelector('form').addEventListener('change',async e=>{if(e.target.id!=='gfile'&&e.target.id!=='gfilenew')return;const fs=[...e.target.files],rep=e.target.id==='gfilenew';e.target.value='';grab();if(rep&&fs.length){g.files=[];delete g.summary;delete g.details}for(const f of fs){try{g.files.push(await guideFile(f,msg))}catch(err){msg('Could not add '+(f.name||'the file')+': '+(err&&err.message||'try again'))}}draw();if(fs.length&&g.files.length)msg((rep?'Replaced. ':'Added. ')+'Tap “Read the guideline with Claude” so the new rules are used, then save.')});
+  d.querySelector('form').addEventListener('click',async e=>{const x=e.target.closest('[data-gdel]');if(x){grab();g.files.splice(+x.dataset.gdel,1);draw();return}
+    const rm=e.target.closest('#grem');if(rm){if(rm.dataset.armed!=='1'){rm.dataset.armed='1';rm.textContent='Tap again to remove';return}msg('Removing…');try{if(site){await sdb.doc('site/guide').delete();GUIDE=null}else{const nt={...tourn[scope]};delete nt.guide;await tSave(scope,nt)}d.close();showView()}catch(err){msg('Could not remove: '+(err&&err.message||'try again'))}return}
     const b=e.target.closest('#gread');if(b){grab();b.disabled=true;try{g=await guideRead(g,msg);draw();msg('Done. Check the rules below, then save.')}catch(err){msg(err.message);b.disabled=false}}});
   d.querySelector('form').addEventListener('submit',async e=>{e.preventDefault();grab();const clean=JSON.parse(JSON.stringify(g));msg('Saving…');
     try{if(site){await sdb.doc('site/guide').set({...clean,ts:Date.now()});GUIDE={...clean}}
