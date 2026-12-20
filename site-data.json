@@ -5041,6 +5041,9 @@
      "cap": 21,
      "h2h2": true,
      "h2h2ref": "7.1",
+     "h2hg": true,
+     "last": "Toss coin",
+     "lastref": "7.2.7",
      "loss": 0,
      "po": "Top 1 pair of each bracket advances to the semi-finals (with 2 brackets, the top 2 of each bracket advance; with 3 brackets, the top 1 of each plus the best 2nd overall). With 4 brackets: A vs C and B vs D. With 5 brackets, Rank 4 vs Rank 5 play a qualification match first. Winners of the semi-finals play the final for Champion and Runner-up.",
      "pts": 21,
@@ -5931,7 +5934,7 @@
          "a2": "21",
          "b": "James J & Dhee",
          "b1": "19",
-         "b2": "18",
+         "b2": "19",
          "court": "Court 5",
          "no": 5,
          "time": "10:00 AM - 10:30 AM"
