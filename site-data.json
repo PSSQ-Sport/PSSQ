@@ -6,6 +6,14 @@
    "kind": "News",
    "title": "Happy Qatar National Day! 🇶🇦",
    "ts": 1797541241241
+  },
+  "res-smash-rakers-qatar-the-second-wave": {
+   "body": "A new wave of champions! The official results of Smash Rakers Qatar - The Second Wave are now in our Tournament Records, with champions, runners-up and semifinalists in all 9 categories.\n\nHuge congratulations to our champions below, and to every runner-up and semifinalist. Every pair brought massive energy, grit and great sportsmanship to the court.\n\nThank you to Team SRQ and to every player who joined. See you all back on the court soon! 🏸",
+   "date": "2026-12-22",
+   "ev": "Smash Rakers Qatar - The Second Wave",
+   "kind": "Results",
+   "title": "Results are out: Smash Rakers Qatar - The Second Wave",
+   "ts": 1797926400000
   }
  },
  "note": "Snapshot of the saved edits from the Claude artifact, used by the GitHub Pages copy.",
@@ -196,6 +204,13 @@
    "tournaments": [
     {
      "c": "MDE+",
+     "e": "Smash Rakers Qatar - The Second Wave",
+     "p": "Ben Affleck",
+     "pid": "p0056",
+     "r": "Semifinalist"
+    },
+    {
+     "c": "MDE+",
      "e": "PSSQ 2026: Iba Ka - Anniversary Tournament",
      "p": "Eka",
      "pid": "p0586",
@@ -229,6 +244,13 @@
    "remarks": "Raised from official E+ to D: played MDC/D in PSOQ 8th Anniversary",
    "role": "Player",
    "tournaments": [
+    {
+     "c": "MDE+",
+     "e": "Smash Rakers Qatar - The Second Wave",
+     "p": "Asad",
+     "pid": "p0045",
+     "r": "Semifinalist"
+    },
     {
      "c": "MDD",
      "e": "PSSQ 2026: Iba Ka - Anniversary Tournament",
@@ -697,6 +719,13 @@
    "remarks": "Official PSSQ record level (D)",
    "role": "Player",
    "tournaments": [
+    {
+     "c": "MDD",
+     "e": "Smash Rakers Qatar - The Second Wave",
+     "p": "Yach",
+     "pid": "p0493",
+     "r": "Champion"
+    },
     {
      "c": "MxdE+",
      "e": "Kuys Ed Cup - ED_ition 3",
@@ -3208,18 +3237,25 @@
    ]
   },
   "p0509": {
-   "category": "WDF",
-   "cats": "WDF, WDF+",
+   "category": "WDE-",
+   "cats": "WDF, WDF+, WDE-",
    "deleted": false,
    "gender": "Women",
-   "level": "F",
+   "level": "E-",
    "name": "Allysa",
    "nat": "PH",
    "org": "",
    "pssqId": "N/A",
-   "remarks": "Level from highest category played: WDF (PSSQ Anniversary Tournament - TWOgether Again)",
+   "remarks": "Level from highest category played: WDE- (Smash Rakers Qatar - The Second Wave)",
    "role": "Player",
    "tournaments": [
+    {
+     "c": "WDE-",
+     "e": "Smash Rakers Qatar - The Second Wave",
+     "p": "Khryzel",
+     "pid": "p0679",
+     "r": "Semifinalist"
+    },
     {
      "c": "WDF+",
      "e": "PSOQ 8th Anniversary",
@@ -3294,6 +3330,13 @@
    "remarks": "Level from highest category played: WDF (PSSQ Badminton Tournament - 1st Anniversary Extravaganza)",
    "role": "Player",
    "tournaments": [
+    {
+     "c": "WDF-",
+     "e": "Smash Rakers Qatar - The Second Wave",
+     "p": "Dona",
+     "pid": "p1204",
+     "r": "Semifinalist"
+    },
     {
      "c": "WDF",
      "e": "PSSQ Badminton Tournament - 1st Anniversary Extravaganza",
@@ -3376,6 +3419,13 @@
    "remarks": "Raised from official E+ to C/D: played WDC/D in QTBG Badminton Tournament Internal",
    "role": "Coordinator",
    "tournaments": [
+    {
+     "c": "WDC/D",
+     "e": "Smash Rakers Qatar - The Second Wave",
+     "p": "Jia",
+     "pid": "p0645",
+     "r": "Semifinalist"
+    },
     {
      "c": "WDE",
      "e": "The Racket Buddies Battle Royale",
@@ -3585,6 +3635,13 @@
    "remarks": "Level from highest category played: WDE+ (PSOQ 8th Anniversary)",
    "role": "Coordinator",
    "tournaments": [
+    {
+     "c": "WDE-",
+     "e": "Smash Rakers Qatar - The Second Wave",
+     "p": "Joyie",
+     "pid": "p0660",
+     "r": "Semifinalist"
+    },
     {
      "c": "WDE",
      "e": "QTBG Badminton Tournament Internal",
@@ -4395,6 +4452,13 @@
    "tournaments": [
     {
      "c": "WDE-",
+     "e": "Smash Rakers Qatar - The Second Wave",
+     "p": "Malyn",
+     "pid": "p0707",
+     "r": "Runner-up"
+    },
+    {
+     "c": "WDE-",
      "e": "PSOQ 8th Anniversary",
      "p": "Vabz",
      "pid": "p0801",
@@ -4427,6 +4491,13 @@
    "remarks": "Level from highest category played: WDF- (PSOQ 8th Anniversary)",
    "role": "Player",
    "tournaments": [
+    {
+     "c": "WDF-",
+     "e": "Smash Rakers Qatar - The Second Wave",
+     "p": "Joyeng",
+     "pid": "p0929",
+     "r": "Runner-up"
+    },
     {
      "c": "WDF-",
      "e": "PSOQ 8th Anniversary",
