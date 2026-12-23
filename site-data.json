@@ -294,6 +294,13 @@
    "tournaments": [
     {
      "c": "MDE-",
+     "e": "Poonatics-PSME Invitational Badminton Tournament",
+     "p": "Asion",
+     "pid": "p1225",
+     "r": "Champion"
+    },
+    {
+     "c": "MDE-",
      "e": "BADMAN Shuttle Power 2nd Anniversary",
      "p": "Anjo Librada",
      "pid": "p0028",
@@ -464,6 +471,13 @@
    "remarks": "Level from highest category played: MDE+ (PSSQ 2026: Iba Ka - Anniversary Tournament)",
    "role": "Player",
    "tournaments": [
+    {
+     "c": "MDE+",
+     "e": "Poonatics-PSME Invitational Badminton Tournament",
+     "p": "Ivan",
+     "pid": "p0165",
+     "r": "Champion"
+    },
     {
      "c": "MDE-",
      "e": "PSSQ Anniversary Tournament - TWOgether Again",
@@ -977,6 +991,13 @@
    "remarks": "Level from highest category played: MDC/D (PSOQ 8th Anniversary); merged with Ivanells, same person",
    "role": "Player",
    "tournaments": [
+    {
+     "c": "MDE+",
+     "e": "Poonatics-PSME Invitational Badminton Tournament",
+     "p": "Cris Paler",
+     "pid": "p0080",
+     "r": "Champion"
+    },
     {
      "c": "MDE+",
      "e": "BADMAN Shuttle Power 2nd Anniversary",
