@@ -2566,7 +2566,7 @@
   },
   "p0390": {
    "category": "MDF",
-   "cats": "MDF",
+   "cats": "MDF, MDF+",
    "gender": "Men",
    "level": "F",
    "name": "Renoj",
@@ -2576,6 +2576,13 @@
    "remarks": "Level from highest category played: MDF (PSSQ 2026: Iba Ka - Anniversary Tournament)",
    "role": "Player",
    "tournaments": [
+    {
+     "c": "MDF+",
+     "e": "Poonatics-PSME Invitational Badminton Tournament",
+     "p": "Sree",
+     "pid": "p0452",
+     "r": "Champion"
+    },
     {
      "c": "MDF",
      "e": "PSSQ 2026: Iba Ka - Anniversary Tournament",
@@ -3637,6 +3644,13 @@
    "tournaments": [
     {
      "c": "WDE-",
+     "e": "Poonatics-PSME Invitational Badminton Tournament",
+     "p": "Khryzel",
+     "pid": "p0679",
+     "r": "Champion"
+    },
+    {
+     "c": "WDE-",
      "e": "Smash Rakers Qatar - The Second Wave",
      "p": "Joyie",
      "pid": "p0660",
@@ -3910,6 +3924,13 @@
    "remarks": "Raised from official E- to E+: played WDE+ in PSSQ 2026: Iba Ka - Anniversary Tournament",
    "role": "Coordinator",
    "tournaments": [
+    {
+     "c": "WDE+",
+     "e": "Poonatics-PSME Invitational Badminton Tournament",
+     "p": "Steff",
+     "pid": "p0786",
+     "r": "Runner-up"
+    },
     {
      "c": "WDE-",
      "e": "QPS 1st Anniversary Tournament",
